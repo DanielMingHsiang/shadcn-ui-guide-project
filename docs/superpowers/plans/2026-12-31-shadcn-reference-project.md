@@ -116,6 +116,10 @@ export interface Item {
   npmDeps: string[]
   adapted: boolean                // true for charts / rhea-substituted previews
 }
+/** Stable identity: components use their name, AI Elements are prefixed (both have a `message`). */
+export function itemKey(i: { kind: ItemKind; name: string }): string {
+  return i.kind === "ai-element" ? `ai-elements/${i.name}` : i.name
+}
 export interface Manifest {
   release: string
   upstream: { repo: string; commit: string }
@@ -124,6 +128,7 @@ export interface Manifest {
   blocks: { name: string; files: string[]; registryDependencies: string[] }[]
   charts: { name: string; path: string; adapted: true }[]
   guides: { path: string; title: string }[]
+  changelog: { path: string; title: string }[]
   hashes: Record<string, string>   // posix path → sha256 for every generated file
   packages: string[]               // npm packages imported by generated code
   excluded: string[]
@@ -141,6 +146,7 @@ export interface SyncReport {
   quarantined: { file: string; reason: string }[]
   newPackages: string[]
   uiMismatch: { missingLocally: string[]; extraLocally: string[] }
+  uiFileless: string[]          // upstream registry:ui entries with no files (e.g. "form"); not installable
   uiDrift: string[]
   staleGuides: { item: string; changedInputs: string[] }[]
 }
@@ -503,7 +509,9 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ### Task 4: Source map config, shared types, upstream fetch
 
 **Files:**
-- Create: `scripts/sync/types.ts` (exact content from "Shared types" above), `scripts/sync/config.ts`, `scripts/sync/fetch-upstream.ts`
+- Create: `scripts/sync/types.ts` (exact content from "Shared types" above, including `itemKey`), `scripts/sync/config.ts`, `scripts/sync/fetch-upstream.ts`
+
+Item keys: everywhere an item is looked up or keyed (`--only`, `categories.json`, `guide-stamps.json`, `guide:stamp` CLI, site data, consistency), use `itemKey(item)` — `dialog`, `ai-elements/message`. Never look items up by bare `name` alone.
 - Test: `scripts/sync/__tests__/config.test.ts`
 
 **Interfaces:**
@@ -1131,6 +1139,29 @@ export default function Preview() {
 
 Add `{ name: "preview", type: "registry:block", registryDependencies: ["button"], files: [{ path: "blocks/preview/index.tsx" }] },` to the fixture `blocks/_registry.ts` array.
 
+`…/apps/v4/registry/new-york-v4/examples/form-next-demo.tsx` and its sibling `form-next-demo-schema.ts`:
+
+```tsx
+import { schema } from "./form-next-demo-schema"
+export default function FormNextDemo() {
+  return <pre>{String(schema)}</pre>
+}
+```
+
+```ts
+export const schema = "s"
+```
+
+Extra test (add to `import-code.test.ts`):
+
+```ts
+  it("copies relative .ts siblings of form demos and keeps them out of demoNames", () => {
+    const { out, res } = run()
+    expect(fs.existsSync(path.join(out, "registry/examples/form-next-demo-schema.ts"))).toBe(true)
+    expect(res.demoNames).not.toContain("form-next-demo-schema")
+  })
+```
+
 Test `scripts/sync/__tests__/import-code.test.ts`:
 
 ```ts
@@ -1152,7 +1183,7 @@ describe("importCode", () => {
   it("imports examples with rewritten imports", () => {
     const { out, res } = run()
     expect(read(out, "registry/examples/button-outline.tsx")).toContain(`"@/components/ui/button"`)
-    expect(res.demoNames).toEqual(["button-outline", "form-rhf-demo"])
+    expect(res.demoNames).toEqual(["button-outline", "form-next-demo", "form-rhf-demo"])
   })
   it("imports form demos as adapted examples", () => {
     const { out } = run()
@@ -1186,7 +1217,7 @@ describe("importCode", () => {
   })
   it("reports and quarantines unresolved site-internal import", () => {
     const { out, res } = run()
-    expect(res.unresolvedImports).toEqual([{ file: "registry/examples/chat-mini.tsx", specifier: "@/components/does-not-exist" }])
+    expect(res.unresolvedImports).toContainEqual({ file: "registry/examples/chat-mini.tsx", specifier: "@/components/does-not-exist" })
     expect(fs.existsSync(path.join(out, "registry/examples/chat-mini.tsx"))).toBe(false)
     expect(res.quarantined).toContainEqual({ file: "registry/examples/chat-mini.tsx", reason: "unresolved import @/components/does-not-exist" })
   })
@@ -1240,7 +1271,8 @@ export function importCode(upstreamDir: string, outRoot: string, opts: { only?: 
   const res: ImportResult = { files: [], rewrites: [], unresolvedImports: [], unresolvedIcons: [], quarantined: [], demoNames: [], showcaseNames: [], blockNames: [], chartNames: [] }
   const pending = new Map<string, Pending>() // outRel → content
   const queue: { spec: string; from: string }[] = []
-  const only = opts.only
+  const only = opts.only?.map((o) => o.replace(/^ai-elements\//, ""))
+  // Subset filter only; over-inclusion (e.g. "input" also pulls input-group demos) is harmless here.
   const matchesItem = (name: string) => !only || only.some((o) => name === o || name.startsWith(`${o}-`))
 
   const add = (srcAbs: string, outRel: string, kind: Kind, header = "", block?: string) => {
@@ -1271,7 +1303,7 @@ export function importCode(upstreamDir: string, outRoot: string, opts: { only?: 
   const tsx = (dir: string, re: RegExp) => (fs.existsSync(up(dir)) ? fs.readdirSync(up(dir)).filter((f) => re.test(f)).sort(cmp) : [])
 
   for (const f of tsx(CODE.examples, /\.tsx$/)) if (matchesItem(f.replace(/\.tsx$/, ""))) add(path.join(up(CODE.examples), f), `${OUT.examples}/${f}`, "example")
-  if (!only || only.includes("forms")) for (const f of tsx(CODE.formExamples, /^form-.*\.tsx$/)) add(path.join(up(CODE.formExamples), f), `${OUT.examples}/${f}`, "example", ADAPTED_EXAMPLE)
+  if (!only || only.includes("forms")) for (const f of tsx(CODE.formExamples, /^form-.*\.tsx?$/)) add(path.join(up(CODE.formExamples), f), `${OUT.examples}/${f}`, "example", ADAPTED_EXAMPLE)
   for (const f of tsx(CODE.showcase, /-example\.tsx$/)) if (!only || only.includes(f.replace(/-example\.tsx$/, ""))) add(path.join(up(CODE.showcase), f), `${OUT.showcase}/${f}`, "showcase")
   const blockDirs = fs.readdirSync(up(CODE.blocks), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort(cmp)
   for (const name of blockDirs) {
@@ -1296,6 +1328,17 @@ export function importCode(upstreamDir: string, outRoot: string, opts: { only?: 
     else {
       res.unresolvedImports.push({ file: from, specifier: spec })
       fromEntry.problems.push(`unresolved import ${spec}`)
+    }
+  }
+
+  // Relative imports must resolve to another pending file (e.g. form-next-demo.tsx → ./form-next-demo-action.ts).
+  for (const [f, e] of pending) {
+    if (e.binary) continue
+    for (const m of e.code.matchAll(/(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)["'](\.{1,2}\/[^"']+)["']/g)) {
+      const base = path.posix.normalize(path.posix.join(path.posix.dirname(f), m[1]))
+      const hit = ["", ".tsx", ".ts", ".json", "/index.tsx", "/index.ts"].map((x) => base + x).find((c) => pending.has(c))
+      if (hit) e.supportDeps.push(hit)
+      else e.problems.push(`unresolved relative import ${m[1]}`)
     }
   }
 
@@ -1328,7 +1371,7 @@ export function importCode(upstreamDir: string, outRoot: string, opts: { only?: 
       fs.copyFileSync(e.srcAbs, dest)
     } else writeText(dest, e.code)
     res.files.push(f)
-    if (f.startsWith(`${OUT.examples}/`)) res.demoNames.push(path.posix.basename(f, ".tsx"))
+    if (f.startsWith(`${OUT.examples}/`) && f.endsWith(".tsx")) res.demoNames.push(path.posix.basename(f, ".tsx"))
     if (f.startsWith(`${OUT.showcase}/`)) res.showcaseNames.push(path.posix.basename(f, ".tsx"))
     if (f.startsWith(`${OUT.charts}/`)) res.chartNames.push(path.posix.basename(f, ".tsx"))
   }
@@ -1374,6 +1417,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { listFiles, readText, toPosix, writeText, fromRoot } from "../lib/paths"
 import { sha256 } from "../lib/hash"
+import { cmp } from "../lib/sort"
 
 const OVERRIDES = () => fromRoot("scripts", "sync", "overrides")
 const HEADER = /^\/\/ override-of: ([0-9a-f]{64})\n/
@@ -1724,7 +1768,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
 **Interfaces:**
 - Produces:
-  - `parseUiItemNames(upstreamDir: string): string[]` — names with `type: "registry:ui"` from `CODE.baseUi/_registry.ts`; falls back to `*.tsx` basenames if `_registry.ts` lacks types.
+  - `parseUiItemNames(upstreamDir: string): { names: string[]; fileless: string[] }` — `type: "registry:ui"` entries from `CODE.baseUi/_registry.ts`; entries without any `path:` in their `files` (upstream `form`) go to `fileless` and are never installed (reported as `uiFileless`).
   - `installUi(names: string[]): void` — runs `npx shadcn add <names…> -y -o` with `cwd` = repo root.
   - `reconcileUi(names: string[]): { missingLocally: string[]; extraLocally: string[] }` — compares with `components/ui/*.tsx` basenames.
   - `scanPackages(files: string[]): string[]` — sorted unique npm package names imported by the given absolute file paths.
@@ -1779,11 +1823,12 @@ describe("parseUiItemNames", () => {
     const ui = path.join(dir, "apps/v4/registry/bases/base/ui")
     fs.mkdirSync(ui, { recursive: true })
     fs.writeFileSync(path.join(ui, "_registry.ts"), `export const ui = [
-  { name: "button", type: "registry:ui", files: [] },
-  { name: "sonner", type: "registry:ui", files: [] },
-  { name: "helper", type: "registry:lib", files: [] },
+  { name: "button", type: "registry:ui", files: [{ path: "ui/button.tsx", type: "registry:ui" }] },
+  { name: "sonner", type: "registry:ui", files: [{ path: "ui/sonner.tsx", type: "registry:ui" }] },
+  { name: "form", type: "registry:ui" },
+  { name: "helper", type: "registry:lib", files: [{ path: "lib/helper.ts", type: "registry:lib" }] },
 ]`)
-    expect(parseUiItemNames(dir)).toEqual(["button", "sonner"])
+    expect(parseUiItemNames(dir)).toEqual({ names: ["button", "sonner"], fileless: ["form"] })
   })
 })
 ```
@@ -1839,16 +1884,19 @@ import fs from "node:fs"
 import path from "node:path"
 import { CODE } from "./config"
 import { readText, repoRoot, fromRoot } from "../lib/paths"
+import { cmp } from "../lib/sort"
 
-export function parseUiItemNames(upstreamDir: string): string[] {
-  const dir = path.join(upstreamDir, CODE.baseUi)
-  const reg = path.join(dir, "_registry.ts")
-  if (fs.existsSync(reg)) {
-    const text = readText(reg)
-    const names = [...text.matchAll(/name:\s*"([^"]+)",\s*type:\s*"registry:ui"/g)].map((m) => m[1])
-    if (names.length) return [...new Set(names)].sort()
-  }
-  return fs.readdirSync(dir).filter((f) => f.endsWith(".tsx")).map((f) => f.replace(/\.tsx$/, "")).sort()
+export function parseUiItemNames(upstreamDir: string): { names: string[]; fileless: string[] } {
+  const text = readText(path.join(upstreamDir, CODE.baseUi, "_registry.ts"))
+  const starts = [...text.matchAll(/name:\s*"([^"]+)",\s*type:\s*"([^"]+)"/g)]
+  const names: string[] = []
+  const fileless: string[] = []
+  starts.forEach((m, i) => {
+    if (m[2] !== "registry:ui") return
+    const segment = text.slice(m.index, i + 1 < starts.length ? starts[i + 1].index : text.length)
+    ;(/path:\s*"/.test(segment) ? names : fileless).push(m[1])
+  })
+  return { names: [...new Set(names)].sort(cmp), fileless: [...new Set(fileless)].sort(cmp) }
 }
 
 export function installUi(names: string[]): void {
@@ -1866,7 +1914,7 @@ export function reconcileUi(names: string[]): { missingLocally: string[]; extraL
 }
 ```
 
-Note for the executor: if upstream `_registry.ts` puts `type` before `name` or on another line, adjust the regex to `/\{[^{}]*?name:\s*"([^"]+)"[^{}]*?type:\s*"registry:ui"[^{}]*?\}/g` and keep the test passing; verify against the real file with `npx tsx -e "import('./scripts/sync/ui-install.ts').then(m=>console.log(m.parseUiItemNames(process.argv[1])))" <upstreamDir>` — expected 65 names including `sonner`.
+Note for the executor: if upstream `_registry.ts` puts `type` before `name` or on another line, adjust the regex to `/\{[^{}]*?name:\s*"([^"]+)"[^{}]*?type:\s*"registry:ui"[^{}]*?\}/g` and keep the test passing; verify against the real file with `npx tsx -e "import('./scripts/sync/ui-install.ts').then(m=>console.log(m.parseUiItemNames(process.argv[1])))" <upstreamDir>` — expected 64 `names` including `sonner`, and `fileless: ["form"]`.
 
 - [ ] **Step 5: Run tests**
 
@@ -2089,7 +2137,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 - Consumes: `Item`, `Manifest`, `SyncReport`, `DemoRef`, `UiApi`, `approxTokens`, `sha256`.
 - Produces:
   - `renderExamplesMd(item: Item, showcasePath: string | null, blocksUsing: string[]): string`
-  - `renderDepsMd(item: Item, hooksLib: string[]): string`
+  - `renderDepsMd(item: Item, hooksLib: string[], registryNames: Set<string>): string` — registry install lines only for items that exist in the local registry: the item itself if it is a registry item, otherwise one line per `uiFiles` basename that is.
   - `renderIndexMd(items: Item[], tokensByPath: Record<string, number>): string`
   - `renderLlmsTxt(items: Item[], guides: { path: string; title: string }[]): string`
   - `renderDemoMap(paths: string[]): string` — TS module source for `app/_generated/demos.ts`
@@ -2131,8 +2179,11 @@ describe("item files", () => {
     expect(md).toContain("`registry/blocks/preview/`")
   })
   it("deps.md lists files, packages, registry install", () => {
-    const md = renderDepsMd(item, [])
+    const md = renderDepsMd(item, [], new Set(["dialog", "button"]))
     expect(md).toContain("npx shadcn add <REF_ROOT>/public/r/dialog.json")
+    const composite = renderDepsMd({ ...item, name: "data-table", uiFiles: ["components/ui/table.tsx", "components/ui/button.tsx"] }, [], new Set(["table", "button"]))
+    expect(composite).toContain("npx shadcn add <REF_ROOT>/public/r/table.json <REF_ROOT>/public/r/button.json")
+    expect(composite).not.toContain("data-table.json")
     expect(md).toContain("- `components/ui/dialog.tsx`")
     expect(md).toContain("npm install @base-ui/react lucide-react")
   })
@@ -2199,14 +2250,17 @@ export function renderExamplesMd(item: Item, showcasePath: string | null, blocks
   return out.join("\n")
 }
 
-export function renderDepsMd(item: Item, hooksLib: string[]): string {
+export function renderDepsMd(item: Item, hooksLib: string[], registryNames: Set<string>): string {
+  const targets = registryNames.has(item.name) && item.kind !== "ai-element"
+    ? [item.name]
+    : item.uiFiles.map((f) => f.replace(/^components\/ui\//, "").replace(/\.tsx$/, "")).filter((n) => registryNames.has(n))
   return [
     `# ${item.title} — Dependencies (generated)`,
     "",
     "## Install offline from the local registry (preferred)",
     "",
     "```bash",
-    `npx shadcn add <REF_ROOT>/public/r/${item.name}.json`,
+    targets.length ? `npx shadcn add ${targets.map((t) => `<REF_ROOT>/public/r/${t}.json`).join(" ")}` : "# no local registry item; use manual copy below",
     "```",
     "",
     "## Manual copy (fallback)",
@@ -2228,6 +2282,7 @@ export function renderDepsMd(item: Item, hooksLib: string[]): string {
 
 ```ts
 import type { Item } from "./types"
+import { cmp } from "../lib/sort"
 
 const dirOf = (i: Item) => (i.kind === "ai-element" ? `ai-elements/${i.name}` : `components/${i.name}`)
 
@@ -2264,6 +2319,7 @@ export function renderLlmsTxt(items: Item[], guides: { path: string; title: stri
   for (const i of items.filter((x) => x.kind === "ai-element")) out.push(`- [${i.title}](${dirOf(i)}/AI-GUIDE.md): ${i.description}`)
   out.push("", "## Guides", "")
   for (const g of guides) out.push(`- [${g.title}](${g.path.replace(/^reference\//, "")})`)
+  out.push("", "## Changelog", "", "- [Upstream changelog entries](changelog/)")
   return out.join("\n")
 }
 
@@ -2324,6 +2380,7 @@ export function renderVersionsMd(versions: Record<string, string>): string {
 import fs from "node:fs"
 import { fromRoot, readText, writeText } from "../lib/paths"
 import { sha256 } from "../lib/hash"
+import { cmp } from "../lib/sort"
 import type { Item } from "./types"
 
 const FILE = () => fromRoot("reference", "guide-stamps.json")
@@ -2338,9 +2395,10 @@ export function guideInputs(item: Item): string[] {
     .filter((p): p is string => !!p && fs.existsSync(fromRoot(p)))
 }
 
-export function writeStamp(item: string, inputs: string[]): void {
+/** `key` is `itemKey(item)`, e.g. "dialog" or "ai-elements/message". */
+export function writeStamp(key: string, inputs: string[]): void {
   const stamps = readStamps()
-  stamps[item] = Object.fromEntries(inputs.map((p) => [p, sha256(readText(fromRoot(p)))]))
+  stamps[key] = Object.fromEntries(inputs.map((p) => [p, sha256(readText(fromRoot(p)))]))
   const sorted = Object.fromEntries(Object.entries(stamps).sort(([a], [b]) => cmp(a, b)))
   writeText(FILE(), JSON.stringify(sorted, null, 2))
 }
@@ -2360,22 +2418,22 @@ export function staleGuides(stamps: Record<string, Record<string, string>>, hash
 ```ts
 import { fromRoot, readText } from "./lib/paths"
 import { guideInputs, writeStamp } from "./sync/guide-stamps"
-import type { Manifest } from "./sync/types"
+import { itemKey, type Manifest } from "./sync/types"
 
-const name = process.argv[2]
-if (!name) {
-  console.error("usage: npm run guide:stamp -- <item>")
+const key = process.argv[2]
+if (!key) {
+  console.error("usage: npm run guide:stamp -- <item key>   (e.g. dialog, ai-elements/message)")
   process.exit(1)
 }
 const manifest: Manifest = JSON.parse(readText(fromRoot("reference", "manifest.json")))
-const item = manifest.items.find((i) => i.name === name)
+const item = manifest.items.find((i) => itemKey(i) === key)
 if (!item) {
-  console.error(`unknown item: ${name}`)
+  console.error(`unknown item key: ${key}`)
   process.exit(1)
 }
 const inputs = guideInputs(item)
-writeStamp(name, inputs)
-console.log(`stamped ${name} with ${inputs.length} inputs`)
+writeStamp(key, inputs)
+console.log(`stamped ${key} with ${inputs.length} inputs`)
 ```
 
 - [ ] **Step 7: Implement `report.ts`**
@@ -2406,6 +2464,7 @@ export function renderReport(r: SyncReport, m: Manifest): string {
     ...list("New npm packages", r.newPackages),
     ...list("UI items missing locally", r.uiMismatch.missingLocally),
     ...list("UI items extra locally", r.uiMismatch.extraLocally),
+    ...list("Upstream ui entries without files (not installable)", r.uiFileless),
     ...list("UI drift (live registry changed installed files)", r.uiDrift),
     ...list("Guides needing review", r.staleGuides.map((s) => `${s.item}: ${s.changedInputs.map((c) => `\`${c}\``).join(", ")}`)),
   ].join("\n")
@@ -2523,6 +2582,7 @@ export interface DocsOptions {
 export function convertDocs(upstreamDir: string, o: DocsOptions) {
   const items: Item[] = []
   const guides: { path: string; title: string }[] = []
+  const changelog: { path: string; title: string }[] = []
   const unconverted: { file: string; line: number; text: string }[] = []
   const excluded: string[] = []
   const demoSet = new Set(o.demoNames)
@@ -2551,7 +2611,7 @@ export function convertDocs(upstreamDir: string, o: DocsOptions) {
         continue
       }
       const slug = f.replace(/\.mdx$/, "")
-      if (o.only && s.kind === "item" && !o.only.includes(slug)) continue
+      if (o.only && s.kind === "item" && !o.only.includes(s.itemKind === "ai-element" ? `ai-elements/${slug}` : slug)) continue
       const dest = itemDirs.get(s.upstream === "(root)" ? `/docs/${slug}` : `/docs/${s.upstream}/${slug}`.replace(/\/index$/, ""))!
       const destDir = path.posix.dirname(dest)
       const res = convertMdx(readText(path.join(dir, f)), {
@@ -2568,10 +2628,6 @@ export function convertDocs(upstreamDir: string, o: DocsOptions) {
       for (const u of res.unconverted) unconverted.push({ file: dest, ...u })
 
       if (s.kind === "item") {
-        const own = new Set(res.demos.map((d) => d.name))
-        const unref = o.demoNames
-          .filter((n) => n.startsWith(`${slug}-`) && !own.has(n))
-          .map((n) => ({ name: n, section: "", path: `${OUT.examples}/${n}.tsx`, referenced: false }))
         const uiFile = `components/ui/${slug}.tsx`
         items.push({
           name: slug,
@@ -2579,19 +2635,31 @@ export function convertDocs(upstreamDir: string, o: DocsOptions) {
           title: res.title,
           description: res.description,
           docPath: dest,
-          demos: [...res.demos, ...unref],
+          demos: res.demos, // unreferenced demos are assigned after all pages are read
           showcase: o.showcaseNames.includes(`${slug}-example`) ? `${OUT.showcase}/${slug}-example.tsx` : null,
           blocks: o.blocks.filter((b) => b.registryDependencies.includes(slug)).map((b) => b.name).sort(),
           uiFiles: fs.existsSync(fromRoot(uiFile)) ? [uiFile] : [],
           npmDeps: [],
           adapted: false,
         })
+      } else if (s.kind === "changelog") {
+        changelog.push({ path: dest, title: res.title })
       } else {
         guides.push({ path: dest, title: res.title })
       }
     }
   }
-  return { items, guides, unconverted, excluded }
+
+  // Unreferenced demos: referenced by NO doc page. Assign each to the item with the longest
+  // matching name prefix (components win ties over AI Elements), e.g. context-menu-x → context-menu.
+  const referenced = new Set(items.flatMap((i) => i.demos.map((d) => d.name)))
+  const candidates = [...items].sort((a, b) => b.name.length - a.name.length || (a.kind === "component" ? -1 : 1))
+  for (const n of o.demoNames) {
+    if (referenced.has(n)) continue
+    const owner = candidates.find((i) => n === i.name || n.startsWith(`${i.name}-`))
+    owner?.demos.push({ name: n, section: "", path: `${OUT.examples}/${n}.tsx`, referenced: false })
+  }
+  return { items, guides, changelog, unconverted, excluded }
 }
 ```
 
@@ -2618,6 +2686,7 @@ import { renderReport } from "./report"
 import { readStamps, staleGuides } from "./guide-stamps"
 import { fromRoot, listFiles, readText, rel, writeText, repoRoot } from "../lib/paths"
 import { sha256 } from "../lib/hash"
+import { cmp } from "../lib/sort"
 import { approxTokens } from "../lib/tokens"
 import type { Item, Manifest, SyncReport } from "./types"
 
@@ -2662,12 +2731,13 @@ function main() {
   copyTree(path.join(up.dir, CODE.skillMigrate), fromRoot(OUT.skillMigrate))
 
   // 6. ui install (before docs so uiFiles resolve)
-  const uiNames = parseUiItemNames(up.dir)
+  const { names: uiNames, fileless: uiFileless } = parseUiItemNames(up.dir)
   if (!flag("skip-install")) installUi(uiNames)
   const uiMismatch = reconcileUi(uiNames)
+  const uiInstalled = uiNames.filter((n) => fs.existsSync(fromRoot(`components/ui/${n}.tsx`)))
 
   // 5. docs
-  const blocks = parseBlockRegistry(up.dir)
+  const blocks = parseBlockRegistry(up.dir).filter((b) => imp.blockNames.includes(b.name)) // drops quarantined blocks
   const docs = convertDocs(up.dir, { outRoot: root, demoNames: imp.demoNames, showcaseNames: imp.showcaseNames, blocks, only })
 
   // composite uiFiles from demo imports
@@ -2708,7 +2778,7 @@ function main() {
     writeText(fromRoot(dir, "api.md"), renderApiMd(it.name, apiFiles.map((f) => extractApi(fromRoot(f), allUi))))
     if (it.kind !== "ui-only") writeText(fromRoot(dir, "examples.md"), renderExamplesMd(it, it.showcase, it.blocks))
     const hooksLib = [...new Set(it.uiFiles.flatMap((f) => [...readText(fromRoot(f)).matchAll(/["']@\/(hooks|lib)\/([\w-]+)["']/g)].map((m) => `${m[1]}/${m[2]}.ts`)))].filter((p) => fs.existsSync(fromRoot(p))).sort()
-    writeText(fromRoot(dir, "deps.md"), renderDepsMd(it, hooksLib))
+    writeText(fromRoot(dir, "deps.md"), renderDepsMd(it, hooksLib, new Set(uiInstalled)))
   }
 
   // 9. tokens, versions
@@ -2763,6 +2833,7 @@ function main() {
     blocks: blocks.map((b) => ({ name: b.name, files: imp.files.filter((f) => f.startsWith(`registry/blocks/${b.name}/`)), registryDependencies: b.registryDependencies })),
     charts: imp.chartNames.map((c) => ({ name: c, path: `registry/charts/${c}.tsx`, adapted: true as const })),
     guides: docs.guides,
+    changelog: docs.changelog,
     hashes,
     packages: scanPackages(codeFiles),
     excluded: docs.excluded,
@@ -2782,6 +2853,7 @@ function main() {
     quarantined: imp.quarantined.filter((q) => !overrides.some((o) => o.file === q.file)),
     newPackages: base ? manifest.packages.filter((p) => !base.packages.includes(p)) : [],
     uiMismatch,
+    uiFileless,
     uiDrift: prev && prev.upstream.commit === up.commit ? Object.keys(hashes).filter((k) => k.startsWith("components/ui/") && prev.hashes[k] && prev.hashes[k] !== hashes[k]) : [],
     staleGuides: staleGuides(readStamps(), hashes),
   }
@@ -2830,7 +2902,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 - [ ] **Step 1: Run a subset sync**
 
 ```bash
-npm run sync -- --only button,dialog,field,chat,tool
+npm run sync -- --only button,dialog,field,ai-elements/chat,ai-elements/tool
 ```
 
 Expected: exits 0; prints `sync done: …`. `reference/components/button/{docs.official,api,examples,deps}.md` exist; `registry/examples/*.tsx` exist; `reference/SYNC-REPORT.md` exists.
@@ -2857,7 +2929,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 - [ ] **Step 5: Idempotency check**
 
 ```bash
-npm run sync -- --only button,dialog,field,chat,tool --upstream-dir <dir printed by fetch or a kept clone>
+npm run sync -- --only button,dialog,field,ai-elements/chat,ai-elements/tool --upstream-dir <dir printed by fetch or a kept clone>
 git status --porcelain
 ```
 
@@ -2891,9 +2963,10 @@ export function manifest(): Manifest {
 export function routes(): { components: string[]; aiElements: string[]; blocks: string[]; charts: string[]; guides: string[] } {
   return JSON.parse(read("app/_generated/routes.json"))
 }
-export function item(name: string): Item | undefined {
-  return manifest().items.find((i) => i.name === name)
+export function item(name: string, kind: "component" | "ai-element"): Item | undefined {
+  return manifest().items.find((i) => i.name === name && (kind === "ai-element" ? i.kind === "ai-element" : i.kind !== "ai-element"))
 }
+/** Keyed by itemKey: "dialog", "ai-elements/message". */
 export function categories(): Record<string, { category: string; tier: string }> {
   return exists("reference/categories.json") ? JSON.parse(read("reference/categories.json")) : {}
 }
@@ -3065,8 +3138,8 @@ import { ItemTabs } from "./item-tabs"
 import { exists, item as getItem, read, itemDir, snippets } from "./data"
 import { Markdown } from "./markdown"
 
-export async function ItemPage({ name }: { name: string }) {
-  const it = getItem(name)
+export async function ItemPage({ name, kind }: { name: string; kind: "component" | "ai-element" }) {
+  const it = getItem(name, kind)
   if (!it) notFound()
   const sections = it.demos.filter((d) => d.path)
   const guidePath = `${itemDir(it)}/AI-GUIDE.md`
@@ -3124,11 +3197,11 @@ export function generateStaticParams() {
 
 export default async function Page({ params }: { params: Promise<{ name: string }> }) {
   const { name } = await params
-  return <ItemPage name={name} />
+  return <ItemPage name={name} kind="component" />
 }
 ```
 
-`app/ai-elements/[name]/page.tsx`: identical but `routes().aiElements`.
+`app/ai-elements/[name]/page.tsx`: identical but `routes().aiElements` and `kind="ai-element"`.
 
 - [ ] **Step 5: Blocks, charts, guides, home**
 
@@ -3216,17 +3289,18 @@ export default async function Page({ params }: { params: Promise<{ path: string[
 ```tsx
 import Link from "next/link"
 import { categories, manifest, routes } from "@/app/_site/data"
+import { itemKey, type Item } from "@/scripts/sync/types"
 
 export default function Home() {
   const m = manifest()
   const cats = categories()
   const r = routes()
-  const groups = new Map<string, string[]>()
+  const groups = new Map<string, Item[]>()
   for (const it of m.items) {
-    const c = cats[it.name]?.category ?? (it.kind === "ai-element" ? "AI Elements" : "Components")
-    groups.set(c, [...(groups.get(c) ?? []), it.name])
+    const c = cats[itemKey(it)]?.category ?? (it.kind === "ai-element" ? "AI Elements" : "Components")
+    groups.set(c, [...(groups.get(c) ?? []), it])
   }
-  const href = (n: string) => (m.items.find((i) => i.name === n)?.kind === "ai-element" ? `/ai-elements/${n}` : `/components/${n}`)
+  const href = (i: Item) => (i.kind === "ai-element" ? `/ai-elements/${i.name}` : `/components/${i.name}`)
   return (
     <main className="mx-auto max-w-5xl p-6">
       <h1 className="text-2xl font-semibold">shadcn/ui Base UI reference</h1>
@@ -3235,7 +3309,7 @@ export default function Home() {
         <section key={c} className="mb-6">
           <h2 className="mb-2 font-medium">{c}</h2>
           <ul className="flex flex-wrap gap-2 text-sm">
-            {names.sort().map((n) => <li key={n}><Link className="underline" href={href(n)}>{n}</Link></li>)}
+            {names.map((i) => <li key={itemKey(i)}><Link className="underline" href={href(i)}>{i.name}</Link></li>)}
           </ul>
         </section>
       ))}
@@ -3249,7 +3323,7 @@ export default function Home() {
 
 - [ ] **Step 6: Build against the subset**
 
-Run: `npm run sync -- --only button,dialog,field,chat,tool --skip-install && npm run build`
+Run: `npm run sync -- --only button,dialog,field,ai-elements/chat,ai-elements/tool --skip-install && npm run build`
 Expected: build exit 0; routes `/components/button`, `/components/dialog`, `/components/field`, `/ai-elements/chat`, `/ai-elements/tool` prerendered.
 
 - [ ] **Step 7: Manual look**
@@ -3428,7 +3502,7 @@ export function buildRegistryJson(m: Manifest, uiNames: string[], uiImports: Rec
   const byFile = new Map(m.items.flatMap((i) => i.uiFiles.map((f) => [f, i] as const)))
   for (const n of [...uiNames].sort()) {
     const file = `components/ui/${n}.tsx`
-    const owner = m.items.find((i) => i.name === n) ?? byFile.get(file)
+    const owner = m.items.find((i) => i.name === n && i.kind !== "ai-element") ?? byFile.get(file)
     items.push({
       name: n,
       type: "registry:ui",
@@ -3473,7 +3547,7 @@ Replace the comment `// 12. local registry: enabled in Task 16` with:
 
 ```ts
   // 12. local registry
-  genRegistry(manifestDraft, uiNames)
+  genRegistry(manifestDraft, uiInstalled)
 ```
 
 where `manifestDraft` is the manifest object built before hashing (move the `manifest` construction above this step and fill `hashes` afterwards; also add `public/r/**` and `registry.json` to the hashed `generated` list).
@@ -3630,7 +3704,7 @@ Rules: authored code must be clean; generated upstream code only fails on things
 ```ts
 import fs from "node:fs"
 import { fromRoot, readText, listFiles, rel } from "../lib/paths"
-import type { Manifest } from "../sync/types"
+import { itemKey, type Manifest } from "../sync/types"
 
 export const REQUIRED_SECTIONS = {
   full: ["1. When to use", "2. Anatomy", "3. Patterns", "4. Styling & customization", "5. Extending", "6. Accessibility", "7. Pitfalls", "8. Offline integration checklist"],
@@ -3660,18 +3734,20 @@ export function runConsistency(): string[] {
     for (const p of [it.docPath, `${dir}/api.md`, `${dir}/deps.md`, ...it.demos.filter((d) => d.path).map((d) => d.path)]) {
       if (p && !fs.existsSync(fromRoot(p))) problems.push(`${it.name}: missing file ${p}`)
     }
-    const tier = cats[it.name]?.tier
+    const tier = cats[itemKey(it)]?.tier
     const guide = fromRoot(dir, "AI-GUIDE.md")
     if (tier === "full" || tier === "short") {
       if (!fs.existsSync(guide)) problems.push(`${it.name}: missing AI-GUIDE.md (tier ${tier})`)
       else for (const p of checkGuide(readText(guide), tier, apiPropsOf(readText(fromRoot(dir, "api.md"))))) problems.push(`${it.name}: ${p}`)
     }
-    if (it.kind !== "ui-only" && !tier && Object.keys(cats).length) problems.push(`${it.name}: not in categories.json`)
+    if (it.kind !== "ui-only" && !tier && Object.keys(cats).length) problems.push(`${itemKey(it)}: not in categories.json`)
   }
   const index = readText(fromRoot("reference/INDEX.md"))
   for (const it of m.items) if (!index.includes(`[${it.name}]`)) problems.push(`INDEX.md missing ${it.name}`)
   for (const f of Object.keys(m.hashes)) if (!fs.existsSync(fromRoot(f))) problems.push(`manifest lists missing file ${f}`)
-  for (const md of listFiles(fromRoot("reference"), (f) => f.endsWith(".md"))) {
+  // Only files we author or generate ourselves; upstream text (*.official.md, changelog, skills) cites paths of other projects.
+  const ours = (f: string) => !/\.official\.md$/.test(f) && !/[\\/](changelog|official-skills)[\\/]/.test(f)
+  for (const md of listFiles(fromRoot("reference"), (f) => f.endsWith(".md") && ours(f))) {
     for (const l of readText(md).matchAll(/`((?:registry|components|reference|hooks|lib|templates)\/[^`*<>]+\.(?:tsx|ts|md|json))`/g)) {
       if (!fs.existsSync(fromRoot(l[1]))) problems.push(`${rel(md)}: referenced path not found ${l[1]}`)
     }
@@ -3866,7 +3942,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 - [ ] **Step 1: Sync the representative subset (spec §11 P1)**
 
 ```bash
-npm run sync -- --only button,dialog,chat,item,chart,accordion,login-03,chart-bar-default,forms
+npm run sync -- --only button,dialog,ai-elements/chat,item,chart,accordion,login-03,chart-bar-default,forms
 ```
 
 This covers: simple component (button), overlay (dialog), AI Element (chat), IconPlaceholder showcase (`item-example`), chart component + one chart (`chart-bar-default`), RTL demo (`accordion-rtl`), one block (`login-03`), and form demos (`forms`).
@@ -3965,7 +4041,7 @@ Format:
 }
 ```
 
-Note: the AI Element `message` and the component `message` share a name; key AI Elements as `ai-elements/<name>` (e.g. `"ai-elements/message"`), and update `consistency.ts` lookup to `cats[it.kind === "ai-element" ? \`ai-elements/${it.name}\` : it.name]` and `app/page.tsx` likewise (also make the manifest item lookup in `data.ts` kind-aware: `item(name, kind)`). Add a consistency unit test for the prefixed key.
+Keys are `itemKey` values (Task 4): AI Elements are keyed `ai-elements/<name>` (e.g. `"ai-elements/message"`), components by bare name. `consistency.ts`, `app/page.tsx`, and `data.ts` already look categories up by `itemKey`.
 
 - [ ] **Step 2: Write `TASKS.md`** — at least these tasks, each with 2–6 file paths (guides first, then demos/blocks):
 
@@ -4089,7 +4165,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
 Each batch is one subagent task. Brief per batch: "Write AI-GUIDE.md (+ snippets for full/short tiers) for <items>, following `reference/components/dialog/AI-GUIDE.md` and `reference/components/field/AI-GUIDE.md` as the quality bar, the tier in `reference/categories.json`, the section rules in Task 21 Step 2, and spec §6. Only create files under `reference/components/<item>/` or `reference/ai-elements/<item>/` (AI-GUIDE.md, snippets/). Do NOT run `npm run sync`, `npm run verify`, `npm run build`, or `guide:stamp` — other batches run in parallel in the same working tree. You may run `npx tsc --noEmit` (read-only) to typecheck your snippets. Do not edit generated files."
 
-Shared-state commands are run by the main agent only, sequentially, after each batch returns: `npm run sync -- --upstream-dir <clone> --skip-install` (adds snippets to the demo map), `npm run verify -- --skip-starters`, then `npm run guide:stamp -- <item>` per item.
+Shared-state commands are run by the main agent only, sequentially, after each batch returns: `npm run sync -- --upstream-dir <clone> --skip-install` (adds snippets to the demo map), `npm run verify -- --skip-starters`, then `npm run guide:stamp -- <item key>` per item (`ai-elements/<name>` for AI Elements).
 
 Batches (generated-tier items get no guide):
 
