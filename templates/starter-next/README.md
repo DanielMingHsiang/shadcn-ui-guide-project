@@ -13,10 +13,13 @@ and `TooltipProvider` at the app root.
 
 ## Add components offline
 
-From the shadcn reference repo (`<REF_ROOT>`):
+Start the local registry server from the shadcn reference repo (`<REF_ROOT>`), then add items here:
 
 ```bash
-npx shadcn add <REF_ROOT>/public/r/dialog.json
+node <REF_ROOT>/scripts/registry-serve.mjs        # keep running (http://127.0.0.1:4319)
+REGISTRY_URL=http://127.0.0.1:4319/r npx shadcn add http://127.0.0.1:4319/r/dialog.json
 ```
+
+PowerShell: `$env:REGISTRY_URL="http://127.0.0.1:4319/r"; npx shadcn add http://127.0.0.1:4319/r/dialog.json`
 
 See `<REF_ROOT>/reference/guides/offline-integration.guide.md`.
