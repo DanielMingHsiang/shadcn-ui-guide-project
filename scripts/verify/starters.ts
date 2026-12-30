@@ -1,19 +1,35 @@
-import { execFileSync } from "node:child_process"
+import { execFileSync, spawn } from "node:child_process"
 import fs from "node:fs"
+import net from "node:net"
 import os from "node:os"
 import path from "node:path"
-import type { AddressInfo } from "node:net"
 import { fromRoot } from "../lib/paths"
-import { createRegistryServer } from "../registry-serve.mjs"
 
 const sh = (cmd: string, args: string[], cwd: string, env: Record<string, string> = {}) =>
   execFileSync(cmd, args, { cwd, stdio: "inherit", shell: process.platform === "win32", env: { ...process.env, ...env } })
 
-/** Install + build each starter from a clean copy, after adding items from the local registry server. */
+async function freePort(): Promise<number> {
+  return new Promise((resolve) => {
+    const s = net.createServer().listen(0, "127.0.0.1", () => {
+      const port = (s.address() as net.AddressInfo).port
+      s.close(() => resolve(port))
+    })
+  })
+}
+
+/**
+ * Install + build each starter from a clean copy, after adding items from the local registry.
+ * The registry server runs as a separate process: execFileSync blocks this process's event loop,
+ * so an in-process server could never answer the CLI's requests.
+ */
 export async function runStarters(items = ["dialog", "sidebar"]): Promise<void> {
-  const server = createRegistryServer(fromRoot("public"))
-  await new Promise<void>((r) => server.listen(0, "127.0.0.1", () => r()))
-  const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
+  const port = await freePort()
+  const server = spawn(process.execPath, [fromRoot("scripts", "registry-serve.mjs"), String(port)], { stdio: ["ignore", "pipe", "inherit"] })
+  await new Promise<void>((resolve, reject) => {
+    server.stdout!.once("data", () => resolve())
+    server.once("exit", (code) => reject(new Error(`registry-serve exited with ${code}`)))
+  })
+  const base = `http://127.0.0.1:${port}`
   try {
     for (const s of ["starter-next", "starter-vite"]) {
       const dir = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "starter-")), s)
@@ -24,6 +40,6 @@ export async function runStarters(items = ["dialog", "sidebar"]): Promise<void> 
       sh("npm", ["run", "build"], dir, { NEXT_TELEMETRY_DISABLED: "1" })
     }
   } finally {
-    server.close()
+    server.kill()
   }
 }
