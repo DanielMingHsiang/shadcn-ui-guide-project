@@ -17,8 +17,8 @@ import {
   useTranslation,
   type Translations,
 } from "@/registry/_support/components/language-selector"
-import { Button } from "@/components/ui/button"
-import { ButtonGroup } from "@/components/ui/button-group"
+import { Button } from "@/components/ui-rtl/button"
+import { ButtonGroup } from "@/components/ui-rtl/button-group"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -31,7 +31,7 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+} from "@/components/ui-rtl/dropdown-menu"
 
 const translations: Translations = {
   en: {

@@ -7,7 +7,7 @@
 
 ## Added (1)
 
-- 377 files (initial import)
+- 493 files (initial import)
 
 ## Removed (0)
 
@@ -25,17 +25,56 @@
 
 ## Unconverted MDX (0)
 
-## Rewrites and adaptations (7)
+## Rewrites and adaptations (40)
 
+- `registry/examples/chart-demo.tsx`: adapted from new-york-v4
 - `registry/examples/chat-demo.tsx`: style base-rhea → base-nova
-- `registry/examples/tool-approval.tsx`: style base-rhea → base-nova
-- `registry/examples/tool-basic.tsx`: style base-rhea → base-nova
-- `registry/examples/tool-demo.tsx`: style base-rhea → base-nova
-- `registry/examples/tool-sheet.tsx`: style base-rhea → base-nova
-- `registry/examples/tool-states.tsx`: style base-rhea → base-nova
+- `registry/examples/item-avatar.tsx`: 4 remote image(s) → local placeholder
+- `registry/examples/item-dropdown.tsx`: 3 remote image(s) → local placeholder
+- `registry/examples/item-group.tsx`: 3 remote image(s) → local placeholder
+- `registry/examples/item-header.tsx`: 3 remote image(s) → local placeholder
+- `registry/examples/item-image.tsx`: 1 remote image(s) → local placeholder
+- `registry/examples/form-formisch-array.tsx`: adapted from new-york-v4
+- `registry/examples/form-formisch-checkbox.tsx`: adapted from new-york-v4
+- `registry/examples/form-formisch-complex.tsx`: adapted from new-york-v4
+- `registry/examples/form-formisch-demo.tsx`: adapted from new-york-v4
+- `registry/examples/form-formisch-input.tsx`: adapted from new-york-v4
+- `registry/examples/form-formisch-radiogroup.tsx`: adapted from new-york-v4
+- `registry/examples/form-formisch-select.tsx`: adapted from new-york-v4
+- `registry/examples/form-formisch-switch.tsx`: adapted from new-york-v4
+- `registry/examples/form-formisch-textarea.tsx`: adapted from new-york-v4
+- `registry/examples/form-next-complex.tsx`: adapted from new-york-v4
+- `registry/examples/form-next-demo.tsx`: adapted from new-york-v4
+- `registry/examples/form-rhf-array.tsx`: adapted from new-york-v4
+- `registry/examples/form-rhf-checkbox.tsx`: adapted from new-york-v4
+- `registry/examples/form-rhf-complex.tsx`: adapted from new-york-v4
+- `registry/examples/form-rhf-demo.tsx`: adapted from new-york-v4
+- `registry/examples/form-rhf-input.tsx`: adapted from new-york-v4
+- `registry/examples/form-rhf-password.tsx`: adapted from new-york-v4
+- `registry/examples/form-rhf-radiogroup.tsx`: adapted from new-york-v4
+- `registry/examples/form-rhf-select.tsx`: adapted from new-york-v4
+- `registry/examples/form-rhf-switch.tsx`: adapted from new-york-v4
+- `registry/examples/form-rhf-textarea.tsx`: adapted from new-york-v4
+- `registry/examples/form-tanstack-array.tsx`: adapted from new-york-v4
+- `registry/examples/form-tanstack-checkbox.tsx`: adapted from new-york-v4
+- `registry/examples/form-tanstack-complex.tsx`: adapted from new-york-v4
+- `registry/examples/form-tanstack-demo.tsx`: adapted from new-york-v4
+- `registry/examples/form-tanstack-input.tsx`: adapted from new-york-v4
+- `registry/examples/form-tanstack-radiogroup.tsx`: adapted from new-york-v4
+- `registry/examples/form-tanstack-select.tsx`: adapted from new-york-v4
+- `registry/examples/form-tanstack-switch.tsx`: adapted from new-york-v4
+- `registry/examples/form-tanstack-textarea.tsx`: adapted from new-york-v4
+- `registry/showcase/item-example.tsx`: 15 remote image(s) → local placeholder
+- `registry/charts/chart-bar-default.tsx`: adapted from new-york-v4
 - `registry/_support/components/markdown.tsx`: style base-rhea → base-nova
 
-## Overrides (0)
+## Overrides (5)
+
+- `registry/examples/form-formisch-complex.tsx`: applied
+- `registry/examples/form-formisch-select.tsx`: applied
+- `registry/examples/form-rhf-select.tsx`: applied
+- `registry/examples/form-tanstack-complex.tsx`: applied
+- `registry/examples/form-tanstack-select.tsx`: applied
 
 ## Quarantined (not imported) (0)
 

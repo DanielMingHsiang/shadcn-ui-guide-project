@@ -11,7 +11,7 @@ const ALLOWED = [
   /^reference\/changelog\//,
   /\.official\.md$/,
 ]
-const GENERATED = [/^registry\//, /^components\/ui\//]
+const GENERATED = [/^registry\//, /^components\/ui\//, /^components\/ui-rtl\//]
 
 /** Lines to scan: whole file for code; only fenced code (minus ❌ lines) for Markdown. */
 function scanLines(path: string, text: string): { n: number; line: string }[] {

@@ -1212,6 +1212,53 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "login-03",
+      "type": "registry:block",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/blocks/login-03/components/login-form.tsx",
+          "type": "registry:component",
+          "target": "components/login-form.tsx"
+        },
+        {
+          "path": "components/ui/button.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/card.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/field.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/label.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/separator.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/blocks/login-03/page.tsx",
+          "type": "registry:page",
+          "target": "app/login-03/page.tsx"
+        }
+      ]
     }
   ]
 }

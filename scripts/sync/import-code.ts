@@ -3,6 +3,7 @@ import path from "node:path"
 import { CODE, OUT } from "./config"
 import { rewriteImports } from "./rewrite-imports"
 import { rewriteIconPlaceholders } from "./icon-placeholder"
+import { rewriteRemoteAssets } from "./remote-assets"
 import { listFiles, readText, toPosix, writeText } from "../lib/paths"
 import { sha256 } from "../lib/hash"
 import { cmp } from "../lib/sort"
@@ -44,6 +45,9 @@ export function importCode(upstreamDir: string, outRoot: string, opts: { only?: 
         res.unresolvedIcons.push({ file: outRel, count: icons.unresolved })
         entry.problems.push(`unresolved IconPlaceholder x${icons.unresolved}`)
       }
+      const assets = rewriteRemoteAssets(code)
+      code = assets.code
+      if (assets.count) res.rewrites.push({ file: outRel, note: `${assets.count} remote image(s) → local placeholder` })
       const rw = rewriteImports(code, { kind })
       for (const note of rw.notes) res.rewrites.push({ file: outRel, note })
       for (const u of rw.unresolved) {

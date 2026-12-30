@@ -41,3 +41,7 @@ Official demo files not linked from the doc page.
 ## Showcase (all variants)
 
 - `registry/showcase/button-example.tsx`
+
+## Blocks using this item
+
+- `registry/blocks/login-03/`

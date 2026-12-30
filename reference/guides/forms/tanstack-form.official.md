@@ -16,7 +16,7 @@ We'll start by building the following form. It has a simple text input and a tex
 > Form. It is recommended to add basic browser validation in your production
 > code.
 
-Demo: `form-tanstack-demo` (not imported)
+Demo: `registry/examples/form-tanstack-demo.tsx`
 
 ## Approach
 
@@ -245,7 +245,7 @@ Display errors next to the field using `<FieldError />`. For styling and accessi
 - For input fields, use `field.state.value` and `field.handleChange` on the `<Input />` component.
 - To show errors, add the `aria-invalid` prop to the `<Input />` component and the `data-invalid` prop to the `<Field />` component.
 
-Demo: `form-tanstack-input` (not imported)
+Demo: `registry/examples/form-tanstack-input.tsx`
 
 ```tsx showLineNumbers title="form.tsx" {6,11-14,22}
 <form.Field
@@ -281,7 +281,7 @@ Demo: `form-tanstack-input` (not imported)
 - For textarea fields, use `field.state.value` and `field.handleChange` on the `<Textarea />` component.
 - To show errors, add the `aria-invalid` prop to the `<Textarea />` component and the `data-invalid` prop to the `<Field />` component.
 
-Demo: `form-tanstack-textarea` (not imported)
+Demo: `registry/examples/form-tanstack-textarea.tsx`
 
 ```tsx showLineNumbers title="form.tsx" {6,13-16,24}
 <form.Field
@@ -319,7 +319,7 @@ Demo: `form-tanstack-textarea` (not imported)
 - For select components, use `field.state.value` and `field.handleChange` on the `<Select />` component.
 - To show errors, add the `aria-invalid` prop to the `<SelectTrigger />` component and the `data-invalid` prop to the `<Field />` component.
 
-Demo: `form-tanstack-select` (not imported)
+Demo: `registry/examples/form-tanstack-select.tsx`
 
 ```tsx showLineNumbers title="form.tsx" {6,18-19,23}
 <form.Field
@@ -367,7 +367,7 @@ Demo: `form-tanstack-select` (not imported)
 - For checkbox arrays, use `mode="array"` on the `<form.Field />` component and TanStack Form's array helpers.
 - Remember to add `data-slot="checkbox-group"` to the `<FieldGroup />` component for proper styling and spacing.
 
-Demo: `form-tanstack-checkbox` (not imported)
+Demo: `registry/examples/form-tanstack-checkbox.tsx`
 
 ```tsx showLineNumbers title="form.tsx" {12,17,22-24,44}
 <form.Field
@@ -425,7 +425,7 @@ Demo: `form-tanstack-checkbox` (not imported)
 - For radio groups, use `field.state.value` and `field.handleChange` on the `<RadioGroup />` component.
 - To show errors, add the `aria-invalid` prop to the `<RadioGroupItem />` component and the `data-invalid` prop to the `<Field />` component.
 
-Demo: `form-tanstack-radiogroup` (not imported)
+Demo: `registry/examples/form-tanstack-radiogroup.tsx`
 
 ```tsx showLineNumbers title="form.tsx" {21,29,35}
 <form.Field
@@ -474,7 +474,7 @@ Demo: `form-tanstack-radiogroup` (not imported)
 - For switches, use `field.state.value` and `field.handleChange` on the `<Switch />` component.
 - To show errors, add the `aria-invalid` prop to the `<Switch />` component and the `data-invalid` prop to the `<Field />` component.
 
-Demo: `form-tanstack-switch` (not imported)
+Demo: `registry/examples/form-tanstack-switch.tsx`
 
 ```tsx showLineNumbers title="form.tsx" {6,14,19-21}
 <form.Field
@@ -509,7 +509,7 @@ Demo: `form-tanstack-switch` (not imported)
 
 Here is an example of a more complex form with multiple fields and validation.
 
-Demo: `form-tanstack-complex` (not imported)
+Demo: `registry/examples/form-tanstack-complex.tsx`
 
 ## Resetting the Form
 
@@ -525,7 +525,7 @@ Use `form.reset()` to reset the form to its default values.
 
 TanStack Form provides powerful array field management with `mode="array"`. This allows you to dynamically add, remove, and update array items with full validation support.
 
-Demo: `form-tanstack-array` (not imported)
+Demo: `registry/examples/form-tanstack-array.tsx`
 
 This example demonstrates managing multiple email addresses with array fields. Users can add up to 5 email addresses, remove individual addresses, and each address is validated independently.
 

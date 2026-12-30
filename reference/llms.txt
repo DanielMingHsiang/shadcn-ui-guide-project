@@ -4,14 +4,15 @@
 
 ## Components
 
+- [Accordion](components/accordion/docs.official.md): A vertically stacked set of interactive headings that each reveal a section of content.
 - [Button](components/button/docs.official.md): Displays a button or a component that looks like a button.
+- [Chart](components/chart/docs.official.md): Beautiful charts. Built using Recharts. Copy and paste into your apps.
 - [Dialog](components/dialog/docs.official.md): A window overlaid on either the primary window or another dialog window, rendering the content underneath inert.
-- [Field](components/field/docs.official.md): Combine labels, controls, and help text to compose accessible form fields and grouped inputs.
+- [Item](components/item/docs.official.md): A versatile component for displaying content with media, title, description, and actions.
 
 ## AI Elements
 
 - [Chat](ai-elements/chat/docs.official.md): The thread. Message Scroller keeps your place while the reply streams.
-- [Tool](ai-elements/tool/docs.official.md): Displays a tool call the agent makes, from input to output.
 
 ## Guides
 

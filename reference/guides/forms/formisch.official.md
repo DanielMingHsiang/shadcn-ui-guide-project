@@ -15,7 +15,7 @@ We'll build the following form. It has a simple text input and a textarea. On su
 > validation to show how schema validation and form errors work in Formisch. It
 > is recommended to add basic browser validation in your production code.
 
-Demo: `form-formisch-demo` (not imported)
+Demo: `registry/examples/form-formisch-demo.tsx`
 
 ## Approach
 
@@ -257,7 +257,7 @@ Formisch exposes two ways to bind a field to an element:
 - For input fields, spread `field.props` and provide `value={field.input}`.
 - To show errors, add the `aria-invalid` prop to the `<Input />` component and the `data-invalid` prop to the `<Field />` component.
 
-Demo: `form-formisch-input` (not imported)
+Demo: `registry/examples/form-formisch-input.tsx`
 
 ```tsx showLineNumbers title="form.tsx" {5-8}
 <FormischField of={form} path={["username"]}>
@@ -283,7 +283,7 @@ Demo: `form-formisch-input` (not imported)
 - For textarea fields, spread `field.props` and provide `value={field.input}`.
 - To show errors, add the `aria-invalid` prop to the `<Textarea />` component and the `data-invalid` prop to the `<Field />` component.
 
-Demo: `form-formisch-textarea` (not imported)
+Demo: `registry/examples/form-formisch-textarea.tsx`
 
 ```tsx showLineNumbers title="form.tsx" {7-10}
 <FormischField of={form} path={["about"]}>
@@ -315,7 +315,7 @@ Demo: `form-formisch-textarea` (not imported)
 - For select components, read `field.input` and call `field.onChange` from `<Select />`'s `onValueChange`.
 - To show errors, add the `aria-invalid` prop to the `<SelectTrigger />` component and the `data-invalid` prop to the `<Field />` component.
 
-Demo: `form-formisch-select` (not imported)
+Demo: `registry/examples/form-formisch-select.tsx`
 
 ```tsx showLineNumbers title="form.tsx" {15-19}
 <FormischField of={form} path={["language"]}>
@@ -354,7 +354,7 @@ Demo: `form-formisch-select` (not imported)
 - To show errors, add the `aria-invalid` prop to the `<Checkbox />` component and the `data-invalid` prop to the `<Field />` component.
 - Remember to add `data-slot="checkbox-group"` to the `<FieldGroup />` component for proper styling and spacing.
 
-Demo: `form-formisch-checkbox` (not imported)
+Demo: `registry/examples/form-formisch-checkbox.tsx`
 
 ```tsx showLineNumbers title="form.tsx" {16,19-25}
 <FormischField of={form} path={["tasks"]}>
@@ -406,7 +406,7 @@ Demo: `form-formisch-checkbox` (not imported)
 - For radio groups, read `field.input` and call `field.onChange` from `onValueChange`.
 - To show errors, add the `aria-invalid` prop to the `<RadioGroupItem />` component and the `data-invalid` prop to the `<Field />` component.
 
-Demo: `form-formisch-radiogroup` (not imported)
+Demo: `registry/examples/form-formisch-radiogroup.tsx`
 
 ```tsx showLineNumbers title="form.tsx" {9-13,21}
 <FormischField of={form} path={["plan"]}>
@@ -449,7 +449,7 @@ Demo: `form-formisch-radiogroup` (not imported)
 - For switches, read `field.input` and call `field.onChange` from `onCheckedChange`.
 - To show errors, add the `aria-invalid` prop to the `<Switch />` component and the `data-invalid` prop to the `<Field />` component.
 
-Demo: `form-formisch-switch` (not imported)
+Demo: `registry/examples/form-formisch-switch.tsx`
 
 ```tsx showLineNumbers title="form.tsx" {15-19}
 <FormischField of={form} path={["twoFactor"]}>
@@ -481,7 +481,7 @@ Demo: `form-formisch-switch` (not imported)
 
 Here is an example of a more complex form with multiple fields and validation.
 
-Demo: `form-formisch-complex` (not imported)
+Demo: `registry/examples/form-formisch-complex.tsx`
 
 ## Resetting the Form
 
@@ -507,7 +507,7 @@ reset(form, { initialInput: serverData, keepInput: true })
 
 Formisch provides a `<FieldArray />` component and a set of helper functions for managing dynamic array fields. Use it whenever you need to add, remove, or reorder items.
 
-Demo: `form-formisch-array` (not imported)
+Demo: `registry/examples/form-formisch-array.tsx`
 
 ### Using FieldArray
 

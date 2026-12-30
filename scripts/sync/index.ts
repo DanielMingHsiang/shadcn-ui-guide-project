@@ -7,8 +7,8 @@ import { fetchUpstream } from "./fetch-upstream"
 import { importCode, parseBlockRegistry } from "./import-code"
 import { applyOverrides } from "./overrides"
 import { convertDocs } from "./docs"
-import { parseUiItemNames, installUi, reconcileUi } from "./ui-install"
-import { scanPackages, missingPackages, installPackages, importSpecifiers } from "./deps-scan"
+import { parseUiItemNames, installUi, installUiRtl, reconcileUi } from "./ui-install"
+import { scanPackages, installPackages, importSpecifiers, upstreamInstallSpecs } from "./deps-scan"
 import { pinExactVersions } from "../lib/pin-versions"
 import { genRegistry, mirrorRegistryAssets } from "./gen-registry"
 import { extractApi, renderApiMd } from "./gen-api"
@@ -78,7 +78,10 @@ async function main() {
 
   // 6. ui install (before docs so uiFiles resolve)
   const { names: uiNames, fileless: uiFileless } = parseUiItemNames(up.dir)
-  if (!flag("skip-install")) installUi(uiNames)
+  if (!flag("skip-install")) {
+    installUi(uiNames)
+    installUiRtl(uiNames) // components/ui-rtl for the *-rtl demos
+  }
   const uiMismatch = reconcileUi(uiNames)
   const uiInstalled = uiNames.filter((n) => fs.existsSync(fromRoot(`components/ui/${n}.tsx`)))
 
@@ -110,9 +113,16 @@ async function main() {
     ...listFiles(fromRoot("components/ui")),
     ...listFiles(fromRoot("reference"), (f) => /[\\/]snippets[\\/][^\\/]+\.tsx$/.test(f)),
   ]
-  const pj = JSON.parse(readText(fromRoot("package.json")))
-  const newPackages = missingPackages(scanPackages(codeFiles), pj)
-  installPackages(newPackages)
+  const scanned = scanPackages(codeFiles)
+  // Install on the dependency lines upstream wrote the demos for (e.g. zod 3, not the latest major).
+  const upstreamPj = JSON.parse(readText(path.join(up.dir, CODE.packageJson)))
+  const installed = Object.fromEntries(
+    scanned.filter((p) => fs.existsSync(fromRoot("node_modules", p, "package.json"))).map((p) => [p, JSON.parse(readText(fromRoot("node_modules", p, "package.json"))).version])
+  )
+  const uiOwned = new Set(scanPackages(listFiles(fromRoot("components/ui"))))
+  const specs = upstreamInstallSpecs(scanned, { ...upstreamPj.devDependencies, ...upstreamPj.dependencies }, installed, uiOwned)
+  if (specs.length) console.log(`installing on upstream lines: ${specs.join(" ")}`)
+  installPackages(specs)
   pinExactVersions() // shadcn add / npm may have written caret ranges
   // Local closure: everything an item's ui files AND demos pull in via @/hooks, @/lib, @/registry/_support (transitively, .ts or .tsx).
   const resolveLocal = (spec: string): string | null => {
@@ -196,6 +206,7 @@ async function main() {
     ...listFiles(fromRoot("reference"), (f) => GENERATED_FILE.test(f) || /reference[\\/](changelog|blocks|charts|official-skills)[\\/]/.test(f)),
     fromRoot("reference/INDEX.md"), fromRoot("reference/llms.txt"), fromRoot("reference/VERSIONS.md"), fromRoot("reference/theming/tokens.md"),
     ...allUi,
+    ...listFiles(fromRoot("components", "ui-rtl")),
     ...listFiles(fromRoot("public", "r")),
     fromRoot("registry.json"),
   ]

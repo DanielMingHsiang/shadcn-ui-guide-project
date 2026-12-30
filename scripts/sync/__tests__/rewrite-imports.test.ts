@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { rewriteImports } from "../rewrite-imports"
 
-const r = (code: string, kind: any = "example") => rewriteImports(code, { kind })
+const r = (code: string, kind: Parameters<typeof rewriteImports>[1]["kind"] = "example") => rewriteImports(code, { kind })
 
 describe("rewriteImports", () => {
   it("maps base-nova ui", () => {
@@ -12,8 +12,8 @@ describe("rewriteImports", () => {
     expect(out.code).toContain(`"@/components/ui/bubble"`)
     expect(out.notes).toContain("style base-rhea → base-nova")
   })
-  it("maps ui-rtl to ui", () => {
-    expect(r(`import { Alert } from "@/styles/base-nova/ui-rtl/alert"`).code).toContain(`"@/components/ui/alert"`)
+  it("maps ui-rtl to the RTL component set", () => {
+    expect(r(`import { Alert } from "@/styles/base-nova/ui-rtl/alert"`).code).toContain(`"@/components/ui-rtl/alert"`)
   })
   it("maps registry base ui/lib/hooks", () => {
     const out = r([

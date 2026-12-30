@@ -10,7 +10,7 @@ In this guide, we will take a look at building forms with Next.js using `useActi
 
 We are going to build the following form with a simple text input and a textarea. On submit, we'll use a server action to validate the form data and update the form state.
 
-Demo: `form-next-demo` (not imported)
+Demo: `registry/examples/form-next-demo.tsx`
 
 > **Note:** }>
 > **Note:** The examples on this page intentionally disable browser validation
@@ -357,7 +357,7 @@ export async function demoFormAction(
 
 Here is an example of a more complex form with multiple fields and validation.
 
-Demo: `form-next-complex` (not imported)
+Demo: `registry/examples/form-next-complex.tsx`
 
 ### Schema
 

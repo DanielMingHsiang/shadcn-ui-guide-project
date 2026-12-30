@@ -16,7 +16,7 @@ describe("importCode", () => {
   it("imports examples with rewritten imports", () => {
     const { out, res } = run()
     expect(read(out, "registry/examples/button-outline.tsx")).toContain(`"@/components/ui/button"`)
-    expect(res.demoNames).toEqual(["button-outline", "form-next-demo", "form-rhf-demo"])
+    expect(res.demoNames).toEqual(["avatar-demo", "button-outline", "form-next-demo", "form-rhf-demo"])
   })
   it("imports form demos as adapted examples", () => {
     const { out } = run()
@@ -68,5 +68,10 @@ describe("importCode", () => {
     const { out, res } = run()
     expect(fs.existsSync(path.join(out, "registry/examples/form-next-demo-schema.ts"))).toBe(true)
     expect(res.demoNames).not.toContain("form-next-demo-schema")
+  })
+  it("points remote images at local placeholders and reports it", () => {
+    const { out, res } = run()
+    expect(read(out, "registry/examples/avatar-demo.tsx")).toContain(`src="/placeholders/avatar.svg"`)
+    expect(res.rewrites).toContainEqual({ file: "registry/examples/avatar-demo.tsx", note: "1 remote image(s) → local placeholder" })
   })
 })

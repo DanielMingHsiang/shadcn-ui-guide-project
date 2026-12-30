@@ -183,15 +183,15 @@ Here's a basic field with an input:
 </Field>
 ```
 
-Demo: `registry/examples/field-input.tsx`
+Demo: `field-input` (not imported)
 
 It works with all form controls. Inputs, textareas, selects, checkboxes, radios, switches, sliders, you name it. Here's a full example:
 
-Demo: `registry/examples/field-demo.tsx`
+Demo: `field-demo` (not imported)
 
 Here are some checkbox fields:
 
-Demo: `registry/examples/field-checkbox.tsx`
+Demo: `field-checkbox` (not imported)
 
 You can group fields together using `FieldGroup` and `FieldSet`. Perfect for
 multi-section forms.
@@ -206,16 +206,16 @@ multi-section forms.
 </FieldSet>
 ```
 
-Demo: `registry/examples/field-fieldset.tsx`
+Demo: `field-fieldset` (not imported)
 
 Making it responsive is easy. Use `orientation="responsive"` and it switches
 between vertical and horizontal layouts based on container width. Done.
 
-Demo: `registry/examples/field-responsive.tsx`
+Demo: `field-responsive` (not imported)
 
 Wait, here's more. Wrap your fields in `FieldLabel` to create a selectable field group. Really easy. And it looks great.
 
-Demo: `registry/examples/field-choice-card.tsx`
+Demo: `field-choice-card` (not imported)
 
 ### Item
 
@@ -247,17 +247,17 @@ Here's a basic item:
 </Item>
 ```
 
-Demo: `item-demo` (not imported)
+Demo: `registry/examples/item-demo.tsx`
 
 You can add icons, avatars, or images to the item.
 
-Demo: `item-icon` (not imported)
+Demo: `registry/examples/item-icon.tsx`
 
-Demo: `item-avatar` (not imported)
+Demo: `registry/examples/item-avatar.tsx`
 
 And here's what a list of items looks like with `ItemGroup`:
 
-Demo: `item-group` (not imported)
+Demo: `registry/examples/item-group.tsx`
 
 Need it as a link? Use the `asChild` prop:
 
@@ -275,7 +275,7 @@ Need it as a link? Use the `asChild` prop:
 </Item>
 ```
 
-Demo: `item-link` (not imported)
+Demo: `registry/examples/item-link.tsx`
 
 ### Empty
 

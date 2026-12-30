@@ -12,9 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // Generated / vendored / transient paths (see spec ¡±4 ownership rule).
+    // Generated / vendored / transient paths (see spec section 4, ownership rule).
     "registry/**",
     "components/ui/**",
+    "components/ui-rtl/**",
     "public/r/**",
     ".claude/**",
     "templates/**",

@@ -13,7 +13,7 @@ export function fetchUpstream(opts: { commit?: string } = {}): { dir: string; co
   git(dir, ["init", "-q"])
   git(dir, ["remote", "add", "origin", UPSTREAM_REPO])
   git(dir, ["config", "core.sparseCheckout", "true"])
-  git(dir, ["sparse-checkout", "set", "--no-cone", ...SPARSE_PATHS.map((p) => `/${p}/`), "/LICENSE.md"])
+  git(dir, ["sparse-checkout", "set", "--no-cone", ...SPARSE_PATHS.map((p) => `/${p}/`), "/LICENSE.md", "/apps/v4/package.json"])
   const ref = opts.commit ?? "main"
   git(dir, ["fetch", "-q", "--depth", "1", "--filter=blob:none", "origin", ref])
   git(dir, ["checkout", "-q", "FETCH_HEAD"])

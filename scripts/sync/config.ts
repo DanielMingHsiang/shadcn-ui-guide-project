@@ -44,6 +44,7 @@ export const CODE = {
   siteComponents: `${V4}/components`,
   siteLib: `${V4}/lib`,
   siteHooks: `${V4}/hooks`,
+  packageJson: `${V4}/package.json`,
   skillShadcn: "skills/shadcn",
   skillMigrate: "skills/migrate-radix-to-base",
 } as const

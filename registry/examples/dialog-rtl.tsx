@@ -4,7 +4,7 @@ import {
   useTranslation,
   type Translations,
 } from "@/registry/_support/components/language-selector"
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/ui-rtl/button"
 import {
   Dialog,
   DialogClose,
@@ -14,10 +14,10 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog"
-import { Field, FieldGroup } from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
+} from "@/components/ui-rtl/dialog"
+import { Field, FieldGroup } from "@/components/ui-rtl/field"
+import { Input } from "@/components/ui-rtl/input"
+import { Label } from "@/components/ui-rtl/label"
 
 const translations: Translations = {
   en: {

@@ -34,6 +34,8 @@ export function DemoClient({ path }: { path: string }) {
   const rtl = /-rtl\.tsx$/.test(path)
   const inner = (
     <DemoBoundary path={path}>
+      {/* Demo comes from a module-level cache (one dynamic() per path), so it is stable across renders. */}
+      {/* eslint-disable-next-line react-hooks/static-components */}
       <Demo />
     </DemoBoundary>
   )

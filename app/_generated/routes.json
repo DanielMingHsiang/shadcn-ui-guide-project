@@ -1,15 +1,20 @@
 {
   "components": [
+    "accordion",
     "button",
+    "chart",
     "dialog",
-    "field"
+    "item"
   ],
   "aiElements": [
-    "chat",
-    "tool"
+    "chat"
   ],
-  "blocks": [],
-  "charts": [],
+  "blocks": [
+    "login-03"
+  ],
+  "charts": [
+    "chart-bar-default"
+  ],
   "guides": [
     "react/message-scroller",
     "react/questionnaire",

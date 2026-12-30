@@ -43,3 +43,35 @@ export function installPackages(pkgs: string[]): void {
   if (!pkgs.length) return
   execFileSync("npm", ["install", "--save-exact", ...pkgs], { cwd: repoRoot(), stdio: "inherit", shell: process.platform === "win32" })
 }
+
+/** "^3.25.76" → "3", "^0.4.4" → "0.4"; null for non-caret specs (exact pins, canaries, tags). */
+function caretLine(range: string): string | null {
+  const m = range.match(/^\^(\d+)\.(\d+)/)
+  if (!m) return null
+  return m[1] === "0" ? `0.${m[2]}` : m[1]
+}
+function versionLine(version: string, like: string): string {
+  const [maj, min] = version.split(".")
+  return like.startsWith("0.") ? `${maj}.${min}` : maj
+}
+
+/**
+ * npm install specs so generated code runs on the dependency lines upstream was written for:
+ * missing packages get the upstream range (or latest if upstream does not declare them);
+ * installed packages on a different caret line than upstream are realigned.
+ */
+/** keep: packages owned by the CLI-installed components/ui — their installed versions are never changed. */
+export function upstreamInstallSpecs(pkgs: string[], upstreamDeps: Record<string, string>, installed: Record<string, string>, keep: Set<string> = new Set()): string[] {
+  const out: string[] = []
+  for (const p of pkgs) {
+    const range = upstreamDeps[p]
+    if (!(p in installed)) {
+      out.push(range ? `${p}@${range}` : p)
+      continue
+    }
+    if (keep.has(p)) continue
+    const line = range ? caretLine(range) : null
+    if (line && versionLine(installed[p], line) !== line) out.push(`${p}@${range}`)
+  }
+  return out.sort(cmp)
+}

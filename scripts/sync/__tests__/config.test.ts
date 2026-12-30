@@ -12,6 +12,7 @@ describe("source map", () => {
     expect(EXCLUDED_DOCS).toEqual(expect.arrayContaining(["(root)/figma.mdx", "(root)/_v0.mdx", "(root)/legacy.mdx", "(root)/javascript.mdx", "registry/open-in-v0.mdx"]))
   })
   it("sparse paths include every code source", () => {
-    for (const p of Object.values(CODE)) expect(SPARSE_PATHS.some((s) => p.startsWith(s))).toBe(true)
+    // packageJson is a single file, fetched explicitly by fetchUpstream next to LICENSE.md.
+    for (const [k, p] of Object.entries(CODE)) if (k !== "packageJson") expect(SPARSE_PATHS.some((s) => p.startsWith(s))).toBe(true)
   })
 })

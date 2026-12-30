@@ -11,6 +11,7 @@ const SPECIFIER = /(\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)(["'])(@\/[^"']+)\2/g
 
 export function rewriteImports(
   code: string,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- kind is part of the stable API (used by callers for notes)
   _ctx: { kind: "example" | "showcase" | "block" | "chart" | "support" }
 ): RewriteResult {
   const supportImports = new Set<string>()
@@ -22,7 +23,8 @@ export function rewriteImports(
     let m: RegExpMatchArray | null
     if ((m = spec.match(/^@\/styles\/([\w-]+)\/(ui|ui-rtl)\/(.+)$/))) {
       if (m[1] !== "base-nova") notes.add(`style ${m[1]} → base-nova`)
-      return `@/components/ui/${m[3]}`
+      // ui-rtl demos need the RTL-transformed set (logical classes); see installUiRtl in ui-install.ts.
+      return m[2] === "ui-rtl" ? `@/components/ui-rtl/${m[3]}` : `@/components/ui/${m[3]}`
     }
     if ((m = spec.match(/^@\/registry\/bases\/base\/ui\/(.+)$/))) return `@/components/ui/${m[1]}`
     if (spec === "@/registry/bases/base/lib/utils") return "@/lib/utils"

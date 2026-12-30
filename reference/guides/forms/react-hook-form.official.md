@@ -16,7 +16,7 @@ We are going to build the following form. It has a simple text input and a texta
 > Form. It is recommended to add basic browser validation in your production
 > code.
 
-Demo: `form-rhf-demo` (not imported)
+Demo: `registry/examples/form-rhf-demo.tsx`
 
 ## Approach
 
@@ -215,7 +215,7 @@ Display errors next to the field using `<FieldError />`. For styling and accessi
 - For input fields, spread the `field` object onto the `<Input />` component.
 - To show errors, add the `aria-invalid` prop to the `<Input />` component and the `data-invalid` prop to the `<Field />` component.
 
-Demo: `form-rhf-input` (not imported)
+Demo: `registry/examples/form-rhf-input.tsx`
 
 For simple text inputs, spread the `field` object onto the input.
 
@@ -238,7 +238,7 @@ For simple text inputs, spread the `field` object onto the input.
 - For textarea fields, spread the `field` object onto the `<Textarea />` component.
 - To show errors, add the `aria-invalid` prop to the `<Textarea />` component and the `data-invalid` prop to the `<Field />` component.
 
-Demo: `form-rhf-textarea` (not imported)
+Demo: `registry/examples/form-rhf-textarea.tsx`
 
 For textarea fields, spread the `field` object onto the textarea.
 
@@ -271,7 +271,7 @@ For textarea fields, spread the `field` object onto the textarea.
 - For select components, use `field.value` and `field.onChange` on the `<Select />` component.
 - To show errors, add the `aria-invalid` prop to the `<SelectTrigger />` component and the `data-invalid` prop to the `<Field />` component.
 
-Demo: `form-rhf-select` (not imported)
+Demo: `registry/examples/form-rhf-select.tsx`
 
 ```tsx showLineNumbers title="form.tsx" {5,13,22}
 <Controller
@@ -316,7 +316,7 @@ Demo: `form-rhf-select` (not imported)
 - To show errors, add the `aria-invalid` prop to the `<Checkbox />` component and the `data-invalid` prop to the `<Field />` component.
 - Remember to add `data-slot="checkbox-group"` to the `<FieldGroup />` component for proper styling and spacing.
 
-Demo: `form-rhf-checkbox` (not imported)
+Demo: `registry/examples/form-rhf-checkbox.tsx`
 
 ```tsx showLineNumbers title="form.tsx" {10,15,20-22,38}
 <Controller
@@ -367,7 +367,7 @@ Demo: `form-rhf-checkbox` (not imported)
 - For radio groups, use `field.value` and `field.onChange` on the `<RadioGroup />` component.
 - To show errors, add the `aria-invalid` prop to the `<RadioGroupItem />` component and the `data-invalid` prop to the `<Field />` component.
 
-Demo: `form-rhf-radiogroup` (not imported)
+Demo: `registry/examples/form-rhf-radiogroup.tsx`
 
 ```tsx showLineNumbers title="form.tsx" {12-13,17,25,31}
 <Controller
@@ -411,7 +411,7 @@ Demo: `form-rhf-radiogroup` (not imported)
 - For switches, use `field.value` and `field.onChange` on the `<Switch />` component.
 - To show errors, add the `aria-invalid` prop to the `<Switch />` component and the `data-invalid` prop to the `<Field />` component.
 
-Demo: `form-rhf-switch` (not imported)
+Demo: `registry/examples/form-rhf-switch.tsx`
 
 ```tsx showLineNumbers title="form.tsx" {5,13,18-19}
 <Controller
@@ -444,7 +444,7 @@ Demo: `form-rhf-switch` (not imported)
 
 Here is an example of a more complex form with multiple fields and validation.
 
-Demo: `form-rhf-complex` (not imported)
+Demo: `registry/examples/form-rhf-complex.tsx`
 
 ## Resetting the Form
 
@@ -460,7 +460,7 @@ Use `form.reset()` to reset the form to its default values.
 
 React Hook Form provides a `useFieldArray` hook for managing dynamic array fields. This is useful when you need to add or remove fields dynamically.
 
-Demo: `form-rhf-array` (not imported)
+Demo: `registry/examples/form-rhf-array.tsx`
 
 ### Using useFieldArray
 

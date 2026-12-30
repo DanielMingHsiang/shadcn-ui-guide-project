@@ -18,3 +18,13 @@ describe("parseUiItemNames", () => {
     expect(parseUiItemNames(dir)).toEqual({ names: ["button", "sonner"], fileless: ["form"] })
   })
 })
+
+import { rtlComponentsConfig } from "../ui-install"
+
+describe("rtlComponentsConfig", () => {
+  it("turns on rtl and points the ui alias at components/ui-rtl, leaving everything else", () => {
+    const base = { style: "base-nova", rtl: false, aliases: { components: "@/components", ui: "@/components/ui", lib: "@/lib", utils: "@/lib/utils", hooks: "@/hooks" } }
+    expect(rtlComponentsConfig(base)).toEqual({ ...base, rtl: true, aliases: { ...base.aliases, ui: "@/components/ui-rtl" } })
+    expect(base.rtl).toBe(false)
+  })
+})

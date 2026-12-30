@@ -12,4 +12,5 @@ reference/official-skills/
 public/r/
 registry.json
 components/ui/
+components/ui-rtl/
 templates/**/node_modules/

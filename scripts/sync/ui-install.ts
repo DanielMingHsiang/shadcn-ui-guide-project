@@ -31,3 +31,25 @@ export function reconcileUi(names: string[]): { missingLocally: string[]; extraL
     extraLocally: local.filter((n) => !want.has(n)).sort(),
   }
 }
+
+type ComponentsJson = { rtl?: boolean; aliases: Record<string, string> } & Record<string, unknown>
+
+/** components.json variant used to install the RTL-transformed set into components/ui-rtl. */
+export function rtlComponentsConfig<T extends ComponentsJson>(cfg: T): T {
+  return { ...cfg, rtl: true, aliases: { ...cfg.aliases, ui: "@/components/ui-rtl" } }
+}
+
+/**
+ * Install the RTL-transformed copies (logical classes such as ms-auto / text-start) used by the
+ * upstream *-rtl demos. Temporarily switches components.json, always restores it.
+ */
+export function installUiRtl(names: string[]): void {
+  const file = fromRoot("components.json")
+  const original = readText(file)
+  fs.writeFileSync(file, JSON.stringify(rtlComponentsConfig(JSON.parse(original)), null, 2) + "\n")
+  try {
+    installUi(names)
+  } finally {
+    fs.writeFileSync(file, original)
+  }
+}

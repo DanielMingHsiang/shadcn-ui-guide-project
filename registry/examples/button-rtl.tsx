@@ -6,8 +6,8 @@ import {
   useTranslation,
   type Translations,
 } from "@/registry/_support/components/language-selector"
-import { Button } from "@/components/ui/button"
-import { Spinner } from "@/components/ui/spinner"
+import { Button } from "@/components/ui-rtl/button"
+import { Spinner } from "@/components/ui-rtl/spinner"
 
 const translations: Translations = {
   en: {
