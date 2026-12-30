@@ -127,7 +127,7 @@ export interface Manifest {
   items: Item[]
   blocks: { name: string; files: string[]; registryDependencies: string[] }[]
   charts: { name: string; path: string; adapted: true }[]
-  guides: { path: string; title: string }[]
+  guides: { path: string; title: string; demos: DemoRef[] }[]
   changelog: { path: string; title: string }[]
   hashes: Record<string, string>   // posix path → sha256 for every generated file
   packages: string[]               // npm packages imported by generated code
@@ -1003,7 +1003,8 @@ export interface ImportResult {
   rewrites: { file: string; note: string }[]
   unresolvedImports: { file: string; specifier: string }[]
   unresolvedIcons: { file: string; count: number }[]
-  quarantined: { file: string; reason: string }[]   // not written; see behavior 7
+  quarantined: { file: string; reason: string }[]   // not written; see behavior 8
+  rewrittenHashes: Record<string, string>           // sha256 of rewritten content for EVERY processed file, incl. quarantined
   demoNames: string[]                               // written examples basenames without .tsx
   showcaseNames: string[]                           // e.g. "button-example"
   blockNames: string[]                              // written blocks only
@@ -1247,6 +1248,7 @@ import { CODE, OUT } from "./config"
 import { rewriteImports } from "./rewrite-imports"
 import { rewriteIconPlaceholders } from "./icon-placeholder"
 import { listFiles, readText, toPosix, writeText } from "../lib/paths"
+import { sha256 } from "../lib/hash"
 import { cmp } from "../lib/sort"
 
 export interface ImportResult {
@@ -1255,6 +1257,7 @@ export interface ImportResult {
   unresolvedImports: { file: string; specifier: string }[]
   unresolvedIcons: { file: string; count: number }[]
   quarantined: { file: string; reason: string }[]
+  rewrittenHashes: Record<string, string>
   demoNames: string[]
   showcaseNames: string[]
   blockNames: string[]
@@ -1268,7 +1271,7 @@ type Kind = "example" | "showcase" | "block" | "chart" | "support"
 interface Pending { code: string; binary: boolean; srcAbs: string; supportDeps: string[]; problems: string[]; block?: string }
 
 export function importCode(upstreamDir: string, outRoot: string, opts: { only?: string[] } = {}): ImportResult {
-  const res: ImportResult = { files: [], rewrites: [], unresolvedImports: [], unresolvedIcons: [], quarantined: [], demoNames: [], showcaseNames: [], blockNames: [], chartNames: [] }
+  const res: ImportResult = { files: [], rewrites: [], unresolvedImports: [], unresolvedIcons: [], quarantined: [], rewrittenHashes: {}, demoNames: [], showcaseNames: [], blockNames: [], chartNames: [] }
   const pending = new Map<string, Pending>() // outRel → content
   const queue: { spec: string; from: string }[] = []
   const only = opts.only?.map((o) => o.replace(/^ai-elements\//, ""))
@@ -1361,6 +1364,7 @@ export function importCode(upstreamDir: string, outRoot: string, opts: { only?: 
   for (const [f, e] of pending) if (e.block && badBlocks.has(e.block) && !bad.has(f)) bad.set(f, `block ${e.block} quarantined`)
 
   for (const [f, e] of [...pending].sort(([a], [b]) => cmp(a, b))) {
+    if (!e.binary) res.rewrittenHashes[f] = sha256(e.code)
     if (bad.has(f)) {
       res.quarantined.push({ file: f, reason: bad.get(f)! })
       continue
@@ -1453,7 +1457,8 @@ export function hasOverride(target: string): boolean {
 Authored replacements for generated files that need manual adaptation (e.g. charts using the Radix `Select` API).
 
 - Path mirrors the generated path: `overrides/registry/charts/chart-area-interactive.tsx` replaces `registry/charts/chart-area-interactive.tsx`.
-- First line must be `// override-of: <sha256>` where `<sha256>` is the hash of the rewritten upstream file it replaces (`npx tsx scripts/sync/index.ts --print-hash <generated path>` prints it).
+- First line must be `// override-of: <sha256>` where `<sha256>` is the hash of the rewritten upstream file it replaces. Print it with `npm run sync -- --upstream-dir <clone> --print-hash <generated path>` (computed in memory from upstream, so an existing override does not affect it).
+- An override can also replace a quarantined file (e.g. a demo whose site-only import you rewrote by hand); it is then imported normally.
 - When upstream changes that file, sync still applies the override but reports it as `stale` in `reference/SYNC-REPORT.md`; re-check the override against the new upstream and update the hash.
 ```
 
@@ -1774,6 +1779,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
   - `scanPackages(files: string[]): string[]` — sorted unique npm package names imported by the given absolute file paths.
   - `missingPackages(pkgs: string[], packageJson: { dependencies?: Record<string,string>; devDependencies?: Record<string,string> }): string[]`
   - `installPackages(pkgs: string[]): void` — `npm install --save-exact <pkgs…>`.
+  - `pinExactVersions(): boolean` (in `scripts/lib/pin-versions.ts`) — rewrites every `^`/`~` range in `package.json` to the installed exact version (same logic as Task 1 Step 3); returns true if it changed anything, in which case the caller runs `npm install` once. `shadcn add` installs missing packages with caret ranges, so sync calls this after `installUi` and `installPackages`.
 
 - [ ] **Step 1: Write failing tests**
 
@@ -1799,6 +1805,8 @@ describe("scanPackages", () => {
       `import x from "./x"`,
       `import fs from "node:fs"`,
       `const m = await import("date-fns/locale")`,
+      `export function A() { return <Input id="time-from" type="time" /> }`,
+      `const s = "import x from 'not-a-real-import'"`,
     ].join("\n"))
     expect(scanPackages([f])).toEqual(["@ai-sdk/react", "ai", "date-fns", "react", "recharts"])
   })
@@ -1843,26 +1851,37 @@ Run: `npx vitest run scripts/sync/__tests__/deps-scan.test.ts scripts/sync/__tes
 import { execFileSync } from "node:child_process"
 import { builtinModules } from "node:module"
 import { readText, repoRoot } from "../lib/paths"
+import { cmp } from "../lib/sort"
 
-const SPEC = /(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)["']([^"']+)["']/g
+// Statement-level only, so JSX like <Input id="time-from" /> is never read as an import.
+const SPECS = [
+  /^\s*(?:import|export)\b[^"';]*?\bfrom\s*["']([^"'\n]+)["']/gm,
+  /^\s*import\s*["']([^"'\n]+)["']/gm,
+  /\bimport\s*\(\s*["']([^"'\n]+)["']\s*\)/g,
+]
+const NPM_NAME = /^(@[a-z0-9-~][\w.~-]*\/)?[a-z0-9-~][\w.~-]*$/
 const BUILTIN = new Set(builtinModules)
 
 function pkgName(spec: string): string | null {
   if (spec.startsWith(".") || spec.startsWith("@/") || spec.startsWith("node:") || spec.startsWith("/")) return null
   const parts = spec.split("/")
   const name = spec.startsWith("@") ? parts.slice(0, 2).join("/") : parts[0]
-  return BUILTIN.has(name) ? null : name
+  return BUILTIN.has(name) || !NPM_NAME.test(name) ? null : name
+}
+
+export function importSpecifiers(text: string): string[] {
+  return SPECS.flatMap((re) => [...text.matchAll(re)].map((m) => m[1]))
 }
 
 export function scanPackages(files: string[]): string[] {
   const out = new Set<string>()
   for (const f of files) {
-    for (const m of readText(f).matchAll(SPEC)) {
-      const n = pkgName(m[1])
+    for (const spec of importSpecifiers(readText(f))) {
+      const n = pkgName(spec)
       if (n) out.add(n)
     }
   }
-  return [...out].sort()
+  return [...out].sort(cmp)
 }
 
 export function missingPackages(pkgs: string[], pj: { dependencies?: Record<string, string>; devDependencies?: Record<string, string> }): string[] {
@@ -1916,6 +1935,33 @@ export function reconcileUi(names: string[]): { missingLocally: string[]; extraL
 
 Note for the executor: if upstream `_registry.ts` puts `type` before `name` or on another line, adjust the regex to `/\{[^{}]*?name:\s*"([^"]+)"[^{}]*?type:\s*"registry:ui"[^{}]*?\}/g` and keep the test passing; verify against the real file with `npx tsx -e "import('./scripts/sync/ui-install.ts').then(m=>console.log(m.parseUiItemNames(process.argv[1])))" <upstreamDir>` — expected 64 `names` including `sonner`, and `fileless: ["form"]`.
 
+`scripts/lib/pin-versions.ts`:
+
+```ts
+import { execFileSync } from "node:child_process"
+import fs from "node:fs"
+import { fromRoot, readText, repoRoot, writeText } from "./paths"
+
+export function pinExactVersions(): boolean {
+  const pj = JSON.parse(readText(fromRoot("package.json")))
+  let changed = false
+  for (const k of ["dependencies", "devDependencies"]) {
+    for (const [n, v] of Object.entries<string>(pj[k] ?? {})) {
+      if (!/^[\^~]/.test(v)) continue
+      const installed = fromRoot("node_modules", n, "package.json")
+      if (!fs.existsSync(installed)) continue
+      pj[k][n] = JSON.parse(readText(installed)).version
+      changed = true
+    }
+  }
+  if (changed) {
+    writeText(fromRoot("package.json"), JSON.stringify(pj, null, 2))
+    execFileSync("npm", ["install"], { cwd: repoRoot(), stdio: "inherit", shell: process.platform === "win32" })
+  }
+  return changed
+}
+```
+
 - [ ] **Step 5: Run tests**
 
 Run: `npx vitest run scripts/sync/__tests__/deps-scan.test.ts scripts/sync/__tests__/ui-install.test.ts`
@@ -1948,7 +1994,7 @@ export interface UiApi {
   variants: Record<string, Record<string, string[]>> // cva name → variant key → option names
   defaultVariants: Record<string, Record<string, string>>
   primitives: { module: string; docsUrl: string }[] // "@base-ui/react/button" → https://base-ui.com/react/components/button
-  props: Record<string, { own: string[]; baseUi: string[]; domCount: number }> // per exported component
+  props: Record<string, { own: string[]; baseUi: string[]; dom: string[] }> // per exported component
 }
 ```
 
@@ -1975,7 +2021,8 @@ describe("extractApi(button)", () => {
   it("classifies props", () => {
     expect(api.props.Button.own).toEqual(expect.arrayContaining(["variant", "size"]))
     expect(api.props.Button.baseUi).toEqual(expect.arrayContaining(["render"]))
-    expect(api.props.Button.domCount).toBeGreaterThan(10)
+    expect(api.props.Button.dom.length).toBeGreaterThan(10)
+    expect(api.props.Button.dom).toContain("className")
   })
   it("renders markdown", () => {
     const md = renderApiMd("button", [api])
@@ -1996,6 +2043,7 @@ Run: `npx vitest run scripts/sync/__tests__/gen-api.test.ts`
 import ts from "typescript"
 import path from "node:path"
 import { fromRoot, rel, toPosix } from "../lib/paths"
+import { cmp } from "../lib/sort"
 
 export interface UiApi {
   file: string
@@ -2003,7 +2051,7 @@ export interface UiApi {
   variants: Record<string, Record<string, string[]>>
   defaultVariants: Record<string, Record<string, string>>
   primitives: { module: string; docsUrl: string }[]
-  props: Record<string, { own: string[]; baseUi: string[]; domCount: number }>
+  props: Record<string, { own: string[]; baseUi: string[]; dom: string[] }>
 }
 
 let program: ts.Program | null = null
@@ -2074,15 +2122,16 @@ export function extractApi(uiFileAbs: string, allFiles: string[] = [uiFileAbs]):
     const param = sigs[0]?.getParameters()[0]
     if (!param) continue
     const propsType = checker.getTypeOfSymbolAtLocation(param, decl)
-    const entry = { own: [] as string[], baseUi: [] as string[], domCount: 0 }
+    const entry = { own: [] as string[], baseUi: [] as string[], dom: [] as string[] }
     for (const prop of propsType.getProperties()) {
       const file = toPosix(prop.declarations?.[0]?.getSourceFile().fileName ?? "")
       if (file === toPosix(uiFileAbs)) entry.own.push(prop.name)
       else if (file.includes("/node_modules/@base-ui/")) entry.baseUi.push(prop.name)
-      else entry.domCount++
+      else entry.dom.push(prop.name)
     }
-    entry.own.sort()
-    entry.baseUi.sort()
+    entry.own.sort(cmp)
+    entry.baseUi.sort(cmp)
+    entry.dom.sort(cmp)
     api.props[exp.name] = entry
   }
   api.exports.sort()
@@ -2106,7 +2155,7 @@ export function renderApiMd(item: string, apis: UiApi[]): string {
       out.push(`### \`${comp}\` props`, "")
       out.push(`- shadcn-level: ${p.own.length ? p.own.map((x) => `\`${x}\``).join(", ") : "none"}`)
       out.push(`- Base UI: ${p.baseUi.length ? p.baseUi.map((x) => `\`${x}\``).join(", ") : "none"}`)
-      out.push(`- plus ${p.domCount} standard DOM/React props`, "")
+      out.push(`- DOM/React (${p.dom.length}): ${p.dom.map((x) => `\`${x}\``).join(", ")}`, "")
     }
   }
   return out.join("\n")
@@ -2116,7 +2165,7 @@ export function renderApiMd(item: string, apis: UiApi[]): string {
 - [ ] **Step 4: Run tests; adjust classification if needed**
 
 Run: `npx vitest run scripts/sync/__tests__/gen-api.test.ts`
-Expected: PASS. If `variant`/`size` are classified as `domCount` because they come from `VariantProps<typeof buttonVariants>` (declared in `class-variance-authority`), extend the rule: properties whose declaration file contains `/class-variance-authority/` count as `own`. Re-run until PASS.
+Expected: PASS. If `variant`/`size` are classified as `domCount` because they come from `VariantProps<typeof buttonVariants>` (declared in `class-variance-authority`), extend the rule: properties whose declaration file contains `/class-variance-authority/` count as `own` (not `dom`). Re-run until PASS.
 
 - [ ] **Step 5: Commit**
 
@@ -2305,7 +2354,9 @@ export function renderIndexMd(items: Item[], tokensByPath: Record<string, number
   return out.join("\n")
 }
 
-export function renderLlmsTxt(items: Item[], guides: { path: string; title: string }[]): string {
+/** hasGuide(i): whether reference/<dir>/AI-GUIDE.md exists; otherwise link docs.official.md (generated tier) or api.md (ui-only). */
+export function renderLlmsTxt(items: Item[], guides: { path: string; title: string }[], hasGuide: (i: Item) => boolean = () => true): string {
+  const link = (i: Item) => `${dirOf(i)}/${hasGuide(i) ? "AI-GUIDE.md" : i.docPath ? "docs.official.md" : "api.md"}`
   const out = [
     "# shadcn/ui Base UI reference",
     "",
@@ -2314,9 +2365,9 @@ export function renderLlmsTxt(items: Item[], guides: { path: string; title: stri
     "## Components",
     "",
   ]
-  for (const i of items.filter((x) => x.kind === "component")) out.push(`- [${i.title}](${dirOf(i)}/AI-GUIDE.md): ${i.description}`)
+  for (const i of items.filter((x) => x.kind !== "ai-element")) out.push(`- [${i.title}](${link(i)}): ${i.description}`)
   out.push("", "## AI Elements", "")
-  for (const i of items.filter((x) => x.kind === "ai-element")) out.push(`- [${i.title}](${dirOf(i)}/AI-GUIDE.md): ${i.description}`)
+  for (const i of items.filter((x) => x.kind === "ai-element")) out.push(`- [${i.title}](${link(i)}): ${i.description}`)
   out.push("", "## Guides", "")
   for (const g of guides) out.push(`- [${g.title}](${g.path.replace(/^reference\//, "")})`)
   out.push("", "## Changelog", "", "- [Upstream changelog entries](changelog/)")
@@ -2568,7 +2619,7 @@ import { CODE, DOC_SECTIONS, EXCLUDED_DOCS, OUT, type DocSection } from "./confi
 import { cmp } from "../lib/sort"
 import { convertMdx } from "./mdx-to-md"
 import { readText, toPosix, writeText, fromRoot } from "../lib/paths"
-import type { Item } from "./types"
+import type { DemoRef, Item } from "./types"
 
 export interface DocsOptions {
   outRoot: string
@@ -2581,7 +2632,7 @@ export interface DocsOptions {
 
 export function convertDocs(upstreamDir: string, o: DocsOptions) {
   const items: Item[] = []
-  const guides: { path: string; title: string }[] = []
+  const guides: { path: string; title: string; demos: DemoRef[] }[] = []
   const changelog: { path: string; title: string }[] = []
   const unconverted: { file: string; line: number; text: string }[] = []
   const excluded: string[] = []
@@ -2645,14 +2696,14 @@ export function convertDocs(upstreamDir: string, o: DocsOptions) {
       } else if (s.kind === "changelog") {
         changelog.push({ path: dest, title: res.title })
       } else {
-        guides.push({ path: dest, title: res.title })
+        guides.push({ path: dest, title: res.title, demos: res.demos })
       }
     }
   }
 
   // Unreferenced demos: referenced by NO doc page. Assign each to the item with the longest
   // matching name prefix (components win ties over AI Elements), e.g. context-menu-x → context-menu.
-  const referenced = new Set(items.flatMap((i) => i.demos.map((d) => d.name)))
+  const referenced = new Set([...items, ...guides].flatMap((x) => x.demos.map((d) => d.name)))
   const candidates = [...items].sort((a, b) => b.name.length - a.name.length || (a.kind === "component" ? -1 : 1))
   for (const n of o.demoNames) {
     if (referenced.has(n)) continue
@@ -2669,6 +2720,7 @@ Note: `uiFiles` for composite items (data-table, date-picker, AI Elements) is fi
 
 ```ts
 import fs from "node:fs"
+import os from "node:os"
 import path from "node:path"
 import { execFileSync } from "node:child_process"
 import { CODE, OUT, UPSTREAM_REPO } from "./config"
@@ -2677,7 +2729,8 @@ import { importCode, parseBlockRegistry } from "./import-code"
 import { applyOverrides } from "./overrides"
 import { convertDocs } from "./docs"
 import { parseUiItemNames, installUi, reconcileUi } from "./ui-install"
-import { scanPackages, missingPackages, installPackages } from "./deps-scan"
+import { scanPackages, missingPackages, installPackages, importSpecifiers } from "./deps-scan"
+import { pinExactVersions } from "../lib/pin-versions"
 import { extractApi, renderApiMd } from "./gen-api"
 import { renderExamplesMd, renderDepsMd } from "./gen-item-files"
 import { renderIndexMd, renderLlmsTxt, renderDemoMap } from "./gen-indexes"
@@ -2688,7 +2741,7 @@ import { fromRoot, listFiles, readText, rel, writeText, repoRoot } from "../lib/
 import { sha256 } from "../lib/hash"
 import { cmp } from "../lib/sort"
 import { approxTokens } from "../lib/tokens"
-import type { Item, Manifest, SyncReport } from "./types"
+import { itemKey, type Item, type Manifest, type SyncReport } from "./types"
 
 function arg(name: string): string | undefined {
   const i = process.argv.indexOf(`--${name}`)
@@ -2723,8 +2776,17 @@ function main() {
 
   // 3. code
   const imp = importCode(up.dir, root, { only })
-  const preOverride = Object.fromEntries(imp.files.map((f) => [f, sha256(readText(fromRoot(f)))]))
-  const overrides = applyOverrides(root, preOverride)
+  const overrides = applyOverrides(root, imp.rewrittenHashes)
+  // An override may rescue a quarantined file: treat it as imported from here on.
+  for (const o of overrides) {
+    if (imp.files.includes(o.file)) continue
+    imp.files.push(o.file)
+    if (o.file.startsWith(`${OUT.examples}/`) && o.file.endsWith(".tsx")) imp.demoNames.push(path.posix.basename(o.file, ".tsx"))
+    if (o.file.startsWith(`${OUT.charts}/`)) imp.chartNames.push(path.posix.basename(o.file, ".tsx"))
+  }
+  imp.files.sort(cmp)
+  imp.demoNames.sort(cmp)
+  imp.chartNames.sort(cmp)
 
   // 4. skills
   copyTree(path.join(up.dir, CODE.skillShadcn), fromRoot(OUT.skillShadcn))
@@ -2767,7 +2829,29 @@ function main() {
   const pj = JSON.parse(readText(fromRoot("package.json")))
   const newPackages = missingPackages(scanPackages(codeFiles), pj)
   installPackages(newPackages)
-  for (const it of items) it.npmDeps = scanPackages(it.uiFiles.map((f) => fromRoot(f))).filter((p) => p !== "react")
+  pinExactVersions() // shadcn add / npm may have written caret ranges
+  // Local closure: everything an item's ui files AND demos pull in via @/hooks, @/lib, @/registry/_support (transitively, .ts or .tsx).
+  const resolveLocal = (spec: string): string | null => {
+    const m = spec.match(/^@\/((?:hooks|lib|registry\/_support)\/.+)$/)
+    if (!m) return null
+    return ["", ".ts", ".tsx", "/index.ts", "/index.tsx"].map((x) => m[1] + x).find((c) => fs.existsSync(fromRoot(c)) && fs.statSync(fromRoot(c)).isFile()) ?? null
+  }
+  const closure = (start: string[]): string[] => {
+    const seen = new Set<string>()
+    const stack = [...start]
+    while (stack.length) {
+      const f = stack.pop()!
+      if (seen.has(f) || !fs.existsSync(fromRoot(f))) continue
+      seen.add(f)
+      for (const spec of importSpecifiers(readText(fromRoot(f)))) {
+        const local = resolveLocal(spec)
+        if (local) stack.push(local)
+      }
+    }
+    return [...seen].sort(cmp)
+  }
+  const itemClosure = new Map(items.map((it) => [itemKey(it), closure([...it.uiFiles, ...it.demos.filter((d) => d.path).map((d) => d.path)])]))
+  for (const it of items) it.npmDeps = scanPackages(itemClosure.get(itemKey(it))!.map((f) => fromRoot(f))).filter((p) => p !== "react" && p !== "react-dom")
 
   // 8. per-item files
   const allUi = listFiles(fromRoot("components/ui"))
@@ -2777,7 +2861,8 @@ function main() {
     const apiFiles = own.length ? own : it.uiFiles
     writeText(fromRoot(dir, "api.md"), renderApiMd(it.name, apiFiles.map((f) => extractApi(fromRoot(f), allUi))))
     if (it.kind !== "ui-only") writeText(fromRoot(dir, "examples.md"), renderExamplesMd(it, it.showcase, it.blocks))
-    const hooksLib = [...new Set(it.uiFiles.flatMap((f) => [...readText(fromRoot(f)).matchAll(/["']@\/(hooks|lib)\/([\w-]+)["']/g)].map((m) => `${m[1]}/${m[2]}.ts`)))].filter((p) => fs.existsSync(fromRoot(p))).sort()
+    // Files to copy besides ui files: hooks, lib, and support files reached from the item's ui files and demos.
+    const hooksLib = itemClosure.get(itemKey(it))!.filter((p) => /^(hooks|lib|registry\/_support)\//.test(p))
     writeText(fromRoot(dir, "deps.md"), renderDepsMd(it, hooksLib, new Set(uiInstalled)))
   }
 
@@ -2808,7 +2893,8 @@ function main() {
   const tokensByPath: Record<string, number> = {}
   for (const f of listFiles(fromRoot("reference"), (f) => f.endsWith("AI-GUIDE.md"))) tokensByPath[rel(f)] = approxTokens(readText(f))
   writeText(fromRoot("reference/INDEX.md"), renderIndexMd(items, tokensByPath))
-  writeText(fromRoot("reference/llms.txt"), renderLlmsTxt(items, docs.guides))
+  const dirOfItem = (i: Item) => (i.kind === "ai-element" ? `reference/ai-elements/${i.name}` : `reference/components/${i.name}`)
+  writeText(fromRoot("reference/llms.txt"), renderLlmsTxt(items, docs.guides, (i) => fs.existsSync(fromRoot(dirOfItem(i), "AI-GUIDE.md"))))
   writeText(fromRoot("reference/blocks/INDEX.md"), ["# Blocks (generated)", "", ...blocks.map((b) => `- \`registry/blocks/${b.name}/\` — uses ${b.registryDependencies.join(", ")}`)].join("\n"))
   writeText(fromRoot("reference/charts/INDEX.md"), ["# Charts (generated, adapted from new-york-v4)", "", ...imp.chartNames.map((c) => `- \`registry/charts/${c}.tsx\``)].join("\n"))
 
@@ -2874,7 +2960,14 @@ function nextRelease(commitDate: string): string {
 }
 
 if (process.argv.includes("--print-hash")) {
-  console.log(sha256(readText(fromRoot(arg("print-hash")!))))
+  // Hash of the rewritten UPSTREAM content (before overrides), computed in a temp dir.
+  const dir = arg("upstream-dir")
+  if (!dir) throw new Error("--print-hash needs --upstream-dir <clone>")
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "print-hash-"))
+  const res = importCode(dir, tmp)
+  const target = arg("print-hash")!
+  if (!res.rewrittenHashes[target]) throw new Error(`not a generated code path: ${target}`)
+  console.log(res.rewrittenHashes[target])
 } else {
   main()
 }
@@ -2915,7 +3008,7 @@ For each "Unresolved imports" entry: if the upstream file exists elsewhere, exte
 - [ ] **Step 3: Typecheck generated code**
 
 Run: `npx tsc --noEmit`
-Expected: exit 0. If errors come from missing packages, re-run sync (it installs them). If errors come from rewritten Radix APIs in charts, create an override per `scripts/sync/overrides/README.md` (write the Base UI version of the file; first line `// override-of: <hash from --print-hash>`).
+Expected: exit 0. If errors come from missing packages, re-run sync (it installs them). If errors come from rewritten Radix APIs in charts, create an override per `scripts/sync/overrides/README.md` (write the Base UI version of the file; first line `// override-of: <hash from npm run sync -- --upstream-dir <clone> --print-hash <path>>`).
 
 - [ ] **Step 4: Commit the generated subset**
 
@@ -3259,7 +3352,9 @@ export default async function Page({ params }: { params: Promise<{ name: string 
 
 ```tsx
 import { Markdown } from "@/app/_site/markdown"
-import { exists, read, routes } from "@/app/_site/data"
+import { DemoPreview } from "@/app/_site/demo-preview"
+import { SourceView } from "@/app/_site/source-view"
+import { exists, manifest, read, routes } from "@/app/_site/data"
 
 export function generateStaticParams() {
   return routes().guides.map((g) => ({ path: g.split("/") }))
@@ -3272,6 +3367,13 @@ export default async function Page({ params }: { params: Promise<{ path: string[
   return (
     <main className="mx-auto max-w-4xl p-6">
       <Markdown source={read(`${base}.official.md`)} />
+      {manifest().guides.find((g) => g.path === `${base}.official.md`)?.demos.filter((d) => d.path).map((d) => (
+        <section key={d.path} className="mt-6">
+          <h3 className="mb-2 text-sm font-medium">{d.section || "Demo"}</h3>
+          <DemoPreview path={d.path} />
+          <SourceView path={d.path} />
+        </section>
+      ))}
       {exists(guide) && (
         <>
           <hr className="my-8" />
@@ -3400,7 +3502,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 - Test: `scripts/sync/__tests__/gen-registry.test.ts`
 
 **Interfaces:**
-- Produces: `buildRegistryJson(manifest: Manifest, uiNames: string[]): RegistryJson` and `genRegistry(manifest, uiNames): void` (writes `registry.json`, runs `npx shadcn build`, which writes `public/r/*.json`).
+  - Produces: `buildRegistryJson(manifest: Manifest, uiNames: string[], uiImports: Record<string, string[]>, libFiles?: string[]): RegistryJson` and `genRegistry(manifest, uiNames): void` (writes `registry.json`, runs `npx shadcn build`, which writes `public/r/*.json`).
 
 `registry.json` shape (shadcn registry schema):
 
@@ -3488,7 +3590,9 @@ describe("buildRegistryJson", () => {
 ```ts
 // Spike result: registryDependencies "./<name>.json" resolved offline with shadcn 4.24.1 (fill in after Step 1).
 import { execFileSync } from "node:child_process"
-import { fromRoot, readText, repoRoot, writeText } from "../lib/paths"
+import { fromRoot, listFiles, readText, rel, repoRoot, writeText } from "../lib/paths"
+import { cmp } from "../lib/sort"
+import { importSpecifiers } from "./deps-scan"
 import type { Manifest } from "./types"
 
 interface RegistryFile { path: string; type: string; target?: string }
@@ -3497,8 +3601,23 @@ export interface RegistryJson { $schema: string; name: string; homepage: string;
 
 const dep = (n: string) => `./${n}.json`
 
-export function buildRegistryJson(m: Manifest, uiNames: string[], uiImports: Record<string, string[]>): RegistryJson {
+/**
+ * uiImports: posix file → local imports it uses, as registry item names:
+ *   "@/components/ui/button" → "button", "@/hooks/use-mobile" → "use-mobile", "@/lib/utils" → "utils".
+ * libFiles: hooks/*.ts(x) and lib/*.ts(x) to publish as registry:hook / registry:lib items.
+ */
+export function buildRegistryJson(m: Manifest, uiNames: string[], uiImports: Record<string, string[]>, libFiles: string[] = []): RegistryJson {
   const items: RegistryItem[] = []
+  for (const f of [...libFiles].sort(cmp)) {
+    const name = f.replace(/^(hooks|lib)\//, "").replace(/\.tsx?$/, "")
+    items.push({
+      name,
+      type: f.startsWith("hooks/") ? "registry:hook" : "registry:lib",
+      dependencies: [],
+      registryDependencies: (uiImports[f] ?? []).filter((d) => d !== name).sort(cmp).map(dep),
+      files: [{ path: f, type: f.startsWith("hooks/") ? "registry:hook" : "registry:lib" }],
+    })
+  }
   const byFile = new Map(m.items.flatMap((i) => i.uiFiles.map((f) => [f, i] as const)))
   for (const n of [...uiNames].sort()) {
     const file = `components/ui/${n}.tsx`
@@ -3507,7 +3626,7 @@ export function buildRegistryJson(m: Manifest, uiNames: string[], uiImports: Rec
       name: n,
       type: "registry:ui",
       dependencies: owner?.npmDeps ?? [],
-      registryDependencies: (uiImports[file] ?? []).filter((d) => d !== n).sort().map(dep),
+      registryDependencies: (uiImports[file] ?? []).filter((d) => d !== n).sort(cmp).map(dep),
       files: [{ path: file, type: "registry:ui" }],
     })
   }
@@ -3529,17 +3648,29 @@ export function buildRegistryJson(m: Manifest, uiNames: string[], uiImports: Rec
 }
 
 export function genRegistry(m: Manifest, uiNames: string[]): void {
+  const libFiles = [...listFiles(fromRoot("hooks")), ...listFiles(fromRoot("lib"))].map(rel).filter((f) => /\.tsx?$/.test(f))
+  const localName = (spec: string) => spec.match(/^@\/(?:components\/ui|hooks|lib)\/([\w-]+)$/)?.[1] ?? null
   const uiImports: Record<string, string[]> = {}
-  for (const n of uiNames) {
-    const f = `components/ui/${n}.tsx`
-    uiImports[f] = [...readText(fromRoot(f)).matchAll(/["']@\/components\/ui\/([\w-]+)["']/g)].map((x) => x[1])
+  for (const f of [...uiNames.map((n) => `components/ui/${n}.tsx`), ...libFiles]) {
+    uiImports[f] = [...new Set(importSpecifiers(readText(fromRoot(f))).map(localName).filter((x): x is string => !!x))]
   }
-  writeText(fromRoot("registry.json"), JSON.stringify(buildRegistryJson(m, uiNames, uiImports), null, 2))
+  writeText(fromRoot("registry.json"), JSON.stringify(buildRegistryJson(m, uiNames, uiImports, libFiles), null, 2))
   execFileSync("npx", ["shadcn", "build"], { cwd: repoRoot(), stdio: "inherit", shell: process.platform === "win32" })
 }
 ```
 
-Add `hooks` and `lib` items (`use-mobile`, `use-highlighted-code`, `utils`) the same way, with `type` `registry:hook` / `registry:lib`; add `"./utils.json"` to every ui item's `registryDependencies` if the CLI does not provide `utils` itself (check in the spike).
+`hooks/*` and `lib/*` (e.g. `use-mobile`, `use-highlighted-code`, `utils`, `highlighter`) are published as `registry:hook` / `registry:lib` items, and every ui/hook/lib item lists the local items it imports (`@/hooks/use-mobile` → `./use-mobile.json`, `@/lib/utils` → `./utils.json`). The spike (Step 1) confirms whether the CLI also needs `./utils.json` explicitly; it is included either way.
+
+Add to the Step 2 test:
+
+```ts
+  it("adds hook/lib items and local hook deps", () => {
+    const r2 = buildRegistryJson(manifest, ["sidebar"], { "components/ui/sidebar.tsx": ["use-mobile", "utils", "button"], "hooks/use-mobile.ts": [] }, ["hooks/use-mobile.ts", "lib/utils.ts"])
+    expect(r2.items.find((i) => i.name === "use-mobile")!.type).toBe("registry:hook")
+    expect(r2.items.find((i) => i.name === "utils")!.type).toBe("registry:lib")
+    expect(r2.items.find((i) => i.name === "sidebar")!.registryDependencies).toEqual(["./button.json", "./use-mobile.json", "./utils.json"])
+  })
+```
 
 - [ ] **Step 4: Enable step 12 in `index.ts`**
 
@@ -3746,7 +3877,7 @@ export function runConsistency(): string[] {
   for (const it of m.items) if (!index.includes(`[${it.name}]`)) problems.push(`INDEX.md missing ${it.name}`)
   for (const f of Object.keys(m.hashes)) if (!fs.existsSync(fromRoot(f))) problems.push(`manifest lists missing file ${f}`)
   // Only files we author or generate ourselves; upstream text (*.official.md, changelog, skills) cites paths of other projects.
-  const ours = (f: string) => !/\.official\.md$/.test(f) && !/[\\/](changelog|official-skills)[\\/]/.test(f)
+  const ours = (f: string) => !/\.official\.md$/.test(f) && !/[\\/](changelog|official-skills)[\\/]/.test(f) && !/SYNC-REPORT\.md$/.test(f)
   for (const md of listFiles(fromRoot("reference"), (f) => f.endsWith(".md") && ours(f))) {
     for (const l of readText(md).matchAll(/`((?:registry|components|reference|hooks|lib|templates)\/[^`*<>]+\.(?:tsx|ts|md|json))`/g)) {
       if (!fs.existsSync(fromRoot(l[1]))) problems.push(`${rel(md)}: referenced path not found ${l[1]}`)
@@ -3834,12 +3965,22 @@ const known = new Set<string>(JSON.parse(fs.readFileSync("app/_generated/routes.
 for (const o of OVERLAYS.filter((x) => known.has(x.route))) {
   test(`overlay opens and closes: ${o.route}`, async ({ page }) => {
     await page.goto(o.route)
+    await expect(page.locator("[data-demo-loading]")).toHaveCount(0, { timeout: 30_000 })
     const demo = page.locator("[data-demo]").first()
     const trigger = demo.locator(o.trigger).first()
+    // Portal-rendered overlay content only: never inside a demo container (inline Command lists)
+    // and never in-page slots such as tabs-content.
+    const popup = page.locator([
+      "[role=dialog]", "[role=alertdialog]", "[role=menu]", "[role=listbox]", "[role=tooltip]",
+      "[data-slot=popover-content]", "[data-slot=hover-card-content]", "[data-slot=tooltip-content]",
+      "[data-slot=drawer-content]", "[data-slot=sheet-content]", "[data-slot=select-content]",
+      "[data-slot=dropdown-menu-content]", "[data-slot=context-menu-content]", "[data-slot=menubar-content]",
+      "[data-slot=combobox-content]",
+    ].map((sel) => `${sel}:not([data-demo] *)`).join(", ")).first()
+    await expect(popup).toBeHidden()
     if (o.route.endsWith("context-menu")) await trigger.click({ button: "right" })
     else if (o.route.endsWith("hover-card") || o.route.endsWith("tooltip")) await trigger.hover()
     else await trigger.click()
-    const popup = page.locator("[role=dialog], [role=alertdialog], [role=menu], [role=listbox], [role=tooltip], [data-slot$=-content], [data-slot$=-popup]").first()
     await expect(popup).toBeVisible()
     await page.keyboard.press("Escape")
     await expect(popup).toBeHidden()
@@ -3987,7 +4128,7 @@ Expected: exit 0; ~87 doc items + ui-only items; ~600 examples, 69 showcase, ~30
 
 | Failure | Fix |
 |---|---|
-| `tsc` error in a chart using Radix `Select` (`onValueChange` signature, `SelectValue placeholder`) | Write an override under `scripts/sync/overrides/registry/charts/<file>` using the Base UI select API from `reference/components/select/api.md`; header hash via `npm run sync -- --print-hash registry/charts/<file>` computed before overriding (temporarily move the override aside, re-sync, print, restore) |
+| `tsc` error in a chart using Radix `Select` (`onValueChange` signature, `SelectValue placeholder`) | Write an override under `scripts/sync/overrides/registry/charts/<file>` using the Base UI select API from `reference/components/select/api.md`; header hash via `npm run sync -- --upstream-dir <clone> --print-hash registry/charts/<file>` |
 | `tsc` error from a missing package | Re-run sync (installs it); if it is a type-only package, `npm install --save-exact -D <pkg>` |
 | Unresolved site-internal import | Extend `resolveSupport` roots (with a fixture test) or accept and report; the page shows "Not imported" and the render test must allow it: add the demo path to a `scripts/verify/known-unrenderable.json` list with reason, and make `render.spec.ts` skip `[data-demo-error]` entries listed there |
 | Runtime error in a demo | Check whether it needs a provider (add to `DemoPreview` wrapper) or browser-only API; otherwise override or list in `known-unrenderable.json` |
@@ -4051,13 +4192,13 @@ Example row format:
 
 ```markdown
 ## Settings form with validation
-- reference/guides/forms/react-hook-form.official.md
-- reference/components/field/AI-GUIDE.md
-- reference/components/field/examples.md
-- registry/examples/<a real form-rhf-* demo path from reference/guides/forms/react-hook-form.official.md>
+- `reference/guides/forms/react-hook-form.official.md`
+- `reference/components/field/AI-GUIDE.md`
+- `reference/components/field/examples.md`
+- `registry/examples/<a real form-rhf-* demo path from reference/guides/forms/react-hook-form.official.md>`
 ```
 
-(Replace the angle-bracket line with an actual path when writing the file; the consistency check rejects paths that do not exist.)
+(Every path is wrapped in backticks so the consistency path check sees it. Replace the angle-bracket line with an actual path when writing the file; the check rejects paths that do not exist.)
 
 Every listed path must exist (consistency check enforces it).
 
