@@ -1,0 +1,1742 @@
+{
+  "release": "2026.12",
+  "upstream": {
+    "repo": "https://github.com/shadcn-ui/ui.git",
+    "commit": "00d00f6a6c64c5854dcfa5be1351d9f00c57383c"
+  },
+  "cli": "4.24.1",
+  "items": [
+    {
+      "name": "button",
+      "kind": "component",
+      "title": "Button",
+      "description": "Displays a button or a component that looks like a button.",
+      "docPath": "reference/components/button/docs.official.md",
+      "demos": [
+        {
+          "name": "button-demo",
+          "section": "",
+          "path": "registry/examples/button-demo.tsx",
+          "referenced": true
+        },
+        {
+          "name": "button-size",
+          "section": "Size",
+          "path": "registry/examples/button-size.tsx",
+          "referenced": true
+        },
+        {
+          "name": "button-default",
+          "section": "Default",
+          "path": "registry/examples/button-default.tsx",
+          "referenced": true
+        },
+        {
+          "name": "button-outline",
+          "section": "Outline",
+          "path": "registry/examples/button-outline.tsx",
+          "referenced": true
+        },
+        {
+          "name": "button-secondary",
+          "section": "Secondary",
+          "path": "registry/examples/button-secondary.tsx",
+          "referenced": true
+        },
+        {
+          "name": "button-ghost",
+          "section": "Ghost",
+          "path": "registry/examples/button-ghost.tsx",
+          "referenced": true
+        },
+        {
+          "name": "button-destructive",
+          "section": "Destructive",
+          "path": "registry/examples/button-destructive.tsx",
+          "referenced": true
+        },
+        {
+          "name": "button-link",
+          "section": "Link",
+          "path": "registry/examples/button-link.tsx",
+          "referenced": true
+        },
+        {
+          "name": "button-icon",
+          "section": "Icon",
+          "path": "registry/examples/button-icon.tsx",
+          "referenced": true
+        },
+        {
+          "name": "button-with-icon",
+          "section": "With Icon",
+          "path": "registry/examples/button-with-icon.tsx",
+          "referenced": true
+        },
+        {
+          "name": "button-rounded",
+          "section": "Rounded",
+          "path": "registry/examples/button-rounded.tsx",
+          "referenced": true
+        },
+        {
+          "name": "button-spinner",
+          "section": "Spinner",
+          "path": "registry/examples/button-spinner.tsx",
+          "referenced": true
+        },
+        {
+          "name": "button-group-demo",
+          "section": "Button Group",
+          "path": "registry/examples/button-group-demo.tsx",
+          "referenced": true
+        },
+        {
+          "name": "button-render",
+          "section": "As Link",
+          "path": "registry/examples/button-render.tsx",
+          "referenced": true
+        },
+        {
+          "name": "button-rtl",
+          "section": "RTL",
+          "path": "registry/examples/button-rtl.tsx",
+          "referenced": true
+        },
+        {
+          "name": "button-group-dropdown",
+          "section": "",
+          "path": "registry/examples/button-group-dropdown.tsx",
+          "referenced": false
+        },
+        {
+          "name": "button-group-input",
+          "section": "",
+          "path": "registry/examples/button-group-input.tsx",
+          "referenced": false
+        },
+        {
+          "name": "button-group-input-group",
+          "section": "",
+          "path": "registry/examples/button-group-input-group.tsx",
+          "referenced": false
+        },
+        {
+          "name": "button-group-nested",
+          "section": "",
+          "path": "registry/examples/button-group-nested.tsx",
+          "referenced": false
+        },
+        {
+          "name": "button-group-orientation",
+          "section": "",
+          "path": "registry/examples/button-group-orientation.tsx",
+          "referenced": false
+        },
+        {
+          "name": "button-group-popover",
+          "section": "",
+          "path": "registry/examples/button-group-popover.tsx",
+          "referenced": false
+        },
+        {
+          "name": "button-group-rtl",
+          "section": "",
+          "path": "registry/examples/button-group-rtl.tsx",
+          "referenced": false
+        },
+        {
+          "name": "button-group-select",
+          "section": "",
+          "path": "registry/examples/button-group-select.tsx",
+          "referenced": false
+        },
+        {
+          "name": "button-group-separator",
+          "section": "",
+          "path": "registry/examples/button-group-separator.tsx",
+          "referenced": false
+        },
+        {
+          "name": "button-group-size",
+          "section": "",
+          "path": "registry/examples/button-group-size.tsx",
+          "referenced": false
+        },
+        {
+          "name": "button-group-split",
+          "section": "",
+          "path": "registry/examples/button-group-split.tsx",
+          "referenced": false
+        }
+      ],
+      "showcase": "registry/showcase/button-example.tsx",
+      "blocks": [],
+      "uiFiles": [
+        "components/ui/button-group.tsx",
+        "components/ui/button.tsx",
+        "components/ui/dropdown-menu.tsx",
+        "components/ui/field.tsx",
+        "components/ui/input-group.tsx",
+        "components/ui/input.tsx",
+        "components/ui/popover.tsx",
+        "components/ui/select.tsx",
+        "components/ui/spinner.tsx",
+        "components/ui/textarea.tsx",
+        "components/ui/tooltip.tsx"
+      ],
+      "npmDeps": [
+        "@base-ui/react",
+        "@tabler/icons-react",
+        "class-variance-authority",
+        "cn",
+        "lucide-react"
+      ],
+      "adapted": false
+    },
+    {
+      "name": "chat",
+      "kind": "ai-element",
+      "title": "Chat",
+      "description": "The thread. Message Scroller keeps your place while the reply streams.",
+      "docPath": "reference/ai-elements/chat/docs.official.md",
+      "demos": [
+        {
+          "name": "chat-demo",
+          "section": "",
+          "path": "registry/examples/chat-demo.tsx",
+          "referenced": true
+        }
+      ],
+      "showcase": null,
+      "blocks": [],
+      "uiFiles": [
+        "components/ui/bubble.tsx",
+        "components/ui/button.tsx",
+        "components/ui/code-block.tsx",
+        "components/ui/dropdown-menu.tsx",
+        "components/ui/empty.tsx",
+        "components/ui/input-group.tsx",
+        "components/ui/message-scroller.tsx",
+        "components/ui/message.tsx",
+        "components/ui/tooltip.tsx",
+        "components/ui/trace.tsx"
+      ],
+      "npmDeps": [
+        "@ai-sdk/react",
+        "@base-ui/react",
+        "@shadcn/helpers",
+        "@shadcn/react",
+        "ai",
+        "class-variance-authority",
+        "cn",
+        "lucide-react",
+        "motion",
+        "shiki",
+        "streamdown"
+      ],
+      "adapted": true
+    },
+    {
+      "name": "dialog",
+      "kind": "component",
+      "title": "Dialog",
+      "description": "A window overlaid on either the primary window or another dialog window, rendering the content underneath inert.",
+      "docPath": "reference/components/dialog/docs.official.md",
+      "demos": [
+        {
+          "name": "dialog-demo",
+          "section": "",
+          "path": "registry/examples/dialog-demo.tsx",
+          "referenced": true
+        },
+        {
+          "name": "dialog-close-button",
+          "section": "Custom Close Button",
+          "path": "registry/examples/dialog-close-button.tsx",
+          "referenced": true
+        },
+        {
+          "name": "dialog-no-close-button",
+          "section": "No Close Button",
+          "path": "registry/examples/dialog-no-close-button.tsx",
+          "referenced": true
+        },
+        {
+          "name": "dialog-sticky-footer",
+          "section": "Sticky Footer",
+          "path": "registry/examples/dialog-sticky-footer.tsx",
+          "referenced": true
+        },
+        {
+          "name": "dialog-scrollable-content",
+          "section": "Scrollable Content",
+          "path": "registry/examples/dialog-scrollable-content.tsx",
+          "referenced": true
+        },
+        {
+          "name": "dialog-rtl",
+          "section": "RTL",
+          "path": "registry/examples/dialog-rtl.tsx",
+          "referenced": true
+        }
+      ],
+      "showcase": "registry/showcase/dialog-example.tsx",
+      "blocks": [],
+      "uiFiles": [
+        "components/ui/button.tsx",
+        "components/ui/dialog.tsx",
+        "components/ui/field.tsx",
+        "components/ui/input.tsx",
+        "components/ui/label.tsx"
+      ],
+      "npmDeps": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn",
+        "lucide-react"
+      ],
+      "adapted": false
+    },
+    {
+      "name": "field",
+      "kind": "component",
+      "title": "Field",
+      "description": "Combine labels, controls, and help text to compose accessible form fields and grouped inputs.",
+      "docPath": "reference/components/field/docs.official.md",
+      "demos": [
+        {
+          "name": "field-demo",
+          "section": "",
+          "path": "registry/examples/field-demo.tsx",
+          "referenced": true
+        },
+        {
+          "name": "field-input",
+          "section": "Input",
+          "path": "registry/examples/field-input.tsx",
+          "referenced": true
+        },
+        {
+          "name": "field-textarea",
+          "section": "Textarea",
+          "path": "registry/examples/field-textarea.tsx",
+          "referenced": true
+        },
+        {
+          "name": "field-select",
+          "section": "Select",
+          "path": "registry/examples/field-select.tsx",
+          "referenced": true
+        },
+        {
+          "name": "field-slider",
+          "section": "Slider",
+          "path": "registry/examples/field-slider.tsx",
+          "referenced": true
+        },
+        {
+          "name": "field-fieldset",
+          "section": "Fieldset",
+          "path": "registry/examples/field-fieldset.tsx",
+          "referenced": true
+        },
+        {
+          "name": "field-checkbox",
+          "section": "Checkbox",
+          "path": "registry/examples/field-checkbox.tsx",
+          "referenced": true
+        },
+        {
+          "name": "field-radio",
+          "section": "Radio",
+          "path": "registry/examples/field-radio.tsx",
+          "referenced": true
+        },
+        {
+          "name": "field-switch",
+          "section": "Switch",
+          "path": "registry/examples/field-switch.tsx",
+          "referenced": true
+        },
+        {
+          "name": "field-choice-card",
+          "section": "Choice Card",
+          "path": "registry/examples/field-choice-card.tsx",
+          "referenced": true
+        },
+        {
+          "name": "field-group",
+          "section": "Field Group",
+          "path": "registry/examples/field-group.tsx",
+          "referenced": true
+        },
+        {
+          "name": "field-rtl",
+          "section": "RTL",
+          "path": "registry/examples/field-rtl.tsx",
+          "referenced": true
+        },
+        {
+          "name": "field-responsive",
+          "section": "Responsive Layout",
+          "path": "registry/examples/field-responsive.tsx",
+          "referenced": true
+        }
+      ],
+      "showcase": "registry/showcase/field-example.tsx",
+      "blocks": [],
+      "uiFiles": [
+        "components/ui/button.tsx",
+        "components/ui/checkbox.tsx",
+        "components/ui/field.tsx",
+        "components/ui/input.tsx",
+        "components/ui/radio-group.tsx",
+        "components/ui/select.tsx",
+        "components/ui/slider.tsx",
+        "components/ui/switch.tsx",
+        "components/ui/textarea.tsx"
+      ],
+      "npmDeps": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "cn",
+        "lucide-react"
+      ],
+      "adapted": false
+    },
+    {
+      "name": "tool",
+      "kind": "ai-element",
+      "title": "Tool",
+      "description": "Displays a tool call the agent makes, from input to output.",
+      "docPath": "reference/ai-elements/tool/docs.official.md",
+      "demos": [
+        {
+          "name": "tool-demo",
+          "section": "",
+          "path": "registry/examples/tool-demo.tsx",
+          "referenced": true
+        },
+        {
+          "name": "tool-states",
+          "section": "States",
+          "path": "registry/examples/tool-states.tsx",
+          "referenced": true
+        },
+        {
+          "name": "tool-sheet",
+          "section": "Output in a Sheet",
+          "path": "registry/examples/tool-sheet.tsx",
+          "referenced": true
+        },
+        {
+          "name": "tool-approval",
+          "section": "Approval",
+          "path": "registry/examples/tool-approval.tsx",
+          "referenced": true
+        },
+        {
+          "name": "tool-basic",
+          "section": "",
+          "path": "registry/examples/tool-basic.tsx",
+          "referenced": false
+        }
+      ],
+      "showcase": null,
+      "blocks": [],
+      "uiFiles": [
+        "components/ui/bubble.tsx",
+        "components/ui/button.tsx",
+        "components/ui/code-block.tsx",
+        "components/ui/item.tsx",
+        "components/ui/message.tsx",
+        "components/ui/sheet.tsx",
+        "components/ui/trace.tsx"
+      ],
+      "npmDeps": [
+        "@ai-sdk/react",
+        "@base-ui/react",
+        "@shadcn/helpers",
+        "ai",
+        "class-variance-authority",
+        "cn",
+        "lucide-react"
+      ],
+      "adapted": true
+    }
+  ],
+  "blocks": [],
+  "charts": [],
+  "guides": [
+    {
+      "path": "reference/guides/react/message-scroller.official.md",
+      "title": "Message Scroller",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/react/questionnaire.official.md",
+      "title": "Questionnaire",
+      "demos": [
+        {
+          "name": "questionnaire-demo",
+          "section": "Basic usage",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "questionnaire-multiple",
+          "section": "Multiple selection",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "questionnaire-freeform",
+          "section": "Freeform answers",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "questionnaire-skip",
+          "section": "Explicit skip",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "questionnaire-shortcuts",
+          "section": "Answer shortcuts",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "questionnaire-validation",
+          "section": "Validation",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "questionnaire-controlled",
+          "section": "Controlled navigation",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "questionnaire-resume",
+          "section": "Resume with defaults",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "questionnaire-conditional",
+          "section": "Conditional items",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "questionnaire-navigation-state",
+          "section": "Navigation state",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "questionnaire-progress",
+          "section": "Custom progress",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "questionnaire-animated",
+          "section": "Animated items",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "questionnaire-card",
+          "section": "Card composition",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "questionnaire-dialog",
+          "section": "Dialog composition",
+          "path": "",
+          "referenced": true
+        }
+      ]
+    },
+    {
+      "path": "reference/guides/utils/scroll-fade.official.md",
+      "title": "scroll-fade",
+      "demos": [
+        {
+          "name": "scroll-fade-demo",
+          "section": "",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "scroll-fade-overflow",
+          "section": "No Overflow, No Fade",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "scroll-fade-horizontal",
+          "section": "Horizontal Scrolling",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "scroll-fade-edge",
+          "section": "Edge Fades",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "scroll-fade-size",
+          "section": "Fade Size",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "scroll-fade-none",
+          "section": "Disabling the Fade",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "scroll-fade-rtl",
+          "section": "RTL",
+          "path": "",
+          "referenced": true
+        }
+      ]
+    },
+    {
+      "path": "reference/guides/utils/shimmer.official.md",
+      "title": "shimmer",
+      "demos": [
+        {
+          "name": "shimmer-demo",
+          "section": "",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "shimmer-marker",
+          "section": "With Marker",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "shimmer-color",
+          "section": "Color",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "shimmer-duration",
+          "section": "Duration",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "shimmer-spread",
+          "section": "Spread",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "shimmer-angle",
+          "section": "Angle",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "shimmer-once",
+          "section": "Play Once",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "shimmer-none",
+          "section": "Disabling the Shimmer",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "shimmer-rtl",
+          "section": "RTL",
+          "path": "",
+          "referenced": true
+        }
+      ]
+    },
+    {
+      "path": "reference/guides/helpers/ai-sdk.official.md",
+      "title": "AI SDK",
+      "demos": [
+        {
+          "name": "ai-sdk-helper-demo",
+          "section": "Usage",
+          "path": "",
+          "referenced": true
+        }
+      ]
+    },
+    {
+      "path": "reference/guides/helpers/tanstack-ai.official.md",
+      "title": "TanStack AI",
+      "demos": [
+        {
+          "name": "tanstack-ai-helper-demo",
+          "section": "Usage",
+          "path": "",
+          "referenced": true
+        }
+      ]
+    },
+    {
+      "path": "reference/guides/forms/formisch.official.md",
+      "title": "Formisch",
+      "demos": [
+        {
+          "name": "form-formisch-demo",
+          "section": "Demo",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "form-formisch-input",
+          "section": "Input",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "form-formisch-textarea",
+          "section": "Textarea",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "form-formisch-select",
+          "section": "Select",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "form-formisch-checkbox",
+          "section": "Checkbox",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "form-formisch-radiogroup",
+          "section": "Radio Group",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "form-formisch-switch",
+          "section": "Switch",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "form-formisch-complex",
+          "section": "Complex Forms",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "form-formisch-array",
+          "section": "Array Fields",
+          "path": "",
+          "referenced": true
+        }
+      ]
+    },
+    {
+      "path": "reference/guides/forms/index.official.md",
+      "title": "Forms",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/forms/next.official.md",
+      "title": "Next.js",
+      "demos": [
+        {
+          "name": "form-next-demo",
+          "section": "Demo",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "form-next-complex",
+          "section": "Complex Forms",
+          "path": "",
+          "referenced": true
+        }
+      ]
+    },
+    {
+      "path": "reference/guides/forms/react-hook-form.official.md",
+      "title": "React Hook Form",
+      "demos": [
+        {
+          "name": "form-rhf-demo",
+          "section": "Demo",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "form-rhf-input",
+          "section": "Input",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "form-rhf-textarea",
+          "section": "Textarea",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "form-rhf-select",
+          "section": "Select",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "form-rhf-checkbox",
+          "section": "Checkbox",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "form-rhf-radiogroup",
+          "section": "Radio Group",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "form-rhf-switch",
+          "section": "Switch",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "form-rhf-complex",
+          "section": "Complex Forms",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "form-rhf-array",
+          "section": "Array Fields",
+          "path": "",
+          "referenced": true
+        }
+      ]
+    },
+    {
+      "path": "reference/guides/forms/tanstack-form.official.md",
+      "title": "TanStack Form",
+      "demos": [
+        {
+          "name": "form-tanstack-demo",
+          "section": "Demo",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "form-tanstack-input",
+          "section": "Input",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "form-tanstack-textarea",
+          "section": "Textarea",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "form-tanstack-select",
+          "section": "Select",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "form-tanstack-checkbox",
+          "section": "Checkbox",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "form-tanstack-radiogroup",
+          "section": "Radio Group",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "form-tanstack-switch",
+          "section": "Switch",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "form-tanstack-complex",
+          "section": "Complex Forms",
+          "path": "",
+          "referenced": true
+        },
+        {
+          "name": "form-tanstack-array",
+          "section": "Array Fields",
+          "path": "",
+          "referenced": true
+        }
+      ]
+    },
+    {
+      "path": "reference/guides/dark-mode/astro.official.md",
+      "title": "Astro",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/dark-mode/index.official.md",
+      "title": "Dark Mode",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/dark-mode/next.official.md",
+      "title": "Next.js",
+      "demos": [
+        {
+          "name": "mode-toggle",
+          "section": "Add a mode toggle",
+          "path": "",
+          "referenced": true
+        }
+      ]
+    },
+    {
+      "path": "reference/guides/dark-mode/remix.official.md",
+      "title": "Remix",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/dark-mode/tanstack-start.official.md",
+      "title": "TanStack Start",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/dark-mode/vite.official.md",
+      "title": "Vite",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/rtl/index.official.md",
+      "title": "RTL",
+      "demos": [
+        {
+          "name": "card-rtl",
+          "section": "",
+          "path": "",
+          "referenced": true
+        }
+      ]
+    },
+    {
+      "path": "reference/guides/rtl/next.official.md",
+      "title": "Next.js",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/rtl/start.official.md",
+      "title": "TanStack Start",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/rtl/vite.official.md",
+      "title": "Vite",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/installation/astro.official.md",
+      "title": "Astro",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/installation/gatsby.official.md",
+      "title": "Gatsby",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/installation/index.official.md",
+      "title": "Installation",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/installation/laravel.official.md",
+      "title": "Laravel",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/installation/manual.official.md",
+      "title": "Manual Installation",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/installation/next.official.md",
+      "title": "Next.js",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/installation/react-router.official.md",
+      "title": "React Router",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/installation/remix.official.md",
+      "title": "Remix",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/installation/tanstack-router.official.md",
+      "title": "TanStack Router",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/installation/tanstack.official.md",
+      "title": "TanStack Start",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/installation/vite.official.md",
+      "title": "Vite",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/core/_blocks.official.md",
+      "title": "Blocks",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/core/cli.official.md",
+      "title": "shadcn",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/core/components-json.official.md",
+      "title": "components.json",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/core/directory.official.md",
+      "title": "Registry Directory",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/core/index.official.md",
+      "title": "Introduction",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/core/mcp.official.md",
+      "title": "MCP Server",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/core/monorepo.official.md",
+      "title": "Monorepo",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/core/new.official.md",
+      "title": "Your project is ready!",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/core/official.official.md",
+      "title": "Official shadcn/ui Website",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/core/package-imports.official.md",
+      "title": "Package Imports",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/core/react-19.official.md",
+      "title": "Next.js 15 + React 19",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/core/skills.official.md",
+      "title": "Skills",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/core/tailwind-v4.official.md",
+      "title": "Tailwind v4",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/core/theming.official.md",
+      "title": "Theming",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/core/typeset.official.md",
+      "title": "Typeset",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/registry/api-reference.official.md",
+      "title": "API Reference",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/registry/authentication.official.md",
+      "title": "Authentication",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/registry/dynamic-search.official.md",
+      "title": "Dynamic Search",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/registry/examples.official.md",
+      "title": "Examples",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/registry/faq.official.md",
+      "title": "FAQ",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/registry/getting-started.official.md",
+      "title": "Getting Started",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/registry/github.official.md",
+      "title": "GitHub Registries",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/registry/health.official.md",
+      "title": "Registry Health",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/registry/index.official.md",
+      "title": "Introduction",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/registry/mcp.official.md",
+      "title": "MCP Server",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/registry/namespace.official.md",
+      "title": "Namespaces",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/registry/registry-index.official.md",
+      "title": "Registry Directory",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/registry/registry-item-json.official.md",
+      "title": "registry-item.json",
+      "demos": []
+    },
+    {
+      "path": "reference/guides/registry/registry-json.official.md",
+      "title": "registry.json",
+      "demos": []
+    }
+  ],
+  "changelog": [
+    {
+      "path": "reference/changelog/2023-06-new-cli.official.md",
+      "title": "June 2023 - New CLI, Styles and more"
+    },
+    {
+      "path": "reference/changelog/2023-07-javascript.official.md",
+      "title": "July 2023 - JavaScript"
+    },
+    {
+      "path": "reference/changelog/2023-12-new-components.official.md",
+      "title": "December 2023 - New Components"
+    },
+    {
+      "path": "reference/changelog/2024-03-blocks.official.md",
+      "title": "March 2024 - Introducing Blocks"
+    },
+    {
+      "path": "reference/changelog/2024-03-breadcrumb-otp.official.md",
+      "title": "March 2024 - Breadcrumb and Input OTP"
+    },
+    {
+      "path": "reference/changelog/2024-04-lift-mode.official.md",
+      "title": "April 2024 - Lift Mode"
+    },
+    {
+      "path": "reference/changelog/2024-08-npx-shadcn-init.official.md",
+      "title": "August 2024 - npx shadcn init"
+    },
+    {
+      "path": "reference/changelog/2024-10-react-19.official.md",
+      "title": "October 2024 - React 19"
+    },
+    {
+      "path": "reference/changelog/2024-10-sidebar.official.md",
+      "title": "October 2024 - Sidebar"
+    },
+    {
+      "path": "reference/changelog/2024-11-icons.official.md",
+      "title": "November 2024 - Icons"
+    },
+    {
+      "path": "reference/changelog/2024-12-monorepo.official.md",
+      "title": "December 2024 - Monorepo Support"
+    },
+    {
+      "path": "reference/changelog/2025-01-blocks.official.md",
+      "title": "January 2025 - Blocks Community"
+    },
+    {
+      "path": "reference/changelog/2025-02-registry-schema.official.md",
+      "title": "February 2025 - Updated Registry Schema"
+    },
+    {
+      "path": "reference/changelog/2025-02-tailwind-v4.official.md",
+      "title": "February 2025 - Tailwind v4"
+    },
+    {
+      "path": "reference/changelog/2025-04-cross-framework.official.md",
+      "title": "April 2025 - Cross-framework Route Support"
+    },
+    {
+      "path": "reference/changelog/2025-04-mcp.official.md",
+      "title": "April 2025 - MCP"
+    },
+    {
+      "path": "reference/changelog/2025-04-shadcn-2-5.official.md",
+      "title": "April 2025 - shadcn 2.5.0"
+    },
+    {
+      "path": "reference/changelog/2025-05-new-site.official.md",
+      "title": "May 2025 - New Site"
+    },
+    {
+      "path": "reference/changelog/2025-06-calendar.official.md",
+      "title": "June 2025 - Calendar Component"
+    },
+    {
+      "path": "reference/changelog/2025-06-radix-ui.official.md",
+      "title": "June 2025 - radix-ui Migration"
+    },
+    {
+      "path": "reference/changelog/2025-07-local-file-support.official.md",
+      "title": "July 2025 - Local File Support"
+    },
+    {
+      "path": "reference/changelog/2025-07-universal-registry.official.md",
+      "title": "July 2025 - Universal Registry Items"
+    },
+    {
+      "path": "reference/changelog/2025-08-cli-3-mcp.official.md",
+      "title": "August 2025 - shadcn CLI 3.0 and MCP Server"
+    },
+    {
+      "path": "reference/changelog/2025-09-registry-index.official.md",
+      "title": "September 2025 - Registry Index"
+    },
+    {
+      "path": "reference/changelog/2025-10-new-components.official.md",
+      "title": "October 2025 - New Components"
+    },
+    {
+      "path": "reference/changelog/2025-10-registry-directory.official.md",
+      "title": "October 2025 - Registry Directory"
+    },
+    {
+      "path": "reference/changelog/2025-12-shadcn-create.official.md",
+      "title": "December 2025 - npx shadcn create"
+    },
+    {
+      "path": "reference/changelog/2026-01-base-ui.official.md",
+      "title": "January 2026 - Base UI Documentation"
+    },
+    {
+      "path": "reference/changelog/2026-01-inline-side-styles.official.md",
+      "title": "January 2026 - Inline Start and End Styles"
+    },
+    {
+      "path": "reference/changelog/2026-01-rtl.official.md",
+      "title": "January 2026 - RTL Support"
+    },
+    {
+      "path": "reference/changelog/2026-02-blocks.official.md",
+      "title": "February 2026 - Blocks for Radix and Base UI"
+    },
+    {
+      "path": "reference/changelog/2026-02-radix-ui.official.md",
+      "title": "February 2026 - Unified Radix UI Package"
+    },
+    {
+      "path": "reference/changelog/2026-03-cli-v4.official.md",
+      "title": "March 2026 - shadcn/cli v4"
+    },
+    {
+      "path": "reference/changelog/2026-03-luma.official.md",
+      "title": "March 2026 - Introducing Luma"
+    },
+    {
+      "path": "reference/changelog/2026-04-component-composition.official.md",
+      "title": "April 2026 - Component Composition"
+    },
+    {
+      "path": "reference/changelog/2026-04-partial-preset-apply.official.md",
+      "title": "April 2026 - Partial Preset Apply"
+    },
+    {
+      "path": "reference/changelog/2026-04-pointer-cursor.official.md",
+      "title": "April 2026 - Pointer Cursor"
+    },
+    {
+      "path": "reference/changelog/2026-04-preset-commands.official.md",
+      "title": "April 2026 - shadcn preset"
+    },
+    {
+      "path": "reference/changelog/2026-04-sera.official.md",
+      "title": "April 2026 - Introducing Sera"
+    },
+    {
+      "path": "reference/changelog/2026-04-shadcn-apply.official.md",
+      "title": "April 2026 - shadcn apply"
+    },
+    {
+      "path": "reference/changelog/2026-05-package-imports-target-aliases.official.md",
+      "title": "May 2026 - Package Imports and Target Aliases"
+    },
+    {
+      "path": "reference/changelog/2026-05-registry-include.official.md",
+      "title": "May 2026 - Registry Include and Validate"
+    },
+    {
+      "path": "reference/changelog/2026-05-rhea.official.md",
+      "title": "May 2026 - Introducing Rhea"
+    },
+    {
+      "path": "reference/changelog/2026-05-shadcn-eject.official.md",
+      "title": "May 2026 - shadcn eject"
+    },
+    {
+      "path": "reference/changelog/2026-06-chat-components.official.md",
+      "title": "June 2026 - Components for Chat Interfaces"
+    },
+    {
+      "path": "reference/changelog/2026-06-github-registries.official.md",
+      "title": "June 2026 - GitHub Registries"
+    },
+    {
+      "path": "reference/changelog/2026-07-base-ui-default.official.md",
+      "title": "July 2026 - Base UI as the Default"
+    },
+    {
+      "path": "reference/changelog/2026-07-dynamic-search.official.md",
+      "title": "July 2026 - Dynamic Search"
+    },
+    {
+      "path": "reference/changelog/2026-07-helpers.official.md",
+      "title": "July 2026 - Introducing @shadcn/helpers"
+    },
+    {
+      "path": "reference/changelog/2026-07-react-aria.official.md",
+      "title": "July 2026 - React Aria"
+    },
+    {
+      "path": "reference/changelog/2026-07-toast.official.md",
+      "title": "July 2026 - Toast"
+    },
+    {
+      "path": "reference/changelog/2026-07-typeset.official.md",
+      "title": "July 2026 - Introducing shadcn/typeset"
+    },
+    {
+      "path": "reference/changelog/2026-08-helpers-human-in-the-loop.official.md",
+      "title": "August 2026 - Human in the Loop"
+    },
+    {
+      "path": "reference/changelog/2026-08-private-github-registries.official.md",
+      "title": "August 2026 - Private GitHub Registries"
+    },
+    {
+      "path": "reference/changelog/2026-08-questionnaire.official.md",
+      "title": "August 2026 - Questionnaire"
+    },
+    {
+      "path": "reference/changelog/2026-09-cn.official.md",
+      "title": "September 2026 - cn"
+    },
+    {
+      "path": "reference/changelog/2026-10-ai-elements.official.md",
+      "title": "October 2026 - Trace, Code Block and AI Elements"
+    },
+    {
+      "path": "reference/changelog/index.official.md",
+      "title": "Changelog"
+    }
+  ],
+  "hashes": {
+    ".claude/skills/shadcn/SKILL.md": "d14f1e8deb946bce9f139aaca6554b63eb245faa71f86b2072c189ba35ab3944",
+    ".claude/skills/shadcn/agents/openai.yml": "35db91b1eef58b2abe01da9b88577de5a44e233b740cd93d692ddeeadd2afe4d",
+    ".claude/skills/shadcn/assets/shadcn-small.png": "0fc54fa8ba94eb783735add86c07232cc45a60ea3b84b87a46475dcadb028d25",
+    ".claude/skills/shadcn/assets/shadcn.png": "b0e338189a77db5adaa2619dfedb192709afa81a7a6f2514e7941498f54e44db",
+    ".claude/skills/shadcn/assets/showcase/color-pair.tsx": "6028f0b677912216822fdaf76ae6b8863c429916ed4a9626b73f4de4506f8ee4",
+    ".claude/skills/shadcn/assets/showcase/preview-states.css": "8d9e3cec24dd01b11c5ba12196d0376a131797d9ad247ea624e66eb8bbf61b0e",
+    ".claude/skills/shadcn/assets/showcase/state-matrix.tsx": "07794119fe05ff735358b3f8ca30a8297617ab64dfb3901dce4d89fe5f443458",
+    ".claude/skills/shadcn/cli.md": "f774a3521897a62536a9865da7b48e8e5d9bbb0a2c7699c410bce727411cabec",
+    ".claude/skills/shadcn/customization.md": "a19e81c78843df255e85755e52659268d793845add845b34ad8091f62bff3af9",
+    ".claude/skills/shadcn/design-system-page.md": "c541d661af159548744be3e27f79e7da710ab83f9afd448a4346f7ff1531d328",
+    ".claude/skills/shadcn/design-system.md": "24dad0d9818bea251d7e20e48ae537c2ee42847feccf3f08c025167acec3a619",
+    ".claude/skills/shadcn/evals/evals.json": "28800b5805110c478b354796b664b6962ce1c5c4c53e4a850f7472850222f603",
+    ".claude/skills/shadcn/mcp.md": "8d696b4e45b7d0e337367248513bd9acebe8f3bcfd7b748c775e5a337c8f38c8",
+    ".claude/skills/shadcn/registry.md": "4f239be36bd2b58e17047db1ca80ab7da00e15a8b73242e5e4d50d113c4caa05",
+    ".claude/skills/shadcn/rules/base-vs-radix.md": "df2753285e78ae87a7495c9b0904f0af6a349c768daa87a86d77bb9312665129",
+    ".claude/skills/shadcn/rules/chat.md": "4b4610d487ddc9751f3cfe0c554a06560ac723fcc2460abad77a1d3c7c9a4b95",
+    ".claude/skills/shadcn/rules/composition.md": "6996d0c1953382579aa0427ceb6b1812e45401f601fe9203c0074e9360607507",
+    ".claude/skills/shadcn/rules/forms.md": "29593e14381e34626f8e0e9c15c59f3394b92a0623af6a6ec94585400123853c",
+    ".claude/skills/shadcn/rules/icons.md": "d4a58266648872d9ee07d0c2368843a1cb88b8253b7f528dd7bda9d68b6c2535",
+    ".claude/skills/shadcn/rules/styling.md": "f88fbd72dff862805b786dc7d7e4c74c83030fc278c5b97c993e4e665001798c",
+    ".claude/skills/shadcn/rules/ui-sdk.md": "acc2bf0736365ae8fed880d1113efbd99ee40c0992124054405f3e29b17f51df",
+    ".claude/skills/shadcn/scripts/showcase-coverage.mjs": "fb593e0806414d23b51354a46881f0b2873afc226bda0926a22f83cbd60af2fa",
+    "app/_generated/demos.ts": "5f481cce1e0521d15a99d576576f8260d41572307ffe3fa18b19659ae721b2fe",
+    "app/_generated/routes.json": "29230d40ba17f326ae918761d1fb63eb36e33e10978b74015541b0df39ea117f",
+    "components/ui/accordion.tsx": "1ec19686c56b2df3c1ab4f7cf8c3aae03dbbf959dce207c7c12a9dcd1e1d3bb2",
+    "components/ui/alert-dialog.tsx": "d39348ea094dea9b83ecf1baac1cd0ef98b73944bcca1e592da04fd30f452787",
+    "components/ui/alert.tsx": "f253568242c1c69b343f12474002fdbe229f603158171c59e21c491ab79f2e6e",
+    "components/ui/aspect-ratio.tsx": "6df19df6b983c450361081b695dbf3541a6fe4a9d2ec148766991e4eb0bf6473",
+    "components/ui/attachment.tsx": "c2e378aed9b2d11e0b0d910443a128a5fa67e58a748e1acc8cfb9d8122036c77",
+    "components/ui/avatar.tsx": "bff76087ea9af25c6aa5a5306088dc66e62204a126752c38561736acff00717f",
+    "components/ui/badge.tsx": "d9fb280e266119c4b62a4c518e63152de27b094c68d3e5f8929d05bfb0c1bc6c",
+    "components/ui/breadcrumb.tsx": "cbd2b85e7a0097438855ff1bba8ac0cc3d1229e4c94bda3d52176fd22ea2ac62",
+    "components/ui/bubble.tsx": "cef49b9490c90d90451037247adedb8671eae234d388f8c30c7b2eac37356983",
+    "components/ui/button-group.tsx": "8c091198a9a4fe7fa3359834087727addfd5ac4c1259689632220389215b33c1",
+    "components/ui/button.tsx": "313353436d0fcc8e44ab470adb614b9fd013d28626f624328ea0d66d41a6c81b",
+    "components/ui/calendar.tsx": "f27bdee7bff15b40047071310ff6b6ea6f77f2b7d0a35011f593708ca09e3934",
+    "components/ui/card.tsx": "8ad3a18d36bda0598dc0e9aa96ea22854944d5443ee4946f1d173815e115375f",
+    "components/ui/carousel.tsx": "7cb0820eb976544895da1efa2b7d350bd73e65586c62c0a7fad9a6896c9fdb8d",
+    "components/ui/chart.tsx": "1869f68f2eb0108071681c78f3827280fb38212ce7b145139d7ed5d65823ec40",
+    "components/ui/checkbox.tsx": "d1b341a2b439da009e42388cde8a829adcf55ecb0d447449271aacad752e73ba",
+    "components/ui/code-block.tsx": "83d58cbb22cca362ceea61a9f9f8b25d046d6dda4a4dbfbd3a8f6dbb85c1b38e",
+    "components/ui/collapsible.tsx": "ead4349ff7b01d696ef89294a81d18ee1d3f732321398896462c834ab9b9e065",
+    "components/ui/combobox.tsx": "ccc44c4aa4afca181f04a174359689b1cd55989f511271ac738c79c881e90010",
+    "components/ui/command.tsx": "eaccda4b82a74406fc744a6ec084f56951a0a613e9c2a4f762b54fa548b376e9",
+    "components/ui/context-menu.tsx": "e21f114b58310cb4d14e24932d228923ad2dfaea39587659236728d59a8fe548",
+    "components/ui/dialog.tsx": "7e96b921d921ee9fb7c53e9372b17e775d087be9788ce1d51cbcdbab2b0d4ba5",
+    "components/ui/direction.tsx": "661ff5b9c0dc26edde1226bfedc0ab50976d84f8bae42ca83a38dc3b478fd4d4",
+    "components/ui/drawer.tsx": "40ebfe5567a498da849addbfb1e966fd147c0b7503523fb1c3ebad9df077a02d",
+    "components/ui/dropdown-menu.tsx": "ffd69006ed9c79e16ffefffbf8a9ebbf1c34ca38f40cb9939c946a71943127d7",
+    "components/ui/empty.tsx": "1280f9207787f9e7c219f7181459387b5e103606b6d91872de33a7a9752ee7a7",
+    "components/ui/field.tsx": "8e54d2838051eeb741f6925863b690c98928b25bbb26f3cd26a5b75121d06acb",
+    "components/ui/hover-card.tsx": "dbac09bf55d501e4f22e52dffe298f009b8cce8f1539902b3104a5c029163d0c",
+    "components/ui/input-group.tsx": "24b49e40a0908ef1566ede77e0bda9b3ba76f7c3f1da9a88526c6a53b625099f",
+    "components/ui/input-otp.tsx": "bde6c6132e01a75f3dcb890028304cd9929e85a5d6ec81150fa30d2206fb190d",
+    "components/ui/input.tsx": "dab990dfefa0ba78854ab6602ad074270dba9d7d1262184d9bfbb62bd990903b",
+    "components/ui/item.tsx": "454afc1c01cb353f69bb6214501ebdc7c911d1ac8c2ebfdd71d2a88808125e71",
+    "components/ui/kbd.tsx": "d17724eb15923ea4f0432cd1cf22538addb14a386f4f9326661efcce7f97e33b",
+    "components/ui/label.tsx": "b3b7b21d2877838fc73713df48a47248392de04a3b3fafa8961369f33ab14530",
+    "components/ui/marker.tsx": "6b0a6a0f510ac210bbc71808e2efa9195947db91e9962685e9674f5e802e30ed",
+    "components/ui/menubar.tsx": "e3f170bf9e9bc3dfce956f6f21213650779952fd7b9f586ce2068f6439654117",
+    "components/ui/message-scroller.tsx": "59c562ae19bb1d3ae5e51385f7f957824e94a86b790567ecef4d9e895424a819",
+    "components/ui/message.tsx": "64e9ae0f9d1e268b0ed7b738a53d374d273fe1e7e2dd7b35ad7417e50a9bbe6c",
+    "components/ui/native-select.tsx": "93262e9e6c108df664725a0043f0c06ef844e173088b18c0f807e753e2f86d22",
+    "components/ui/navigation-menu.tsx": "ff6d85222a27ffa54ce6a20ec3203e293b04e188ac05d28fc43f28dc1aaa175e",
+    "components/ui/pagination.tsx": "cc9f341b4c2599fe9b2b0a3dea86630b3fcfe3e1647185fd7d8d5a7a96da3c50",
+    "components/ui/popover.tsx": "b6bc5045e7b67414816f813788b5f699d0cc5e4a23debe76c89a6ddb68079c26",
+    "components/ui/progress.tsx": "2c104695a495968e9ee426039e291abc4fb2ff32f36b5faa4e8b450c2a4cc14c",
+    "components/ui/questionnaire.tsx": "057a73877fd0429d2f5ac18b9b6e4c8267a8d5eee3bd586ef959b47425f236f9",
+    "components/ui/radio-group.tsx": "f779542f2370b82fcbb91278fb94f7ad4af59d0f36512633492604b27da48e8d",
+    "components/ui/resizable.tsx": "c45c4e1a32aefb83d60406366e2368b9d8a6e772406f8b964154e7202d6304f7",
+    "components/ui/scroll-area.tsx": "829549f352f1e56dfe887446bcc3d1707c0ced739a9efcb75f0af364cd88c581",
+    "components/ui/select.tsx": "4ba225fb838887a2493a8908774f1294ffbc2030af1e372425c6de76f598f0eb",
+    "components/ui/separator.tsx": "9a80ff8c110e0c55489509f4f82ebcc929c0174b59544047147b7134f86a54e7",
+    "components/ui/sheet.tsx": "67ed95ab6bb4f61cdcee2cf2811a80b40a7e11adfec5d35eb71707b51f753598",
+    "components/ui/sidebar.tsx": "29f85b8b5997eeab0ee5efe54f853a7acfdd22a7f64f0e86cb384b2668786e71",
+    "components/ui/skeleton.tsx": "4c2af7fa9c645358a0fb188779deab6f0b981733b62befc25e18aaebea1350dc",
+    "components/ui/slider.tsx": "1fd32ee03ddaa382aabccce0bd88669aa8f91e4fe487622a68745d2ed1d5f5b9",
+    "components/ui/sonner.tsx": "2dd975ad2170ba2570b00e58713dcbda90f26a7fffdaceb1ef7255f450c2d2a6",
+    "components/ui/spinner.tsx": "6916679a40ad1c7624520de5eaa7b337635e81f9a76413201267f8619844646f",
+    "components/ui/switch.tsx": "d232e2ffcfa122c59099872bcb8395eaad36d42fa9d2e0e40382ad19994065e2",
+    "components/ui/table.tsx": "749b0501e97591f8d7c9ef81366d636e4b47857a15a28e6cf3b87841232e74bf",
+    "components/ui/tabs.tsx": "958b817b256cffae986d046168b70dd0153d542b4c521ee8bbdda349010011ef",
+    "components/ui/textarea.tsx": "82601c91ffc6c727d924162c78d7cb853114bcced4e2eb922a68ca12d4239c0f",
+    "components/ui/toast.tsx": "55d80cff3e6734c679f106ca3eaf2899711a7e49222af10a9f1dcd393d383dcc",
+    "components/ui/toggle-group.tsx": "ea72fb41374a94a1585e282cc77b4c90de0c50715f912286646ec24f4c092c2d",
+    "components/ui/toggle.tsx": "48ab6456afc25c4cf79537252cb9512c5c2846d2b1796170eab8aca91ebf7ddf",
+    "components/ui/tooltip.tsx": "f83d5f511812573f4ac98b866d397a46fda0f27eeb0af0ea89af01969eefbc5a",
+    "components/ui/trace.tsx": "f03ab1824e7312d00623f052a611497372a654cb33f5e6683b19ac53952f93e0",
+    "reference/INDEX.md": "8ed28f0399e4cade6718c1302371580e8f8431cee5ff0c33591fd7df044c3717",
+    "reference/VERSIONS.md": "71da45e6d4262bafec412d3a7a39e6bb91149d0c4b8afdb8db8859cf247fde99",
+    "reference/ai-elements/chat/api.md": "ead28122de634ac605632b5400faa70ac51b00604775068f45a8736c41bce2ac",
+    "reference/ai-elements/chat/deps.md": "d101a9ea12af8b120e7c1b7d7b1713264d2aa1fb87995c5e68b4c42093e00099",
+    "reference/ai-elements/chat/docs.official.md": "71565af67f3ae6ec4141fc7298860df3e33afadd6ee570bd1aa6f5b6b252ceaf",
+    "reference/ai-elements/chat/examples.md": "8d3ca856d8d5009a5399d214dcebdb505966c6f9fe424c6e9913b8db69a41faa",
+    "reference/ai-elements/tool/api.md": "e5c803d4dc45b74b25d1dece1598486f682a5aacf226e0ee1e3312b14528be25",
+    "reference/ai-elements/tool/deps.md": "c5f2de7f19cd426a0f76756e17b457f9712760a5d129bf6e89210fce997eef04",
+    "reference/ai-elements/tool/docs.official.md": "f7d6beb8c0c5b0087caeab4e9fa5c044263ab840d3bb80f9b04ecfb6bba4d410",
+    "reference/ai-elements/tool/examples.md": "5d177ca5e05840a4fea0d0b876642742ddc384dadb08c3728f33c0e89b1ed688",
+    "reference/blocks/INDEX.md": "3c23766dfda104cc4e2a8e96196e8f7ed1a663a8e42f2d190f91171a52daeb70",
+    "reference/changelog/2023-06-new-cli.official.md": "e617f7788b3bc768062abeb0b71bc0d0cd5d958ffe6796a937a096210479581b",
+    "reference/changelog/2023-07-javascript.official.md": "69e420998f92a056347b7b07ba40c32df187e963ca1fb1f1e8efc71f017d85dd",
+    "reference/changelog/2023-12-new-components.official.md": "6eb16aea373339ba4b66f62d3235190a2b69802138a2a7f7569ba9a363468a6f",
+    "reference/changelog/2024-03-blocks.official.md": "6e937942ceef8a14406d1dad0d1c459e158d9c6c16ed36d2264450178d9ae0dc",
+    "reference/changelog/2024-03-breadcrumb-otp.official.md": "e8a087353c54c5a7f81d5f6708810ffe9b2eb681ea742dff385429a6f239d23a",
+    "reference/changelog/2024-04-lift-mode.official.md": "77614e5749d1cef7e85f8ab2441264918102ad0491ef2a8c8d2135a2704db308",
+    "reference/changelog/2024-08-npx-shadcn-init.official.md": "13beb107fe1a4bfb7966123e69f5d66634a1d6a16efcf1641a997e6eba24941d",
+    "reference/changelog/2024-10-react-19.official.md": "746bc84e7c4a8384dda77484ca4cbf22fa20550d1e1cc70c68f8177d0a215902",
+    "reference/changelog/2024-10-sidebar.official.md": "5c96371d71449c533508a789962ad5f236241b94eb239dc27a7d2e0ed83004a3",
+    "reference/changelog/2024-11-icons.official.md": "0c11923673ca9ee98a3b4faae63aab3e04dab52d32d122ae2e7b626fad2ed5df",
+    "reference/changelog/2024-12-monorepo.official.md": "d58c8978d61a61213c351a4152847b6d90920597565c1fa4de5a196367a79258",
+    "reference/changelog/2025-01-blocks.official.md": "5b9c4dd509deae070032d2e3c32b630d2ba35e31954551ed90c4aa63760cc139",
+    "reference/changelog/2025-02-registry-schema.official.md": "68f336657df21d2cf9c851ed16a2bdade2ca0d4f9214e8349ca208d893932f06",
+    "reference/changelog/2025-02-tailwind-v4.official.md": "cc79430244bb40d5db2c386034e8b9c9445d6ca850885707d7a98097f6c6a7f9",
+    "reference/changelog/2025-04-cross-framework.official.md": "cbad33b45ad6f3868c454b8574703d8f9c2c6e484e87949e56dbd6a06e3ebb55",
+    "reference/changelog/2025-04-mcp.official.md": "e61bda247562108658733dfa1925d31dba217a32607dbdd3597d90c872a578e0",
+    "reference/changelog/2025-04-shadcn-2-5.official.md": "e603b9ee79845ea95cda9de9a22f0a99ec094dd7423416e1804cab3246ac0b78",
+    "reference/changelog/2025-05-new-site.official.md": "9f7a95e5c36a9531cf9a20e0306ba79f32d046607b866baee047a265575ef502",
+    "reference/changelog/2025-06-calendar.official.md": "793bd7e20be8d19ad93811cd8f6d4015a4a190c0b4b5aeecc27d5b78962ff6d5",
+    "reference/changelog/2025-06-radix-ui.official.md": "4c9ec4d8f8d67499eaf6f79089d3ea32f16aa36144d4750129cc295f99056156",
+    "reference/changelog/2025-07-local-file-support.official.md": "56f79a9794024ec0cc9bdc55fb5d4c7957fcfe2e91b14a1aef4662f2f0d9b35b",
+    "reference/changelog/2025-07-universal-registry.official.md": "219f13272f1a2afca89304c28d014460d84599fc5b963baba8890a0d7d9a8c83",
+    "reference/changelog/2025-08-cli-3-mcp.official.md": "fc6ff656e5ab633c43675e143d77e6303c47a480185adb661d3e223041ecc525",
+    "reference/changelog/2025-09-registry-index.official.md": "4bc7501c26ae70899219d78349ee14c8b2891a4e419a822c7657a94a0b726ef1",
+    "reference/changelog/2025-10-new-components.official.md": "634d8ca3ce06f7e495e39de49b3c0db7e0ec4ca153bc7af10ca6364fc7061978",
+    "reference/changelog/2025-10-registry-directory.official.md": "e34dcee9ec233340fbd66dcea4993af2800fc7cfe71be627f4f2167ef63ab34f",
+    "reference/changelog/2025-12-shadcn-create.official.md": "9596bd53173737b67f5fb7d164f248f53a9df76a49504fd0b29b022372bc8f34",
+    "reference/changelog/2026-01-base-ui.official.md": "72941d4426271535754e68e7c23675db5cc1bb27a09a70bc69ce87be54fe6051",
+    "reference/changelog/2026-01-inline-side-styles.official.md": "442ee66c3fbb292c6f1900a250e1cc7bfd105edbffb9656104b69bce9a27aaa8",
+    "reference/changelog/2026-01-rtl.official.md": "2e59c561f3a8a2ad1bfcf50814bf02065c90342f87cad0c7d3445e92d85a32a8",
+    "reference/changelog/2026-02-blocks.official.md": "801c658157cd1367ab5a8f8f38e12ba4488916d6890991d73bf439e41e948dea",
+    "reference/changelog/2026-02-radix-ui.official.md": "000a9c99dce83ccb4ee31481bbdc353b04c5079d1150a2dd2c79b25bbb0a37e4",
+    "reference/changelog/2026-03-cli-v4.official.md": "b2210a2233f60a3861b5dcb40c0d95063857a7e3c32522cae7c934809aa91d70",
+    "reference/changelog/2026-03-luma.official.md": "dc0ae9762c9b108ecabe30b0b9c5f6507172cc3da64dcbb59a507ff35f1890d4",
+    "reference/changelog/2026-04-component-composition.official.md": "37a409e9cf32b365881d7f973e40b25a75bd4338614bafdbc1af17a051d6c331",
+    "reference/changelog/2026-04-partial-preset-apply.official.md": "e9c51365ab545ae9087c4aad96dcf1d6f3eb349c47bb96d6fc1e1733a8472a15",
+    "reference/changelog/2026-04-pointer-cursor.official.md": "51042f4f6b0e5c7a31aefd7052fdbb433fbcdbea67bc9197703fb9f13470d2de",
+    "reference/changelog/2026-04-preset-commands.official.md": "3ce8d0536a4232fe525526298fff418587f5bfc1df91800adcb0977cdb1fd3b9",
+    "reference/changelog/2026-04-sera.official.md": "cf3ae16d2b36630006b2cb0dc52a4d1ec01df791c2bacdb2edb5a713bd64245a",
+    "reference/changelog/2026-04-shadcn-apply.official.md": "5526948016025887f6042d342ebafc6399c9935dc63eddb52a31b47498c2e300",
+    "reference/changelog/2026-05-package-imports-target-aliases.official.md": "74722d0101f449a658254306fb363b09f5ecdaa73fa37ce359de3811ff47dd19",
+    "reference/changelog/2026-05-registry-include.official.md": "b50416afd56617128e53e0abdefc171dbf451666eb2e6e655ec0a83e047ddba7",
+    "reference/changelog/2026-05-rhea.official.md": "ffd58f1028d3216fd13747bb17e9b6f1253abdf1d3d05ad215f359ac00a057ac",
+    "reference/changelog/2026-05-shadcn-eject.official.md": "414dc0be7aa40386ac81423e51b60ddf55f5344afb7b89c5f4c2436acf09a2d1",
+    "reference/changelog/2026-06-chat-components.official.md": "f6b5ea17833907343888a3462855b0f6594b1a5ae3f3b13207486a182c047d3d",
+    "reference/changelog/2026-06-github-registries.official.md": "d5eb07348371a08d1ad588e1b6f27e6ad241341acd848c9370d8a50851c5ece1",
+    "reference/changelog/2026-07-base-ui-default.official.md": "54625ece06158a8355d8cb5de913e265dc06452b978d53e736464f175a3cd150",
+    "reference/changelog/2026-07-dynamic-search.official.md": "fb21c1a414ff52a45ca7f40d4d9cc94279b76e24e7678a9e5d602f20b875600f",
+    "reference/changelog/2026-07-helpers.official.md": "31f27476f2b4f3b701964efaa7a16966c21601bda6b1a7401781b3f33e9d648b",
+    "reference/changelog/2026-07-react-aria.official.md": "5b7e8883903e222263091b3b839fdf1db1f5d76c34fb17b63798cec046e39bf0",
+    "reference/changelog/2026-07-toast.official.md": "69304c6789ed763f7227203dde96fb7c28f2b8f45fd8fe36b1819533cc301e56",
+    "reference/changelog/2026-07-typeset.official.md": "ad39f9997cf8ed2ba4be68d4aa14248a9c4b05aa684766ad14258964379551aa",
+    "reference/changelog/2026-08-helpers-human-in-the-loop.official.md": "7479dd2439e1e3b1735e59a70841f634301caea3886d01b46cf9f1e7f6c38064",
+    "reference/changelog/2026-08-private-github-registries.official.md": "b4021e0a97c6beecd276c77b6a065104b2eef626cc9d0c0065dd7077d10616aa",
+    "reference/changelog/2026-08-questionnaire.official.md": "8215d0ecf53ac7b7ad2f56cb37fbb74515d49fa8e95d1d3300ccd7ec639ed41d",
+    "reference/changelog/2026-09-cn.official.md": "fca1f2f49a1af4cc2079cd46c3a4fbaed903ac1978e1b48932658e640e563458",
+    "reference/changelog/2026-10-ai-elements.official.md": "b48d9e672ddf1917f540d09c8b65d5860e72c443658cc3ec1b07d1610f7e1ea1",
+    "reference/changelog/index.official.md": "a8484654ba9383b37e8caa0f05b9ef8a1f631f0cd3da12a9efd4f53628095985",
+    "reference/charts/INDEX.md": "de0c3f2bb4f84358d48712585e76dc88f17ce67d407f4bd3d5f2d5205ccd5459",
+    "reference/components/button/api.md": "d5d6cc9b24fbc9edf0e0d3bb88d405fe05e641fa39ae88a4a91295643196c642",
+    "reference/components/button/deps.md": "4c5ecff20d20b16180eb568057273b79d5111f60ef52b5dc36dfcd2e87f28d39",
+    "reference/components/button/docs.official.md": "a25b476a76d8c19f0670d168f89afd0d062b21e9fbb9fcc9be622b5546e5133a",
+    "reference/components/button/examples.md": "d63107b90ea3458c2adaff510150763689d9dab923e348db9d9020282768490d",
+    "reference/components/dialog/api.md": "d9cfa31257b3748da8e02818a48ca371abb959df4540a2cc7e1f500818d6ef8b",
+    "reference/components/dialog/deps.md": "8ba9b66d1cdeecc1ff3a0d00d66bd0627213cc8d0e9aac2e2634278b9c4119e2",
+    "reference/components/dialog/docs.official.md": "8f3bed6d6827ddbe4792f5531e2b2e0c2f4abdee497035ab797721a850c359c1",
+    "reference/components/dialog/examples.md": "b9a8ec330d0bc15f5028a703f0eb91f4f282000790f557b7e75970523a9249cf",
+    "reference/components/field/api.md": "953e768b2f64f68ffe725dde637f9d523f90f9e2968f93f3246ab2444654ca28",
+    "reference/components/field/deps.md": "677a78f1d15bda1962265e2055d3e93870efd00d6b54e9692eb7dfbf82bdd78d",
+    "reference/components/field/docs.official.md": "077b91ca7b15019d1765a519fdeed668edf11ae3a16518c2fa2cddc0d9d6ac12",
+    "reference/components/field/examples.md": "bc72d402950cd45e4b7e4f2f12b589ff060983625205c6897cdd86442d5690ce",
+    "reference/guides/core/_blocks.official.md": "a1de1ef63d015f392b7bd1861cd0a9f4440661c8b9f3bad1f83b61e0be12505e",
+    "reference/guides/core/cli.official.md": "6fa6f47dfbfd6284b2ae42ecbe3bf04cb8ab940dc4de7f2f6e9f272856397713",
+    "reference/guides/core/components-json.official.md": "e0e8a408a64f866585c367078661745c32b924b7b9bcf068084c43da1cfbd9a6",
+    "reference/guides/core/directory.official.md": "90b8ef04aa576f556c8552f9362507dcc8cb245e78e0f1f33122460118b5adf2",
+    "reference/guides/core/index.official.md": "7c61c70f4f3265003e6a0fd50aeca20a89b5942edd2d0434af30e1da8646b7e8",
+    "reference/guides/core/mcp.official.md": "696879b84839d3c60235dd3aec5870fbe33ae404f225a0ee02967dd8eb8c89a7",
+    "reference/guides/core/monorepo.official.md": "02313de8dc5b19659cc25326d8e454d9b2530f7fd67b831988ae5363957697de",
+    "reference/guides/core/new.official.md": "940b383d144955cf09d42502d41b8983572749780980d5f01b1e8276b0779e0b",
+    "reference/guides/core/official.official.md": "5a264b60cc67ae0ea6ff5841f13edebd9913510e81cdf13c0e8d098ecaa5e00d",
+    "reference/guides/core/package-imports.official.md": "778fc66096133edc9ec073f3d6aabfd3418c9080b3cbb6ee57c5332884afe601",
+    "reference/guides/core/react-19.official.md": "2a658b51973761c61cbcf9eab21f051af2d1678602decde4479c6d207056938a",
+    "reference/guides/core/skills.official.md": "9e742b632b1a3a846ce1e7bae5b84978b5bf7857de8c29f3eb2644d674d33f92",
+    "reference/guides/core/tailwind-v4.official.md": "f7b9205c7a3a8c85c3671d7a6224b1aa4651aac067ab7341cf41697cb353cc77",
+    "reference/guides/core/theming.official.md": "49d5eba449d5169e2575470a380a0f73adcf1eb347ffd082412fe19c9779e70d",
+    "reference/guides/core/typeset.official.md": "8842cd32720bdcf7fc32ad73a74c4b96cb4a6cf36b4205e6d657bccebff356e0",
+    "reference/guides/dark-mode/astro.official.md": "b0f3d4f4c372eb21c82eb17e215b309e552e62f4178d1dc0adf3d5e7a19d5077",
+    "reference/guides/dark-mode/index.official.md": "8d0988c87cc5ce847802c5a6e4dd24788fb44048f4617734520628038c8a89da",
+    "reference/guides/dark-mode/next.official.md": "e8068185912666e8194aaaf31786ce1a92e3a2bf7321a771110b9eb86eb38af8",
+    "reference/guides/dark-mode/remix.official.md": "49cb0b8d6c3c42505891ddabbdad96eb16db807d465bb4c98e16dde993d2049e",
+    "reference/guides/dark-mode/tanstack-start.official.md": "09a353aeda7baa06247c38292b0e56703fd6590920defe9c71a207d624c9749e",
+    "reference/guides/dark-mode/vite.official.md": "f9be54d843edc4ba17ac228da2d6f85e9dda8423d4561c975dfbbcfc04b7413e",
+    "reference/guides/forms/formisch.official.md": "94ce5be3b162450c9f16e26431d117e2865b9a2f100ce0e206443a2f34f3351d",
+    "reference/guides/forms/index.official.md": "8f6875267027ce815d0355fb664bdda459f8f6468919676b7b230a007386089f",
+    "reference/guides/forms/next.official.md": "eba25a519c2a9f347764346576814e49c46cd09bd64f85671ae86882f73d0e74",
+    "reference/guides/forms/react-hook-form.official.md": "8d78b8f3cc700919c837bf0661c10a33473859482c8db7ea603000e3f0c55c9f",
+    "reference/guides/forms/tanstack-form.official.md": "e40e07d8fcda27a72ed72df2f2f0fc460ec19611c31191df064faa26d94b0c5f",
+    "reference/guides/helpers/ai-sdk.official.md": "495de6e5a45395d3a7b287e4fbc394f53a3c96b37645f3bcd5c8b799860a1528",
+    "reference/guides/helpers/tanstack-ai.official.md": "41cb12bba87334f4daf813cea3f712b1b21e41fd0aca33bbb7b296976b5c418e",
+    "reference/guides/installation/astro.official.md": "71ce67b426dd79fd12f8323b322d8d55feaf2bccd53954f781552f44a1395e6f",
+    "reference/guides/installation/gatsby.official.md": "990f5e98e3330f7f035bef9621819677ba2995c31116546a6c545d8dae40d949",
+    "reference/guides/installation/index.official.md": "42c9a4a945df6e941bf415a24f6fb0d1dbda7225af29fd91c2376d50f17b5c1f",
+    "reference/guides/installation/laravel.official.md": "d0bf44bbb2eb6fdc88f2d660f2597a5dae69d103f32b51f1163c6d675d4e0d12",
+    "reference/guides/installation/manual.official.md": "45cce5d3929194575f0bc838cc0166119c682cef412b62d75f5aaeb6ed04636e",
+    "reference/guides/installation/next.official.md": "043d6f954a70239d777dcb8898fb896e4af73176201d1ed5d6e94e5afb7d0f65",
+    "reference/guides/installation/react-router.official.md": "ae8eae3f092ac331f755db23da810d9263a495fcab02e5fa6a08788e94492a70",
+    "reference/guides/installation/remix.official.md": "4eed4a8ec291b007a300b44a8b19d5516e25a6ae00a9ce771883be14d6aac9cc",
+    "reference/guides/installation/tanstack-router.official.md": "2aa790cc2f79b12d9eb05b375cc6149c07102d4fd90952971a6e019cf91af078",
+    "reference/guides/installation/tanstack.official.md": "1be09022df69d54f8a4a5a0bb466c56c940bdeb4c349fe2114ae5d5e22003e32",
+    "reference/guides/installation/vite.official.md": "99570288f317a39a5bda1c9850c6334d3f489034a991ae76602a03eabc9cbccb",
+    "reference/guides/react/message-scroller.official.md": "a6783b06f5735e6b2485a0bd1f044c6c68b2b48034e5a98946fbbf49f945e57a",
+    "reference/guides/react/questionnaire.official.md": "41e5ae241809b8a7096358c2d8bae6d89041dd7e4276d385369343fbd91e7147",
+    "reference/guides/registry/api-reference.official.md": "48677b9a18dcf78c9ed57d12edb90486eb9f9e96f6d821a205828863e813c210",
+    "reference/guides/registry/authentication.official.md": "b0a6c2f5338a677dc84596b6f28941e8de6079dd21d19a315a4f3007227ce005",
+    "reference/guides/registry/dynamic-search.official.md": "2e6016f7418b09f524257e8fc0dc67477084c1a833432b66b7d94d369da223c6",
+    "reference/guides/registry/examples.official.md": "6c4b20d553c36f91e90f99be7ba09f3473a3600e3c5058104248168e7121fe5c",
+    "reference/guides/registry/faq.official.md": "084b5dc600d868d9dcfd99afb26ce3acd49bb646558806cb31332ea0d7257b94",
+    "reference/guides/registry/getting-started.official.md": "956bf3c2d888b4b10905a81f29772a7eec7ac0b65a0f0471bcf8aea798ba22ee",
+    "reference/guides/registry/github.official.md": "3fad33441a1d28f37cc654cf9f620047d2743558796750373a52980d85f4be5f",
+    "reference/guides/registry/health.official.md": "f0278a8994b7d83cc85f756d3f2726407d04c4ae5e4bf38cf26180ac6b0386b5",
+    "reference/guides/registry/index.official.md": "9f9333025bd47bc5500d46fef71e17c57c0e7d60b4d3c6090818f18e8104e362",
+    "reference/guides/registry/mcp.official.md": "bf54a5a0b2c82d32e0c9d4f0646044d3449e3e8d020b4f6400dad3cd48cbd593",
+    "reference/guides/registry/namespace.official.md": "185ad1aa92100320e0b595721464181b3d1daf7090679d61d791c139f49789c1",
+    "reference/guides/registry/registry-index.official.md": "8b71dd1e826f34e436092ed32059ec38e7b41ad978a26922740c0ffbd0b7dfed",
+    "reference/guides/registry/registry-item-json.official.md": "0fb48c41028436d7e90188e475b0364d3eea4544ab59e0eabf170cbab4ae0990",
+    "reference/guides/registry/registry-json.official.md": "81f29c2a4c4bf9829eac594c4d69c6e5e46fb204c2db03593111cf90bcabcc66",
+    "reference/guides/rtl/index.official.md": "bbea7e9545e75dfe52917055fb5c79d1be23c67dd8213e3ed453d2f726e60485",
+    "reference/guides/rtl/next.official.md": "1c21b408b9ba2965cf5a3c98c1c49c0c6c3c74483736487e65f959a682966b3f",
+    "reference/guides/rtl/start.official.md": "d38e3374f49dd533d89a7d50d50e6f175f3fe7f542ba143e3e27092c86844ef4",
+    "reference/guides/rtl/vite.official.md": "9ea45ec5110c4968dec8aecb5100f0668b30b2f7ade48c4cf64702f65a3dc2dd",
+    "reference/guides/utils/scroll-fade.official.md": "6acdf0631ea19161450b5c7b2f5967dc4c4cecace6929634dac425d784ca5a5e",
+    "reference/guides/utils/shimmer.official.md": "32413456491490ef413f70587368702a48fed372ae640b8d40528fbc85a4c4b8",
+    "reference/llms.txt": "e0057487324e596de959fa05bcb7eae58acdf49a0d80a3f3b55f4dc226d455b6",
+    "reference/official-skills/migrate-radix-to-base/SKILL.md": "64c879f6f1eab0decc306ca52ad32d41327c05c4d2fb7e708335e956c61dadf8",
+    "reference/official-skills/migrate-radix-to-base/class-mapping.md": "c288738167c663c6188caf958cdac6d72061b0ce44d6bce14d9dc6d40b4e79f9",
+    "reference/official-skills/migrate-radix-to-base/consumer-props.md": "f6f62f7173b95350339e930eb6ff2c9496b4d5df3571deed78d5b0159f91b1d0",
+    "reference/official-skills/migrate-radix-to-base/disclosure.md": "f0962f90416ead3290f532b53a66b08a905d4a8fd6ea220b7df63521c9d993ce",
+    "reference/official-skills/migrate-radix-to-base/display-misc.md": "76dd486105df7f0412e8d526fbeec6fa485c866ff1bf781ddccdc4d87eace0c3",
+    "reference/official-skills/migrate-radix-to-base/form-controls.md": "66c69dd4077e3e8852a33348f7797bdb5e934192a0cc97ce8f1264ebd137b846",
+    "reference/official-skills/migrate-radix-to-base/menus.md": "44188b70c3221a7d18f782641dc7f1a954bc1fa6eb42b788a1935a6613f376d9",
+    "reference/official-skills/migrate-radix-to-base/overlays.md": "8d9fe2b05eb22a1664637b22e6112190de88a4368420d9cb36002adc108e8a03",
+    "reference/official-skills/migrate-radix-to-base/universal-patterns.md": "c520a81a21c9abd1135b52ad1ecc3d4a127904bbf33199f8d26ae389679346ce",
+    "reference/official-skills/migrate-radix-to-base/wrapper-shapes.md": "0bf31ea3e864a12bfa911f058ae135dc3f6f098cb0cc2aa5648b4a3d0bdd51cc",
+    "reference/theming/tokens.md": "f9bd7291037e9821af6e30fac267ec616aecf34def9412fafe24dd658c0ad620",
+    "registry/_support/components/example.tsx": "4e8265534863b7291158a5341f305a3cac582cf762054bd2387adf20959e06bf",
+    "registry/_support/components/language-selector.tsx": "870f9c9ee92d9f23ab613413ac569463dcd4920d4bfd3138cacfca0964ca4ee5",
+    "registry/_support/components/markdown.tsx": "d81d4d2b04c8b78c33958f1d7c1566d467c0f8184103c6c3a3b643c9f12bd645",
+    "registry/_support/lib/ai.ts": "48f952151d1b5001014f47b185048b4226c16e9872fe045693506f76fb5076d0",
+    "registry/_support/lib/message-animations.ts": "707774ef9839da290df0533c80b43b9fc42eb5cedbc66015d4d3ed842389d205",
+    "registry/examples/button-default.tsx": "1deb7489075cfbac82ea93c4cfba4833678ec98230209d67e33008e56c982687",
+    "registry/examples/button-demo.tsx": "6fa46736528c76b2e4d02aefff9cf953a3052ed497d3be510866a5f13c829af4",
+    "registry/examples/button-destructive.tsx": "dfb6b028771929667a0c85bce512d8fa58346e1f92bf505082cd438fa98819cd",
+    "registry/examples/button-ghost.tsx": "9971f4da8d3ef000850434c4464c32f4f86c539dd6a5cd2534db436fb206f9b9",
+    "registry/examples/button-group-demo.tsx": "a9de2ef7a12fe31c9f8569e7d2a963032029f3d359dbeafe3e2fbfc89cf2ee09",
+    "registry/examples/button-group-dropdown.tsx": "64c21e1c76da0f5de156ec2f1d1856f1fab4ab9befebd176da9303f20af351c4",
+    "registry/examples/button-group-input-group.tsx": "e4df1692b738448bd8071f879f241dcf395e4c54be0615944e3416f68c906074",
+    "registry/examples/button-group-input.tsx": "cbce2a52736a90ece76b5e296812614fd246fefca80ba2d0dc2c304c0b3ceca9",
+    "registry/examples/button-group-nested.tsx": "1c2a8b364980cb3433ae0ec7a80d363974562532ce9daf05152055e4f2809ed3",
+    "registry/examples/button-group-orientation.tsx": "ee61ba17c8720b03fb0818a9984c67a4b146645676fd343f67d93929c8ce1912",
+    "registry/examples/button-group-popover.tsx": "feb0b1fa7bcdca1c2140b4ec54ef2bb80875f80e238a718236cba5d35d6e70e7",
+    "registry/examples/button-group-rtl.tsx": "4fb57207660604d1b7c5d509952083e9512f42e78ca982c2e784f47633e36ef9",
+    "registry/examples/button-group-select.tsx": "ca0753d7af1b5dd773068870ba0d9463bba8dd0c0ff81f5f39e2e1f117685d85",
+    "registry/examples/button-group-separator.tsx": "16b5d64fc4ce01b7e99a0b6de09289a7a14dc2cb63d81c71c2ed12fb7ba69e33",
+    "registry/examples/button-group-size.tsx": "9d139bcb5701b8b0c4c94ef76edb4b06f219ca9c1c269942e2ec744e67866630",
+    "registry/examples/button-group-split.tsx": "04cdab5902efc0636c762e3b331fdc8c633ce44139ef3137e1d7351c0394f257",
+    "registry/examples/button-icon.tsx": "b55e5cc67630cf9f3b25159c23e5d243fb31c5c3531c90294af879e855bf1588",
+    "registry/examples/button-link.tsx": "75099bbd40a3397277f724959394d75957fd2f955ffc0d900d09b3783d1c79aa",
+    "registry/examples/button-outline.tsx": "58961d70069826bff9225a85c5bca993c52c1ad7015c6dd9e67c9b934166be58",
+    "registry/examples/button-render.tsx": "73e6cd3b4565426f2f3f38428a288e95fe946b3d0a03fc722223ca3b07dd275c",
+    "registry/examples/button-rounded.tsx": "42c40c9705404185afdc97d4b0f44f4ccaf442479f43b302b63306069278b49c",
+    "registry/examples/button-rtl.tsx": "b0b4079a2e74055fbfb5823a031b222b512d9e4fb3c3fcbb0966011694a98181",
+    "registry/examples/button-secondary.tsx": "8e16dd66a20b8593857579c79e366153d35c05c8a33e29ef7ff81d6d0aca1f14",
+    "registry/examples/button-size.tsx": "0cc14d4fc2eba126211c69651efeb1f8bb0f804a11d13e3c1391fbd8c2fbfd04",
+    "registry/examples/button-spinner.tsx": "19c32fdfe1100b787033a9f9d49ec7f189c131cb924504d8921d66918bc6b705",
+    "registry/examples/button-with-icon.tsx": "f2f1d54eb3666271e7171c9393af367ca02e24a172ad55f718056642a374f5c8",
+    "registry/examples/chat-demo.tsx": "2caaa6666df4edb7ba6a08231f2c4cd7df1f528e651facd2d7dbb9f0af31ee91",
+    "registry/examples/dialog-close-button.tsx": "1cdf9a7829af7db097033d4292c51bfe37282dce03967cd9ace16595d7c20e58",
+    "registry/examples/dialog-demo.tsx": "2a3b474366fc3caa7e3d3c2e0065fa0b6b37dfcc74288f44d0faa01cf9e8e2b7",
+    "registry/examples/dialog-no-close-button.tsx": "b309f13ae5149ced3007e4f64d5987fee5d23ca6320ef2886fdd9f039812814e",
+    "registry/examples/dialog-rtl.tsx": "a5997513e23379c8bf4fe2c288dd2bad65b809e88e4945919ad7c47db363775f",
+    "registry/examples/dialog-scrollable-content.tsx": "2a38f367a8e5d221a0608f5455d49b3c71a10e83e15431a9e4c090783f266c94",
+    "registry/examples/dialog-sticky-footer.tsx": "fbcea073fd271d72a225f054e7e94812f4062b8bb255f4c9a7dc97550908bbd7",
+    "registry/examples/field-checkbox.tsx": "970677496225606a81778553f51f8d02b14da5e54ab58607ed2b2c9786fa85e7",
+    "registry/examples/field-choice-card.tsx": "7abfa79080f50c05cf4a5852c9e388584c6b4aac65463992ccc9c57d0f53a562",
+    "registry/examples/field-demo.tsx": "fb62f45c4ea9c0d89b43a277adf04a66df4d38581547aa0489c3e1380b9d9761",
+    "registry/examples/field-fieldset.tsx": "e5ac183734a4aae9867c3f64ddef8bdbbcd339027fd14e5a4fb92631ee149c28",
+    "registry/examples/field-group.tsx": "96b5f9d9d38db9488bfc471bb373e53a3050fa5498581d62879c18ea17c285ce",
+    "registry/examples/field-input.tsx": "70cc243755411774693a22889a2c69df63b10548935fb5672decbb7800f12b6c",
+    "registry/examples/field-radio.tsx": "ab7a26263c593e9cb723cdb1b009e9927a3b388a7d6e14fa14f9cfff7e6bbdd0",
+    "registry/examples/field-responsive.tsx": "0524a89be3d5f5b1811eb1504058f5d37684f6fb59df6183dbd7bbfa0601b901",
+    "registry/examples/field-rtl.tsx": "18283b8f98ba6d06dfe5327fe399369a39f44028995196649f5a96d034ca14bf",
+    "registry/examples/field-select.tsx": "855adb96a4261055089b31b71f903c3b11aaefbb9817845c85c75a17df9d58a3",
+    "registry/examples/field-slider.tsx": "76ea1bd4a081d0c56790565e9511c2d7e452c5a26726f5e8f1d629d4793bf47c",
+    "registry/examples/field-switch.tsx": "624ccf0455e179efd76637d371c6efaec19cb7fa2825c18a31a6788f1041e03f",
+    "registry/examples/field-textarea.tsx": "4f65f72dd4398e13cf44ca132056fcb816e74742a9317781c44771b4c5faf063",
+    "registry/examples/tool-approval.tsx": "0dfbc69261551537b5858765d556192b50abb8bd20ca4dbabfe33158de44559f",
+    "registry/examples/tool-basic.tsx": "2fc318f57792e52809029430db52fff50baaf5b3f2bda9296699698884fc8180",
+    "registry/examples/tool-demo.tsx": "08f0a865da23daaa59137cc42bd258ef59143a030276dcb53589ea8578abf691",
+    "registry/examples/tool-sheet.tsx": "0fa496491f66c33cfc2cbce09155bb8a1ee42e3e94c8f09148ce103e1260519d",
+    "registry/examples/tool-states.tsx": "1a23a3bc5d1f470934b3d618b22e27bee707671b9eb54c65629648815833ea2f",
+    "registry/showcase/button-example.tsx": "93a77082e6e9b2ad63bb5fa126e0b0660250b8f42301a22b73093995acb3fdbb",
+    "registry/showcase/dialog-example.tsx": "f796c68dbad55fcb1cfa896c1e1fc37c612522d7af12db27902cc8efc10d0346",
+    "registry/showcase/field-example.tsx": "bb7f0f17ffe22379612334530e4bce400aff7ede2fa9a1329fb92bc5ae177821"
+  },
+  "packages": [
+    "@ai-sdk/react",
+    "@base-ui/react",
+    "@shadcn/helpers",
+    "@shadcn/react",
+    "@tabler/icons-react",
+    "ai",
+    "class-variance-authority",
+    "cmdk",
+    "cn",
+    "embla-carousel-react",
+    "input-otp",
+    "lucide-react",
+    "motion",
+    "next-themes",
+    "react",
+    "react-day-picker",
+    "react-resizable-panels",
+    "recharts",
+    "sonner",
+    "streamdown"
+  ],
+  "only": [
+    "button",
+    "dialog",
+    "field",
+    "ai-elements/chat",
+    "ai-elements/tool"
+  ],
+  "excluded": [
+    "(root)/_v0.mdx",
+    "(root)/figma.mdx",
+    "(root)/javascript.mdx",
+    "(root)/legacy.mdx",
+    "registry/open-in-v0.mdx"
+  ],
+  "baseline": null
+}

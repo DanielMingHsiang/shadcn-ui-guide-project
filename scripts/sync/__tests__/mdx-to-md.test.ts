@@ -103,3 +103,73 @@ describe("convertMdx", () => {
     expect(out.markdown).toContain("<Mystery prop />")
   })
 })
+
+describe("convertMdx site-only JSX", () => {
+  const SITE = `---
+title: T
+description: D
+---
+
+<Button asChild size="sm">
+  <Link
+    href="/docs/components/base/dialog"
+  >
+    Open <strong>dialog</strong>
+  </Link>
+</Button>
+
+<Link href="/docs/theming">Theming</Link>
+
+<Image
+  src="/images/x.png"
+  alt="Screenshot of X"
+  width={10}
+/>
+
+<CodeCollapsibleWrapper>
+
+\`\`\`css
+:root {}
+\`\`\`
+
+</CodeCollapsibleWrapper>
+
+<Accordion type="single" collapsible>
+  <AccordionItem value="a">
+    <AccordionTrigger>Question one?</AccordionTrigger>
+    <AccordionTrigger className="font-medium">
+      Question two?
+    </AccordionTrigger>
+    <AccordionContent className="flex">
+      Answer one.
+    </AccordionContent>
+  </AccordionItem>
+</Accordion>
+
+<DirectoryList />
+`
+  const out = convertMdx(SITE, ctx)
+  it("turns Button/Link wrappers and bare Links into markdown links", () => {
+    expect(out.markdown).toContain("[Open dialog](../dialog/docs.official.md)")
+    expect(out.markdown).toContain("[Theming](https://ui.shadcn.com/docs/theming) (online)")
+  })
+  it("replaces images with their alt text", () => {
+    expect(out.markdown).toContain("_(image: Screenshot of X)_")
+  })
+  it("unwraps CodeCollapsibleWrapper and keeps the code", () => {
+    expect(out.markdown).not.toContain("CodeCollapsibleWrapper")
+    expect(out.markdown).toContain(":root {}")
+  })
+  it("flattens accordions into bold question + answer", () => {
+    expect(out.markdown).toContain("**Question one?**")
+    expect(out.markdown).toContain("**Question two?**")
+    expect(out.markdown).toContain("Answer one.")
+    expect(out.markdown).not.toMatch(/<\/?Accordion/)
+  })
+  it("replaces DirectoryList with an online pointer", () => {
+    expect(out.markdown).toContain("https://ui.shadcn.com/docs/directory (online)")
+  })
+  it("reports nothing unconverted for these constructs", () => {
+    expect(out.unconverted).toEqual([])
+  })
+})

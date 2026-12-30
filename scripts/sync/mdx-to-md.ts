@@ -53,6 +53,13 @@ export function convertMdx(source: string, ctx: ConvertContext): ConvertResult {
       const label = inner.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()
       return `- [${label}](${attr(attrs, "href") ?? "#"})`
     })
+    // Site-only JSX that carries content: links, images, directory list.
+    const linkMd = (attrs: string, inner: string) => `[${inner.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim()}](${attr(attrs, "href") ?? "#"})`
+    text = text.replace(/<Button\b[^>]*>\s*<Link\b([\s\S]*?)>([\s\S]*?)<\/Link>\s*<\/Button>/g, (_a, attrs: string, inner: string) => linkMd(attrs, inner))
+    text = text.replace(/<Link\b([^>]*)>([\s\S]*?)<\/Link>/g, (_a, attrs: string, inner: string) => linkMd(attrs, inner))
+    text = text.replace(/<Image\b[\s\S]*?\/>/g, (t) => `_(image: ${attr(t, "alt") ?? "screenshot"})_`)
+    text = text.replace(/<DirectoryList\s*\/>/g, "See the community registry directory: https://ui.shadcn.com/docs/directory (online)")
+    text = text.replace(/<AccordionTrigger\b([^>]*)>\s*([\s\S]*?)\s*<\/AccordionTrigger>/g, (_a, attrs: string, inner: string) => `<AccordionTrigger${attrs}>${inner.replace(/\s+/g, " ")}</AccordionTrigger>`)
     // TabsList blocks: harvest labels then drop.
     text = text.replace(/<TabsList\b[^>]*>([\s\S]*?)<\/TabsList>/g, (_a, inner: string) => {
       for (const t of inner.matchAll(/<TabsTrigger\b[^>]*value="([^"]+)"[^>]*>([\s\S]*?)<\/TabsTrigger>/g)) tabLabels.set(t[1], t[2].trim())
@@ -81,7 +88,12 @@ export function convertMdx(source: string, ctx: ConvertContext): ConvertResult {
         out.push(ctx.componentsList())
         continue
       }
-      if (/^<\/?(CodeTabs|Tabs)\b[^>]*>$/.test(t) || /^<\/TabsContent>$/.test(t)) continue
+      if (/^<\/?(CodeTabs|Tabs|CodeCollapsibleWrapper|Accordion|AccordionItem|AccordionContent)\b[^>]*>$/.test(t) || /^<\/TabsContent>$/.test(t)) continue
+      const at = t.match(/^<AccordionTrigger\b[^>]*>([\s\S]*)<\/AccordionTrigger>$/)
+      if (at) {
+        out.push(`**${at[1].trim()}**`)
+        continue
+      }
       const tc = t.match(/^<TabsContent\b[^>]*value="([^"]+)"[^>]*>$/)
       if (tc) {
         out.push(`**${tabLabels.get(tc[1]) ?? tc[1]}**`)

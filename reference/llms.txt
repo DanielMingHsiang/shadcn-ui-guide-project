@@ -1,0 +1,82 @@
+# shadcn/ui Base UI reference
+
+> Offline reference for building new Next.js/Vite projects with shadcn/ui (Base UI, base-nova). Start with AGENTS.md at the repo root.
+
+## Components
+
+- [Button](components/button/docs.official.md): Displays a button or a component that looks like a button.
+- [Dialog](components/dialog/docs.official.md): A window overlaid on either the primary window or another dialog window, rendering the content underneath inert.
+- [Field](components/field/docs.official.md): Combine labels, controls, and help text to compose accessible form fields and grouped inputs.
+
+## AI Elements
+
+- [Chat](ai-elements/chat/docs.official.md): The thread. Message Scroller keeps your place while the reply streams.
+- [Tool](ai-elements/tool/docs.official.md): Displays a tool call the agent makes, from input to output.
+
+## Guides
+
+- [Message Scroller](guides/react/message-scroller.official.md)
+- [Questionnaire](guides/react/questionnaire.official.md)
+- [scroll-fade](guides/utils/scroll-fade.official.md)
+- [shimmer](guides/utils/shimmer.official.md)
+- [AI SDK](guides/helpers/ai-sdk.official.md)
+- [TanStack AI](guides/helpers/tanstack-ai.official.md)
+- [Formisch](guides/forms/formisch.official.md)
+- [Forms](guides/forms/index.official.md)
+- [Next.js](guides/forms/next.official.md)
+- [React Hook Form](guides/forms/react-hook-form.official.md)
+- [TanStack Form](guides/forms/tanstack-form.official.md)
+- [Astro](guides/dark-mode/astro.official.md)
+- [Dark Mode](guides/dark-mode/index.official.md)
+- [Next.js](guides/dark-mode/next.official.md)
+- [Remix](guides/dark-mode/remix.official.md)
+- [TanStack Start](guides/dark-mode/tanstack-start.official.md)
+- [Vite](guides/dark-mode/vite.official.md)
+- [RTL](guides/rtl/index.official.md)
+- [Next.js](guides/rtl/next.official.md)
+- [TanStack Start](guides/rtl/start.official.md)
+- [Vite](guides/rtl/vite.official.md)
+- [Astro](guides/installation/astro.official.md)
+- [Gatsby](guides/installation/gatsby.official.md)
+- [Installation](guides/installation/index.official.md)
+- [Laravel](guides/installation/laravel.official.md)
+- [Manual Installation](guides/installation/manual.official.md)
+- [Next.js](guides/installation/next.official.md)
+- [React Router](guides/installation/react-router.official.md)
+- [Remix](guides/installation/remix.official.md)
+- [TanStack Router](guides/installation/tanstack-router.official.md)
+- [TanStack Start](guides/installation/tanstack.official.md)
+- [Vite](guides/installation/vite.official.md)
+- [Blocks](guides/core/_blocks.official.md)
+- [shadcn](guides/core/cli.official.md)
+- [components.json](guides/core/components-json.official.md)
+- [Registry Directory](guides/core/directory.official.md)
+- [Introduction](guides/core/index.official.md)
+- [MCP Server](guides/core/mcp.official.md)
+- [Monorepo](guides/core/monorepo.official.md)
+- [Your project is ready!](guides/core/new.official.md)
+- [Official shadcn/ui Website](guides/core/official.official.md)
+- [Package Imports](guides/core/package-imports.official.md)
+- [Next.js 15 + React 19](guides/core/react-19.official.md)
+- [Skills](guides/core/skills.official.md)
+- [Tailwind v4](guides/core/tailwind-v4.official.md)
+- [Theming](guides/core/theming.official.md)
+- [Typeset](guides/core/typeset.official.md)
+- [API Reference](guides/registry/api-reference.official.md)
+- [Authentication](guides/registry/authentication.official.md)
+- [Dynamic Search](guides/registry/dynamic-search.official.md)
+- [Examples](guides/registry/examples.official.md)
+- [FAQ](guides/registry/faq.official.md)
+- [Getting Started](guides/registry/getting-started.official.md)
+- [GitHub Registries](guides/registry/github.official.md)
+- [Registry Health](guides/registry/health.official.md)
+- [Introduction](guides/registry/index.official.md)
+- [MCP Server](guides/registry/mcp.official.md)
+- [Namespaces](guides/registry/namespace.official.md)
+- [Registry Directory](guides/registry/registry-index.official.md)
+- [registry-item.json](guides/registry/registry-item-json.official.md)
+- [registry.json](guides/registry/registry-json.official.md)
+
+## Changelog
+
+- [Upstream changelog entries](changelog/)
