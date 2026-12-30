@@ -5,54 +5,54 @@
 ## Components
 
 - [Accordion](components/accordion/AI-GUIDE.md): A vertically stacked set of interactive headings that each reveal a section of content.
-- [Alert](components/alert/docs.official.md): Displays a callout for user attention.
+- [Alert](components/alert/AI-GUIDE.md): Displays a callout for user attention.
 - [Alert Dialog](components/alert-dialog/AI-GUIDE.md): A modal dialog that interrupts the user with important content and expects a response.
 - [Aspect Ratio](components/aspect-ratio/docs.official.md): Displays content within a desired ratio.
-- [Attachment](components/attachment/docs.official.md): Displays a file or image attachment with media, metadata, upload state, and actions.
-- [Avatar](components/avatar/docs.official.md): An image element with a fallback for representing the user.
-- [Badge](components/badge/docs.official.md): Displays a badge or a component that looks like a badge.
+- [Attachment](components/attachment/AI-GUIDE.md): Displays a file or image attachment with media, metadata, upload state, and actions.
+- [Avatar](components/avatar/AI-GUIDE.md): An image element with a fallback for representing the user.
+- [Badge](components/badge/AI-GUIDE.md): Displays a badge or a component that looks like a badge.
 - [Breadcrumb](components/breadcrumb/AI-GUIDE.md): Displays the path to the current resource using a hierarchy of links.
-- [Bubble](components/bubble/docs.official.md): Displays conversational content in a message bubble. Supports variants, alignment, grouping, reactions, and collapsible content.
-- [Button](components/button/docs.official.md): Displays a button or a component that looks like a button.
-- [Button Group](components/button-group/docs.official.md): A container that groups related buttons together with consistent styling.
+- [Bubble](components/bubble/AI-GUIDE.md): Displays conversational content in a message bubble. Supports variants, alignment, grouping, reactions, and collapsible content.
+- [Button](components/button/AI-GUIDE.md): Displays a button or a component that looks like a button.
+- [Button Group](components/button-group/AI-GUIDE.md): A container that groups related buttons together with consistent styling.
 - [Calendar](components/calendar/AI-GUIDE.md): A calendar component that allows users to select a date or a range of dates.
-- [Card](components/card/docs.official.md): Displays a card with header, content, and footer.
-- [Carousel](components/carousel/docs.official.md): A carousel with motion and swipe built using Embla.
-- [Chart](components/chart/docs.official.md): Beautiful charts. Built using Recharts. Copy and paste into your apps.
+- [Card](components/card/AI-GUIDE.md): Displays a card with header, content, and footer.
+- [Carousel](components/carousel/AI-GUIDE.md): A carousel with motion and swipe built using Embla.
+- [Chart](components/chart/AI-GUIDE.md): Beautiful charts. Built using Recharts. Copy and paste into your apps.
 - [Checkbox](components/checkbox/AI-GUIDE.md): A control that allows the user to toggle between checked and not checked.
-- [Code Block](components/code-block/docs.official.md): Displays code, terminal output and diffs with an optional header, line numbers and a copy button.
+- [Code Block](components/code-block/AI-GUIDE.md): Displays code, terminal output and diffs with an optional header, line numbers and a copy button.
 - [Collapsible](components/collapsible/AI-GUIDE.md): An interactive component which expands/collapses a panel.
 - [Combobox](components/combobox/AI-GUIDE.md): Autocomplete input with a list of suggestions.
 - [Command](components/command/AI-GUIDE.md): Command menu for search and quick actions.
 - [Context Menu](components/context-menu/AI-GUIDE.md): Displays a menu of actions triggered by a right click.
-- [Data Table](components/data-table/docs.official.md): Powerful table and datagrids built using TanStack Table.
-- [Date Picker](components/date-picker/docs.official.md): A date picker component with range and presets.
+- [Data Table](components/data-table/AI-GUIDE.md): Powerful table and datagrids built using TanStack Table.
+- [Date Picker](components/date-picker/AI-GUIDE.md): A date picker component with range and presets.
 - [Dialog](components/dialog/AI-GUIDE.md): A window overlaid on either the primary window or another dialog window, rendering the content underneath inert.
 - [Direction](components/direction/docs.official.md): A provider component that sets the text direction for your application.
 - [Drawer](components/drawer/AI-GUIDE.md): A drawer component for React.
 - [Dropdown Menu](components/dropdown-menu/AI-GUIDE.md): Displays a menu to the user — such as a set of actions or functions — triggered by a button.
-- [Empty](components/empty/docs.official.md): Use the Empty component to display an empty state.
+- [Empty](components/empty/AI-GUIDE.md): Use the Empty component to display an empty state.
 - [Field](components/field/AI-GUIDE.md): Combine labels, controls, and help text to compose accessible form fields and grouped inputs.
 - [Hover Card](components/hover-card/AI-GUIDE.md): For sighted users to preview content available behind a link.
 - [Input](components/input/AI-GUIDE.md): A text input component for forms and user data entry with built-in styling and accessibility features.
 - [Input Group](components/input-group/AI-GUIDE.md): Add addons, buttons, and helper content to inputs.
 - [Input OTP](components/input-otp/AI-GUIDE.md): Accessible one-time password component with copy-paste functionality.
-- [Item](components/item/docs.official.md): A versatile component for displaying content with media, title, description, and actions.
+- [Item](components/item/AI-GUIDE.md): A versatile component for displaying content with media, title, description, and actions.
 - [Kbd](components/kbd/docs.official.md): Used to display textual user input from keyboard.
 - [Label](components/label/docs.official.md): Renders an accessible label associated with controls.
-- [Marker](components/marker/docs.official.md): Displays an inline status, system note, bordered row, or labeled separator in a conversation.
+- [Marker](components/marker/AI-GUIDE.md): Displays an inline status, system note, bordered row, or labeled separator in a conversation.
 - [Menubar](components/menubar/AI-GUIDE.md): A visually persistent menu common in desktop applications that provides quick access to a consistent set of commands.
-- [Message](components/message/docs.official.md): Displays a message in a conversation, with optional avatar, header, footer, and alignment.
-- [Message Scroller](components/message-scroller/docs.official.md): A chat scroll container that anchors turns, opens saved transcripts, follows streamed responses, loads history without jumping, and jumps to any message.
+- [Message](components/message/AI-GUIDE.md): Displays a message in a conversation, with optional avatar, header, footer, and alignment.
+- [Message Scroller](components/message-scroller/AI-GUIDE.md): A chat scroll container that anchors turns, opens saved transcripts, follows streamed responses, loads history without jumping, and jumps to any message.
 - [Native Select](components/native-select/AI-GUIDE.md): A styled native HTML select element with consistent design system integration.
-- [Navigation Menu](components/navigation-menu/docs.official.md): A collection of links for navigating websites.
+- [Navigation Menu](components/navigation-menu/AI-GUIDE.md): A collection of links for navigating websites.
 - [Pagination](components/pagination/AI-GUIDE.md): Pagination with page navigation, next and previous links.
 - [Popover](components/popover/AI-GUIDE.md): Displays rich content in a portal, triggered by a button.
-- [Progress](components/progress/docs.official.md): Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.
-- [Questionnaire](components/questionnaire/docs.official.md): A multi-step questionnaire with single-choice, multiple-choice, freeform, and skippable questions.
+- [Progress](components/progress/AI-GUIDE.md): Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.
+- [Questionnaire](components/questionnaire/AI-GUIDE.md): A multi-step questionnaire with single-choice, multiple-choice, freeform, and skippable questions.
 - [Radio Group](components/radio-group/AI-GUIDE.md): A set of checkable buttons—known as radio buttons—where no more than one of the buttons can be checked at a time.
 - [Resizable](components/resizable/AI-GUIDE.md): Accessible resizable panel groups and layouts with keyboard support.
-- [Scroll Area](components/scroll-area/docs.official.md): Augments native scroll functionality for custom, cross-browser styling.
+- [Scroll Area](components/scroll-area/AI-GUIDE.md): Augments native scroll functionality for custom, cross-browser styling.
 - [Select](components/select/AI-GUIDE.md): Displays a list of options for the user to pick from—triggered by a button.
 - [Separator](components/separator/docs.official.md): Visually or semantically separates content.
 - [Sheet](components/sheet/AI-GUIDE.md): Extends the Dialog component to display content that complements the main content of the screen.
@@ -62,39 +62,39 @@
 - [sonner](components/sonner/api.md): UI file without an official doc page.
 - [Spinner](components/spinner/docs.official.md): An indicator that can be used to show a loading state.
 - [Switch](components/switch/AI-GUIDE.md): A control that allows the user to toggle between checked and not checked.
-- [Table](components/table/docs.official.md): A responsive table component.
+- [Table](components/table/AI-GUIDE.md): A responsive table component.
 - [Tabs](components/tabs/AI-GUIDE.md): A set of layered sections of content—known as tab panels—that are displayed one at a time.
 - [Textarea](components/textarea/AI-GUIDE.md): Displays a form textarea or a component that looks like a textarea.
-- [Toast](components/toast/docs.official.md): A succinct message that is displayed temporarily.
+- [Toast](components/toast/AI-GUIDE.md): A succinct message that is displayed temporarily.
 - [Toggle](components/toggle/AI-GUIDE.md): A two-state button that can be either on or off.
 - [Toggle Group](components/toggle-group/AI-GUIDE.md): A set of two-state buttons that can be toggled on or off.
 - [Tooltip](components/tooltip/AI-GUIDE.md): A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.
-- [Trace](components/trace/docs.official.md): The building block for reasoning, tool calls, sources and more.
-- [Typography](components/typography/docs.official.md): Styles for headings, paragraphs, lists, etc.
+- [Trace](components/trace/AI-GUIDE.md): The building block for reasoning, tool calls, sources and more.
+- [Typography](components/typography/AI-GUIDE.md): Styles for headings, paragraphs, lists, etc.
 
 ## AI Elements
 
-- [Chain of Thought](ai-elements/chain-of-thought/docs.official.md): Displays a summary that expands into the steps an agent took.
-- [Chat](ai-elements/chat/docs.official.md): The thread. Message Scroller keeps your place while the reply streams.
-- [Checkpoint](ai-elements/checkpoint/docs.official.md): Marks a point in the conversation you can return to.
-- [Confirmation](ai-elements/confirmation/docs.official.md): Asks for approval before a tool runs.
-- [Context](ai-elements/context/docs.official.md): How much of the context window the conversation has used.
-- [File Tree](ai-elements/file-tree/docs.official.md): The files the agent changed, as a folder tree.
-- [Inline Citation](ai-elements/inline-citation/docs.official.md): A source in the sentence that opens on hover.
-- [Message](ai-elements/message/docs.official.md): One turn. The person's message, and the agent's reply with its actions.
-- [Model Selector](ai-elements/model-selector/docs.official.md): Two menus. One picks the model the agent runs, the other picks how hard it thinks.
-- [Plan](ai-elements/plan/docs.official.md): Displays the steps the agent plans to take, and how far it has got.
-- [Prompt Input](ai-elements/prompt-input/docs.official.md): A message field with attachments and a send button.
-- [Queue](ai-elements/queue/docs.official.md): Displays the agent's todo list, split into what is left and what is done.
-- [Reasoning](ai-elements/reasoning/docs.official.md): Displays the agent's thinking as it streams.
-- [Sources](ai-elements/sources/docs.official.md): Displays the links the agent used for a reply.
-- [Stack Trace](ai-elements/stack-trace/docs.official.md): Displays a failed tool call and its stack frames.
-- [Subagent](ai-elements/subagent/docs.official.md): Displays a subagent run, with its tool calls and result.
-- [Suggestion](ai-elements/suggestion/docs.official.md): A short prompt you can send to the agent in one click.
-- [Task](ai-elements/task/docs.official.md): Displays the steps the agent takes, as it takes them.
-- [Terminal](ai-elements/terminal/docs.official.md): Displays a command the agent runs, with its output as it streams.
-- [Test Results](ai-elements/test-results/docs.official.md): Displays a test run by the agent, with its suites and failures.
-- [Tool](ai-elements/tool/docs.official.md): Displays a tool call the agent makes, from input to output.
+- [Chain of Thought](ai-elements/chain-of-thought/AI-GUIDE.md): Displays a summary that expands into the steps an agent took.
+- [Chat](ai-elements/chat/AI-GUIDE.md): The thread. Message Scroller keeps your place while the reply streams.
+- [Checkpoint](ai-elements/checkpoint/AI-GUIDE.md): Marks a point in the conversation you can return to.
+- [Confirmation](ai-elements/confirmation/AI-GUIDE.md): Asks for approval before a tool runs.
+- [Context](ai-elements/context/AI-GUIDE.md): How much of the context window the conversation has used.
+- [File Tree](ai-elements/file-tree/AI-GUIDE.md): The files the agent changed, as a folder tree.
+- [Inline Citation](ai-elements/inline-citation/AI-GUIDE.md): A source in the sentence that opens on hover.
+- [Message](ai-elements/message/AI-GUIDE.md): One turn. The person's message, and the agent's reply with its actions.
+- [Model Selector](ai-elements/model-selector/AI-GUIDE.md): Two menus. One picks the model the agent runs, the other picks how hard it thinks.
+- [Plan](ai-elements/plan/AI-GUIDE.md): Displays the steps the agent plans to take, and how far it has got.
+- [Prompt Input](ai-elements/prompt-input/AI-GUIDE.md): A message field with attachments and a send button.
+- [Queue](ai-elements/queue/AI-GUIDE.md): Displays the agent's todo list, split into what is left and what is done.
+- [Reasoning](ai-elements/reasoning/AI-GUIDE.md): Displays the agent's thinking as it streams.
+- [Sources](ai-elements/sources/AI-GUIDE.md): Displays the links the agent used for a reply.
+- [Stack Trace](ai-elements/stack-trace/AI-GUIDE.md): Displays a failed tool call and its stack frames.
+- [Subagent](ai-elements/subagent/AI-GUIDE.md): Displays a subagent run, with its tool calls and result.
+- [Suggestion](ai-elements/suggestion/AI-GUIDE.md): A short prompt you can send to the agent in one click.
+- [Task](ai-elements/task/AI-GUIDE.md): Displays the steps the agent takes, as it takes them.
+- [Terminal](ai-elements/terminal/AI-GUIDE.md): Displays a command the agent runs, with its output as it streams.
+- [Test Results](ai-elements/test-results/AI-GUIDE.md): Displays a test run by the agent, with its suites and failures.
+- [Tool](ai-elements/tool/AI-GUIDE.md): Displays a tool call the agent makes, from input to output.
 
 ## Guides
 
