@@ -39,7 +39,7 @@ Demos: `registry/examples/confirmation-demo.tsx` (AI SDK, scripted approval), `r
 - **Chat stalls after the click.** Cause: missing `sendAutomaticallyWhen`. Fix: add it to `useChat`.
 - **Prompt stays after answering.** Cause: rendering by "has approval" instead of by state. Fix: render the Item only while `part.state === "approval-requested"`; `approval-responded` is a Tool line (Running … / Denied …).
 - **Alert from AI SDK Elements.** The base Confirmation is Item, not Alert; use the migration prompt in `docs.official.md`.
-- **Buttons submit a surrounding form.** If the message list is inside a `<form>`, give Deny/Approve `type="button"`.
+- **Buttons inside a surrounding form.** shadcn `Button` (Base UI) already defaults to `type="button"`, so Deny/Approve do not submit; only raw `<button>` elements need `type="button"` there.
 - **`asChild` on Item or Button.** Base UI uses `render`; for a non-button render target add `nativeButton={false}` on Button (`.claude/skills/shadcn/rules/base-vs-radix.md`).
 
 ## 8. Offline integration checklist

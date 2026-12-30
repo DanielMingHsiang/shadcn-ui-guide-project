@@ -19,6 +19,7 @@ import { Input } from "@/components/ui/input"
 /**
  * Form inside a dialog: the <form> lives INSIDE DialogContent (the popup is portalled, so a form
  * wrapped around <Dialog> would not contain the inputs in the DOM). Close only on successful submit.
+ * The shadcn Button is Base UI and defaults to type="button", so the submit button needs type="submit".
  */
 export function FormInDialog() {
   const [open, setOpen] = React.useState(false)
@@ -62,7 +63,7 @@ export function FormInDialog() {
               </Field>
             </FieldGroup>
             <DialogFooter>
-              <DialogClose render={<Button variant="outline" type="button" />}>Cancel</DialogClose>
+              <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
               <Button type="submit">Save</Button>
             </DialogFooter>
           </form>

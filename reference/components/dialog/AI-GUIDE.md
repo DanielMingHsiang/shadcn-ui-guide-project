@@ -59,7 +59,7 @@ const [open, setOpen] = React.useState(false)
 
 `onOpenChange` receives `(open, eventDetails)`; the second argument tells you why it changed (escape key, outside press, close button) if you need to treat them differently.
 
-**Form in a dialog.** Put the `<form>` inside `DialogContent`, close the dialog only after a successful submit, and give every non-submit button `type="button"`. Use `FieldGroup` + `Field` for the inputs (see `reference/components/field/AI-GUIDE.md`). Snippet: `snippets/form-in-dialog.tsx`.
+**Form in a dialog.** Put the `<form>` inside `DialogContent`, close the dialog only after a successful submit, and give the submit button an explicit `type="submit"`: the shadcn `Button` (Base UI) defaults to `type="button"`, unlike a plain HTML `<button>`. Use `FieldGroup` + `Field` for the inputs (see `reference/components/field/AI-GUIDE.md`). Snippet: `snippets/form-in-dialog.tsx`.
 
 > The official `dialog-demo.tsx` wraps `<form>` around the trigger and content. Because `DialogContent` renders in a portal, the inputs are not DOM descendants of that form, so it does not submit their values. That is fine for a static demo; for real forms, put the form inside the content.
 
@@ -103,7 +103,7 @@ If the rendered element is not a `<button>` (for example a link or a `span`), al
 
 - **`asChild` on triggers does nothing useful in Base UI.** Symptom: a button nested inside a button, invalid HTML, double focus rings. Fix: use the `render` prop shown in Patterns (`reference/guides/radix-habits-to-avoid.guide.md`).
 - **Form wrapped around the portal.** Symptom: submit fires but the inputs are missing from `FormData` / validation never runs. Cause: `DialogContent` is portalled. Fix: move the `<form>` inside `DialogContent`.
-- **Cancel button submits the form.** Symptom: clicking Cancel triggers validation. Cause: buttons default to `type="submit"` inside a form. Fix: `type="button"` on Cancel (see `snippets/form-in-dialog.tsx`).
+- **Submit button does nothing.** Symptom: clicking Save neither submits nor validates. Cause: the shadcn `Button` is Base UI, which defaults to `type="button"` (`node_modules/@base-ui/react/internals/use-button/useButton.js`); plain `<button>` elements default to submit, Base UI buttons do not. Fix: `type="submit"` on the submit button (see `snippets/form-in-dialog.tsx`). Raw `<button>` elements inside the form still need `type="button"`.
 - **Stale form errors after reopening.** Cause: state lives outside the dialog. Fix: reset it in `onOpenChange` when `open` becomes `false` (done in `snippets/form-in-dialog.tsx`).
 - **Trigger inside a menu.** Symptom: dialog flashes and disappears. Fix: controlled dialog rendered outside the menu (Patterns → Open from a menu item).
 - **Content taller than the viewport.** Symptom: the footer is cut off on small screens. Fix: a max height plus an inner scroll area (`snippets/scrollable-dialog.tsx`).
