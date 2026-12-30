@@ -19,7 +19,7 @@ We've added a fully featured carousel component with motion, swipe gestures and 
 
 It has support for infinite looping, autoplay, vertical orientation, and more.
 
-Demo: `carousel-demo` (not imported)
+Demo: `registry/examples/carousel-demo.tsx`
 
 ### Drawer
 
@@ -27,13 +27,13 @@ Oh the drawer component. Built on top of [Vaul](https://github.com/emilkowalski/
 
 Try opening the following drawer on mobile. It looks amazing!
 
-Demo: `drawer-demo` (not imported)
+Demo: `registry/examples/drawer-demo.tsx`
 
 ### Pagination
 
 We've added a pagination component with page navigation, previous and next buttons. Simple, flexible and works with your framework's `<Link />` component.
 
-Demo: `pagination-demo` (not imported)
+Demo: `registry/examples/pagination-demo.tsx`
 
 ### Resizable
 

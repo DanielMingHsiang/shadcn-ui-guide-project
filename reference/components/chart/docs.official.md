@@ -10,7 +10,7 @@ Introducing **Charts**. A collection of chart components that you can copy and p
 
 Charts are designed to look great out of the box. They work well with the other components and are fully customizable to fit your project.
 
-[Browse the Charts Library](/charts).
+[Browse the Charts Library](https://ui.shadcn.com/charts) (online).
 
 ## Component
 

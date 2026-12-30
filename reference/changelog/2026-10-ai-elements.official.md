@@ -10,7 +10,7 @@ Trace and Code Block are available for Base UI, React Aria and Radix across all 
 
 `Trace` is a list of lines for the steps an agent takes. We built it by studying hundreds of components from agentic interfaces and distilling what they share into one composition you can reuse.
 
-Demo: `trace-demo` (not imported)
+Demo: `registry/examples/trace-demo.tsx`
 
 Reasoning, tool calls, sources, plans and subagent runs all have the same shape: something the agent did, and what happened. In Trace, each one is a line with an icon, a title, and an optional description and status. A line can expand to show more detail, link to a page, or open a dialog or sheet, so every step looks and behaves the same in your interface.
 
@@ -28,7 +28,7 @@ npx shadcn@latest add trace
 
 `CodeBlock` displays code, terminal output, logs and diffs. It has a header with a title and actions, line numbers, wrapping, diff and highlighted lines, and a small size for tool output in a Trace.
 
-Demo: `code-block-demo` (not imported)
+Demo: `registry/examples/code-block-demo.tsx`
 
 ```bash
 npx shadcn@latest add code-block

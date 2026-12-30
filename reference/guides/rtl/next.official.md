@@ -2,13 +2,13 @@
 
 Create a new Next.js project with RTL support.
 
-> **Note:** **Starting a new project?** Use [shadcn/create](/create?template=next&base=base&rtl=true) for a fully configured Next.js app with custom themes, Base UI or Radix, and icon libraries.
+> **Note:** **Starting a new project?** Use [shadcn/create](https://ui.shadcn.com/create?template=next&base=base&rtl=true) (online) for a fully configured Next.js app with custom themes, Base UI or Radix, and icon libraries.
 
 ### Create Project
 
 Create a new project using the `--rtl` flag and the `next` template.
 
-**You can skip this step if you have already created a project using [shadcn/create](/create?template=next&base=base&rtl=true).**
+**You can skip this step if you have already created a project using [shadcn/create](https://ui.shadcn.com/create?template=next&base=base&rtl=true) (online).**
 
 ```bash
 npx shadcn@latest create --template next --rtl

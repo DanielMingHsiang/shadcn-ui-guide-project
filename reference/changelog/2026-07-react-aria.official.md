@@ -37,7 +37,7 @@ Use the `aria` base when initializing a project:
 npx shadcn@latest init --base aria
 ```
 
-Or choose **React Aria** in [shadcn/create](/create?base=aria). Once the project
+Or choose **React Aria** in [shadcn/create](https://ui.shadcn.com/create?base=aria) (online). Once the project
 is initialized, `shadcn add` installs the React Aria implementation for each
 component.
 
@@ -45,5 +45,5 @@ Base UI remains the default, and Radix remains fully supported. Existing
 projects stay on their current base.
 
 <div className="flex flex-wrap gap-2">
-  [Create a React Aria project](/create?base=aria)
+  [Create a React Aria project](https://ui.shadcn.com/create?base=aria) (online)
 </div>

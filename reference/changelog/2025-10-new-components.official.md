@@ -34,11 +34,11 @@ Demo: `spinner-basic` (not imported)
 
 Here's what it looks like in a button:
 
-Demo: `spinner-button` (not imported)
+Demo: `registry/examples/spinner-button.tsx`
 
 You can edit the code and replace it with your own spinner.
 
-Demo: `spinner-custom` (not imported)
+Demo: `registry/examples/spinner-custom.tsx`
 
 ### Kbd
 
@@ -61,7 +61,7 @@ Use `KbdGroup` to group keyboard keys together.
 </KbdGroup>
 ```
 
-Demo: `kbd-demo` (not imported)
+Demo: `registry/examples/kbd-demo.tsx`
 
 You can add it to buttons, tooltips, input groups, and more.
 
@@ -138,23 +138,23 @@ import {
 
 Here's a preview with icons:
 
-Demo: `input-group-icon` (not imported)
+Demo: `registry/examples/input-group-icon.tsx`
 
 You can also add buttons to the input group.
 
-Demo: `input-group-button` (not imported)
+Demo: `registry/examples/input-group-button.tsx`
 
 Or text, labels, tooltips, ...
 
-Demo: `input-group-text` (not imported)
+Demo: `registry/examples/input-group-text.tsx`
 
 It also works with textareas so you can build really complex components with lots of knobs and dials or yet another prompt form.
 
-Demo: `input-group-textarea` (not imported)
+Demo: `registry/examples/input-group-textarea.tsx`
 
 Oh here are some cool ones with spinners:
 
-Demo: `input-group-spinner` (not imported)
+Demo: `registry/examples/input-group-spinner.tsx`
 
 ### Field
 
@@ -183,15 +183,15 @@ Here's a basic field with an input:
 </Field>
 ```
 
-Demo: `field-input` (not imported)
+Demo: `registry/examples/field-input.tsx`
 
 It works with all form controls. Inputs, textareas, selects, checkboxes, radios, switches, sliders, you name it. Here's a full example:
 
-Demo: `field-demo` (not imported)
+Demo: `registry/examples/field-demo.tsx`
 
 Here are some checkbox fields:
 
-Demo: `field-checkbox` (not imported)
+Demo: `registry/examples/field-checkbox.tsx`
 
 You can group fields together using `FieldGroup` and `FieldSet`. Perfect for
 multi-section forms.
@@ -206,16 +206,16 @@ multi-section forms.
 </FieldSet>
 ```
 
-Demo: `field-fieldset` (not imported)
+Demo: `registry/examples/field-fieldset.tsx`
 
 Making it responsive is easy. Use `orientation="responsive"` and it switches
 between vertical and horizontal layouts based on container width. Done.
 
-Demo: `field-responsive` (not imported)
+Demo: `registry/examples/field-responsive.tsx`
 
 Wait, here's more. Wrap your fields in `FieldLabel` to create a selectable field group. Really easy. And it looks great.
 
-Demo: `field-choice-card` (not imported)
+Demo: `registry/examples/field-choice-card.tsx`
 
 ### Item
 
@@ -306,14 +306,14 @@ Here's how you use it:
 </Empty>
 ```
 
-Demo: `empty-demo` (not imported)
+Demo: `registry/examples/empty-demo.tsx`
 
 You can use it with avatars:
 
-Demo: `empty-avatar` (not imported)
+Demo: `registry/examples/empty-avatar.tsx`
 
 Or with input groups for things like search results or email subscriptions:
 
-Demo: `empty-input-group` (not imported)
+Demo: `registry/examples/empty-input-group.tsx`
 
 That's it. Seven new components. Works with all your libraries. Ready for your projects.

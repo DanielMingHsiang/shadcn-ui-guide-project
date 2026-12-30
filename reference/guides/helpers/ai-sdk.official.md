@@ -132,7 +132,7 @@ export function Chat() {
 }
 ```
 
-Demo: `ai-sdk-helper-demo` (not imported)
+Demo: `registry/examples/ai-sdk-helper-demo.tsx`
 
 ---
 

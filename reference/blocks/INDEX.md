@@ -1,3 +1,30 @@
 # Blocks (generated)
 
+- `registry/blocks/preview-03/` — uses 
+- `registry/blocks/login-01/` — uses button, card, input, label, field
+- `registry/blocks/login-02/` — uses button, input, label, field
 - `registry/blocks/login-03/` — uses button, card, input, label, field
+- `registry/blocks/login-04/` — uses button, card, input, label, field
+- `registry/blocks/login-05/` — uses button, input, label, field
+- `registry/blocks/signup-01/` — uses button, card, input, label
+- `registry/blocks/signup-02/` — uses button, input, label, field
+- `registry/blocks/signup-03/` — uses button, card, input, label, field
+- `registry/blocks/signup-04/` — uses button, card, input, label, field
+- `registry/blocks/signup-05/` — uses button, input, label
+- `registry/blocks/dashboard-01/` — uses sidebar, breadcrumb, separator, label, chart, card, select, tabs, table, toggle-group, badge, button, checkbox, dropdown-menu, drawer, input, avatar, sheet, sonner
+- `registry/blocks/sidebar-01/` — uses sidebar, breadcrumb, separator, label, dropdown-menu
+- `registry/blocks/sidebar-02/` — uses sidebar, breadcrumb, separator, label, dropdown-menu
+- `registry/blocks/sidebar-03/` — uses sidebar, breadcrumb
+- `registry/blocks/sidebar-04/` — uses sidebar, breadcrumb, separator
+- `registry/blocks/sidebar-05/` — uses sidebar, breadcrumb, separator, label, collapsible
+- `registry/blocks/sidebar-06/` — uses sidebar, breadcrumb, separator, card, dropdown-menu
+- `registry/blocks/sidebar-07/` — uses sidebar, breadcrumb, separator, collapsible, dropdown-menu, avatar
+- `registry/blocks/sidebar-08/` — uses sidebar, breadcrumb, separator, collapsible, dropdown-menu, avatar
+- `registry/blocks/sidebar-09/` — uses sidebar, breadcrumb, separator, collapsible, dropdown-menu, avatar, switch, label
+- `registry/blocks/sidebar-10/` — uses sidebar, breadcrumb, separator, popover, collapsible, dropdown-menu
+- `registry/blocks/sidebar-11/` — uses sidebar, breadcrumb, separator, collapsible
+- `registry/blocks/sidebar-12/` — uses sidebar, breadcrumb, separator, collapsible, calendar, dropdown-menu, avatar
+- `registry/blocks/sidebar-13/` — uses sidebar, breadcrumb, button, dialog
+- `registry/blocks/sidebar-14/` — uses sidebar, breadcrumb
+- `registry/blocks/sidebar-15/` — uses sidebar, breadcrumb, separator, popover, collapsible, dropdown-menu, calendar, avatar
+- `registry/blocks/sidebar-16/` — uses sidebar, breadcrumb, separator, collapsible, dropdown-menu, avatar, button, label

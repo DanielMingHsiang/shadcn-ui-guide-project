@@ -128,7 +128,7 @@ export function Chat() {
 }
 ```
 
-Demo: `tanstack-ai-helper-demo` (not imported)
+Demo: `registry/examples/tanstack-ai-helper-demo.tsx`
 
 ---
 

@@ -15,9 +15,9 @@ Choose the setup that matches your starting point.
 
 ### Build Your Preset
 
-Open [shadcn/create](/create?template=vite) and build your preset visually. Choose your style, colors, fonts, icons, and more.
+Open [shadcn/create](https://ui.shadcn.com/create?template=vite) (online) and build your preset visually. Choose your style, colors, fonts, icons, and more.
 
-[Open shadcn/create](/create?template=vite)
+[Open shadcn/create](https://ui.shadcn.com/create?template=vite) (online)
 
 ### Create Project
 

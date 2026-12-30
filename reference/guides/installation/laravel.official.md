@@ -32,9 +32,9 @@ cd my-app
 
 ### Build Your Preset
 
-Open [shadcn/create](/create?template=laravel) and build your preset visually. Choose your style, colors, fonts, icons, and more.
+Open [shadcn/create](https://ui.shadcn.com/create?template=laravel) (online) and build your preset visually. Choose your style, colors, fonts, icons, and more.
 
-[Open shadcn/create](/create?template=laravel)
+[Open shadcn/create](https://ui.shadcn.com/create?template=laravel) (online)
 
 ### Run the Command
 

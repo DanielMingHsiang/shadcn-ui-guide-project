@@ -9,7 +9,7 @@ prompts, onboarding, surveys, intake forms, and configuration.
 Questionnaire is available for Base UI, React Aria, and Radix across all eight
 styles.
 
-Demo: `questionnaire-demo` (not imported)
+Demo: `registry/examples/questionnaire-demo.tsx`
 
 ## Features
 

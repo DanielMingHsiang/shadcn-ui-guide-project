@@ -45,6 +45,7 @@ export const CODE = {
   siteLib: `${V4}/lib`,
   siteHooks: `${V4}/hooks`,
   packageJson: `${V4}/package.json`,
+  publicDir: `${V4}/public`,
   skillShadcn: "skills/shadcn",
   skillMigrate: "skills/migrate-radix-to-base",
 } as const
@@ -72,3 +73,11 @@ export const OUT = {
   skillShadcn: ".claude/skills/shadcn",
   skillMigrate: "reference/official-skills/migrate-radix-to-base",
 } as const
+
+/**
+ * Known, expected sync report entries (explained here so the report has no unexplained items):
+ * - Quarantined blocks `preview` and `preview-02`: upstream's design-system preview pages for
+ *   ui.shadcn.com/create; they import site-only modules (@/app/(create)/lib/*, @/registry/styles,
+ *   IconPlaceholder without lucide names). Not useful outside the site.
+ * - Upstream ui entry `form` has no files (deprecated in favor of `field`); never installed.
+ */

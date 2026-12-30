@@ -84,4 +84,4 @@ Opening https://ui.shadcn.com/create?preset=b5owWMfJ8l in your browser.
 
 This makes presets easier to inspect, share, and hand off to coding agents without manually decoding codes or building URLs.
 
-[Try a Preset](/create)
+[Try a Preset](https://ui.shadcn.com/create) (online)

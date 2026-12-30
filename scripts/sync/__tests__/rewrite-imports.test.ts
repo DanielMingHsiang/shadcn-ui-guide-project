@@ -57,11 +57,16 @@ describe("rewriteImports", () => {
     expect(out.supportImports).toEqual([])
   })
   it("reports site-only specifiers as unresolved", () => {
-    const out = r(`import { fonts } from "@/app/(create)/lib/fonts"\nimport { X } from "@/registry/icons/__lucide__"\nimport { s } from "@/registry/styles"`, "block")
-    expect(out.unresolved).toEqual(["@/app/(create)/lib/fonts", "@/registry/icons/__lucide__", "@/registry/styles"])
+    const out = r(`import { fonts } from "@/app/(create)/lib/fonts"\nimport { X } from "@/registry/icons/__tabler__"\nimport { s } from "@/registry/styles"`, "block")
+    expect(out.unresolved).toEqual(["@/app/(create)/lib/fonts", "@/registry/icons/__tabler__", "@/registry/styles"])
   })
   it("handles dynamic import and export-from", () => {
     const out = r(`const m = import("@/styles/base-nova/ui/card")\nexport { Card } from "@/styles/base-nova/ui/card"`)
     expect(out.code.match(/@\/components\/ui\/card/g)?.length).toBe(2)
+  })
+  it("maps the site lucide barrel to lucide-react", () => {
+    const out = r(`import { ChevronDownIcon } from "@/registry/icons/__lucide__"`)
+    expect(out.code).toBe(`import { ChevronDownIcon } from "lucide-react"`)
+    expect(out.unresolved).toEqual([])
   })
 })

@@ -2,7 +2,7 @@
 
 Utilities for adding a fade effect to the edges of a scroll container.
 
-Demo: `scroll-fade-demo` (not imported)
+Demo: `registry/examples/scroll-fade-demo.tsx`
 
 ## Installation
 
@@ -60,13 +60,13 @@ The [`ScrollArea`](https://ui.shadcn.com/docs/components/scroll-area) (online) a
 
 If the content does not overflow, no fade is shown. You can apply `scroll-fade` to any list without checking whether it scrolls.
 
-Demo: `scroll-fade-overflow` (not imported)
+Demo: `registry/examples/scroll-fade-overflow.tsx`
 
 ## Horizontal Scrolling
 
 Use `scroll-fade-x` on containers that scroll horizontally, i.e. the element that has `overflow-x-auto`.
 
-Demo: `scroll-fade-horizontal` (not imported)
+Demo: `registry/examples/scroll-fade-horizontal.tsx`
 
 ```tsx
 <div className="flex scroll-fade-x overflow-x-auto">{/* ... */}</div>
@@ -78,7 +78,7 @@ The horizontal fade is direction-aware. In RTL layouts, the crisp edge and the f
 
 Use edge utilities when only one edge should track the scroll position.
 
-Demo: `scroll-fade-edge` (not imported)
+Demo: `registry/examples/scroll-fade-edge.tsx`
 
 ```tsx
 <div className="scroll-fade-b overflow-y-auto">{/* ... */}</div>
@@ -90,7 +90,7 @@ The edge utilities are scroll-aware. Start edges fade in after you scroll away f
 
 The fade depth defaults to `12%` of the container, capped at `40px` so tall scrollers stay subtle. Use `scroll-fade-<number>` to set a fixed size on the spacing scale instead, the same way `scroll-mt-<number>` works.
 
-Demo: `scroll-fade-size` (not imported)
+Demo: `registry/examples/scroll-fade-size.tsx`
 
 ```tsx
 <div className="scroll-fade overflow-y-auto scroll-fade-24">{/* ... */}</div>
@@ -130,7 +130,7 @@ Use `scroll-fade-none` to remove the fade. It works in any class order, so the t
 </div>
 ```
 
-Demo: `scroll-fade-none` (not imported)
+Demo: `registry/examples/scroll-fade-none.tsx`
 
 ## Fallback
 
@@ -144,4 +144,4 @@ To enable RTL support in shadcn/ui, see the [RTL configuration guide](../rtl/ind
 
 `scroll-fade-x` follows the reading direction. At rest, the start edge is crisp and the end edge fades. In RTL layouts that means a crisp right edge and a fade on the left, mirrored from LTR.
 
-Demo: `scroll-fade-rtl` (not imported)
+Demo: `registry/examples/scroll-fade-rtl.tsx`

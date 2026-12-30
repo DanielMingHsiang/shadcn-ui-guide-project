@@ -4,7 +4,7 @@ Right-to-left support for shadcn/ui components.
 
 shadcn/ui components have first-class support for right-to-left (RTL) layouts. Text alignment, positioning, and directional styles automatically adapt for languages like Arabic, Hebrew, and Persian.
 
-Demo: `card-rtl` (not imported)
+Demo: `registry/examples/card-rtl.tsx`
 
 When you install components, the CLI automatically transforms physical positioning classes to logical equivalents, so your components work seamlessly in both LTR and RTL contexts.
 

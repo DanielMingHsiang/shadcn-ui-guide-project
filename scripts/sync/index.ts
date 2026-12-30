@@ -11,6 +11,7 @@ import { parseUiItemNames, installUi, installUiRtl, reconcileUi } from "./ui-ins
 import { scanPackages, installPackages, importSpecifiers, upstreamInstallSpecs } from "./deps-scan"
 import { pinExactVersions } from "../lib/pin-versions"
 import { genRegistry, mirrorRegistryAssets } from "./gen-registry"
+import { referencedPublicAssets } from "./public-assets"
 import { extractApi, renderApiMd } from "./gen-api"
 import { renderExamplesMd, renderDepsMd } from "./gen-item-files"
 import { renderIndexMd, renderLlmsTxt, renderDemoMap } from "./gen-indexes"
@@ -32,7 +33,8 @@ const flag = (name: string) => process.argv.includes(`--${name}`)
 const GENERATED_DIRS = ["registry", "reference/changelog", "reference/blocks", "reference/charts", "reference/official-skills", ".claude/skills/shadcn", "app/_generated", "public/r"]
 const GENERATED_FILE = /(docs\.official|api|examples|deps)\.md$|\.official\.md$/
 
-function clean() {
+function clean(prev: Manifest | null) {
+  for (const a of prev?.publicAssets ?? []) fs.rmSync(fromRoot("public", a), { force: true })
   for (const d of GENERATED_DIRS) fs.rmSync(fromRoot(d), { recursive: true, force: true })
   for (const f of listFiles(fromRoot("reference"), (f) => GENERATED_FILE.test(f))) fs.rmSync(f)
   fs.rmSync(fromRoot("registry.json"), { force: true })
@@ -56,7 +58,7 @@ async function main() {
   const only = arg("only")?.split(",")
   const up = arg("upstream-dir") ? { dir: arg("upstream-dir")!, commit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: arg("upstream-dir")!, encoding: "utf8" }).trim() } : fetchUpstream({ commit: arg("commit") })
 
-  clean()
+  clean(prev)
 
   // 3. code
   const imp = importCode(up.dir, root, { only })
@@ -71,6 +73,23 @@ async function main() {
   imp.files.sort(cmp)
   imp.demoNames.sort(cmp)
   imp.chartNames.sort(cmp)
+
+  // Static assets demos reference from upstream's public/ (e.g. /avatars/shadcn.jpg, /placeholder.svg).
+  const publicAssets = [...new Set(imp.files.filter((f) => /\.(tsx|ts)$/.test(f)).flatMap((f) => referencedPublicAssets(readText(fromRoot(f)))))].sort(cmp)
+  const missingAssets: string[] = []
+  if (publicAssets.length) {
+    execFileSync("git", ["sparse-checkout", "add", ...publicAssets.map((a) => `/${CODE.publicDir}/${a}`)], { cwd: up.dir, stdio: "ignore" })
+    for (const a of publicAssets) {
+      const src = path.join(up.dir, CODE.publicDir, a)
+      if (!fs.existsSync(src)) {
+        missingAssets.push(a)
+        continue
+      }
+      fs.mkdirSync(path.dirname(fromRoot("public", a)), { recursive: true })
+      fs.copyFileSync(src, fromRoot("public", a))
+    }
+  }
+  for (const a of missingAssets) imp.rewrites.push({ file: `public/${a}`, note: "referenced asset not found upstream" })
 
   // 4. skills
   copyTree(path.join(up.dir, CODE.skillShadcn), fromRoot(OUT.skillShadcn))
@@ -225,6 +244,7 @@ async function main() {
     hashes,
     packages: scanPackages(codeFiles),
     only: only ?? null,
+    publicAssets: publicAssets.filter((a) => !missingAssets.includes(a)),
     excluded: docs.excluded,
     // A subset (--only) sync is never a baseline: the first full sync reports as "initial import".
     baseline: !prev || prev.only ? null : prev.upstream.commit === up.commit ? prev.baseline : { commit: prev.upstream.commit, hashes: prev.hashes, packages: prev.packages },

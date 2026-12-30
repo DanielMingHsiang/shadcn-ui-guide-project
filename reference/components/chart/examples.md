@@ -18,3 +18,7 @@
 ## Showcase (all variants)
 
 - `registry/showcase/chart-example.tsx`
+
+## Blocks using this item
+
+- `registry/blocks/dashboard-01/`

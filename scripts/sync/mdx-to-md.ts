@@ -55,7 +55,8 @@ export function convertMdx(source: string, ctx: ConvertContext): ConvertResult {
     })
     // Site-only JSX that carries content: links, images, directory list.
     const linkMd = (attrs: string, inner: string) => `[${inner.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim()}](${attr(attrs, "href") ?? "#"})`
-    text = text.replace(/<Button\b[^>]*>\s*<Link\b([\s\S]*?)>([\s\S]*?)<\/Link>\s*<\/Button>/g, (_a, attrs: string, inner: string) => linkMd(attrs, inner))
+    text = text.replace(/\{\/\*[\s\S]*?\*\/\}[ \t]*\n?/g, "") // MDX comments, e.g. {/* prettier-ignore */}
+    text = text.replace(/<Button\b[^>]*>\s*<(?:Link|a)\b([\s\S]*?)>([\s\S]*?)<\/(?:Link|a)>\s*<\/Button>/g, (_a, attrs: string, inner: string) => linkMd(attrs, inner))
     text = text.replace(/<Link\b([^>]*)>([\s\S]*?)<\/Link>/g, (_a, attrs: string, inner: string) => linkMd(attrs, inner))
     text = text.replace(/<Image\b[\s\S]*?\/>/g, (t) => `_(image: ${attr(t, "alt") ?? "screenshot"})_`)
     text = text.replace(/<DirectoryList\s*\/>/g, "See the community registry directory: https://ui.shadcn.com/docs/directory (online)")
@@ -112,8 +113,8 @@ export function convertMdx(source: string, ctx: ConvertContext): ConvertResult {
       if (/^<\/?[A-Z]/.test(t)) unconverted.push({ line: 0, text: t })
       out.push(line)
     }
-    return out.join("\n").replace(/\]\((\/docs\/[^)\s]+)\)/g, (_a, href: string) => {
-      const local = ctx.docLink(href)
+    return out.join("\n").replace(/\]\((\/[^)\s]+)\)/g, (_a, href: string) => {
+      const local = href.startsWith("/docs/") ? ctx.docLink(href) : null
       return local ? `](${local})` : `](https://ui.shadcn.com${href}) (online)`
     })
   }

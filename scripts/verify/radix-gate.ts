@@ -3,6 +3,8 @@ export type GateHit = { path: string; line: number; match: string }
 const IMPORT = /(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)["']@radix-ui\//
 const AS_CHILD_ATTR = /<[A-Za-z][\w.]*(?:\s[^<>]*?)?\sasChild(?=[\s=/>])/
 const ICON = /\bIconPlaceholder\b/
+// Offline gate: next/font/google downloads fonts at build time.
+const GOOGLE_FONTS = /["']next\/font\/google["']/
 const ALLOWED = [
   /^reference\/guides\/radix-habits-to-avoid\.guide\.md$/,
   /^reference\/target-project-snippet\.md$/,
@@ -39,6 +41,7 @@ export function radixGate(files: { path: string; text: string }[]): { failures: 
       if (IMPORT.test(line)) failures.push({ path: f.path, line: n, match: "@radix-ui/" })
       if (AS_CHILD_ATTR.test(line)) (generated ? warnings : failures).push({ path: f.path, line: n, match: "asChild" })
       if (ICON.test(line)) failures.push({ path: f.path, line: n, match: "IconPlaceholder" })
+      if (GOOGLE_FONTS.test(line)) failures.push({ path: f.path, line: n, match: "next/font/google" })
     }
   }
   return { failures, warnings }

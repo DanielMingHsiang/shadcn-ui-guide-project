@@ -34,9 +34,9 @@ You can create as many typesets as you need. Use a tighter rhythm for chat and a
 
 It's also designed for streaming, so new blocks don't restyle earlier ones. The file lives in your project. There's no package or config layer to work around.
 
-Open the [typeset builder](/typeset) to create yours, or read the [Typeset docs](../guides/core/typeset.official.md) for the full guide.
+Open the [typeset builder](https://ui.shadcn.com/typeset) (online) to create yours, or read the [Typeset docs](../guides/core/typeset.official.md) for the full guide.
 
 <div className="flex gap-2">
-  [Build your typeset](/typeset)
+  [Build your typeset](https://ui.shadcn.com/typeset) (online)
   [Read the docs](../guides/core/typeset.official.md)
 </div>

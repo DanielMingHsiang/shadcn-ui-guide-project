@@ -2,7 +2,7 @@
 
 Using CSS variables and theme tokens.
 
-> **Note:** Want to build your theme visually? Use [shadcn/create](/create) to preview colors, radius, fonts, and icons, then generate a preset for your project.
+> **Note:** Want to build your theme visually? Use [shadcn/create](https://ui.shadcn.com/create) (online) to preview colors, radius, fonts, and icons, then generate a preset for your project.
 
 We use and recommend CSS variables for theming.
 

@@ -37,4 +37,4 @@ When you pull down components, we auto-detect your library and apply the right t
 
 Now available for Next.js, Vite, TanStack Start and v0.
 
-[Get Started](/create)
+[Get Started](https://ui.shadcn.com/create) (online)

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "preview-03",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/blocks/preview-03/index.tsx",
+      "content": "export default function Preview03() {\n  return <div>Preview 03</div>\n}\n",
+      "type": "registry:file",
+      "target": "app/preview-03/index.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

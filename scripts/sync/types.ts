@@ -34,6 +34,7 @@ export interface Manifest {
   hashes: Record<string, string>   // posix path → sha256 for every generated file
   packages: string[]               // npm packages imported by generated code
   only: string[] | null            // --only subset used for this sync, or null for a full sync
+  publicAssets: string[]           // files copied from upstream apps/v4/public into public/ (paths relative to public/)
   excluded: string[]
   // Comparison point for the report: the last sync at a DIFFERENT upstream commit.
   // Re-syncing the same commit keeps the same baseline, so SYNC-REPORT.md is stable.

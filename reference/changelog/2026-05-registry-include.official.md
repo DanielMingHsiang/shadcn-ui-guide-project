@@ -27,7 +27,6 @@ hooks
 └── use-toggle.ts
 ```
 
-{/* prettier-ignore */}
 ```json title="registry.json" showLineNumbers {6-7}
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",

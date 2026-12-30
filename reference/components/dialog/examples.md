@@ -16,3 +16,7 @@
 ## Showcase (all variants)
 
 - `registry/showcase/dialog-example.tsx`
+
+## Blocks using this item
+
+- `registry/blocks/sidebar-13/`

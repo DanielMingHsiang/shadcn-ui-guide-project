@@ -15,9 +15,9 @@ Choose the setup that matches your starting point.
 
 ### Build Your Preset
 
-Open [shadcn/create](/create?template=astro) and build your preset visually. Choose your style, colors, fonts, icons, and more.
+Open [shadcn/create](https://ui.shadcn.com/create?template=astro) (online) and build your preset visually. Choose your style, colors, fonts, icons, and more.
 
-[Open shadcn/create](/create?template=astro)
+[Open shadcn/create](https://ui.shadcn.com/create?template=astro) (online)
 
 ### Create Project
 

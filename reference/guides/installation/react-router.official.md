@@ -15,9 +15,9 @@ Choose the setup that matches your starting point.
 
 ### Build Your Preset
 
-Open [shadcn/create](/create?template=react-router) and build your preset visually. Choose your style, colors, fonts, icons, and more.
+Open [shadcn/create](https://ui.shadcn.com/create?template=react-router) (online) and build your preset visually. Choose your style, colors, fonts, icons, and more.
 
-[Open shadcn/create](/create?template=react-router)
+[Open shadcn/create](https://ui.shadcn.com/create?template=react-router) (online)
 
 ### Create Project
 

@@ -7,7 +7,7 @@
 
 ## Added (1)
 
-- 493 files (initial import)
+- 1621 files (initial import)
 
 ## Removed (0)
 
@@ -21,19 +21,189 @@
 - (root)/legacy.mdx
 - registry/open-in-v0.mdx
 
-## Unresolved imports (0)
+## Unresolved imports (10)
+
+- `registry/blocks/preview-02/cards/contribution-history.tsx` → `@/app/(app)/create/lib/search-params`
+- `registry/blocks/preview-02/cards/dividend-income.tsx` → `@/app/(app)/create/lib/search-params`
+- `registry/blocks/preview-02/cards/power-usage.tsx` → `@/app/(app)/create/lib/search-params`
+- `registry/blocks/preview/cards/bar-chart-card.tsx` → `@/app/(app)/create/lib/search-params`
+- `registry/blocks/preview/cards/icon-preview-grid.tsx` → `@/app/(create)/components/icon-placeholder`
+- `registry/blocks/preview/cards/style-overview.tsx` → `@/app/(create)/lib/fonts`
+- `registry/blocks/preview/cards/style-overview.tsx` → `@/app/(create)/lib/search-params`
+- `registry/blocks/preview/cards/style-overview.tsx` → `@/registry/styles`
+- `registry/blocks/preview/cards/typography-specimen.tsx` → `@/app/(create)/lib/fonts`
+- `registry/blocks/preview/cards/typography-specimen.tsx` → `@/app/(create)/lib/search-params`
 
 ## Unconverted MDX (0)
 
-## Rewrites and adaptations (40)
+## Rewrites and adaptations (280)
 
+- `registry/examples/ai-sdk-helper-demo.tsx`: style base-rhea → base-nova
+- `registry/examples/aspect-ratio-demo.tsx`: 1 remote image(s) → local placeholder
+- `registry/examples/aspect-ratio-portrait.tsx`: 1 remote image(s) → local placeholder
+- `registry/examples/aspect-ratio-rtl.tsx`: 1 remote image(s) → local placeholder
+- `registry/examples/aspect-ratio-square.tsx`: 1 remote image(s) → local placeholder
+- `registry/examples/attachment-demo.tsx`: 3 remote image(s) → local placeholder
+- `registry/examples/attachment-demo.tsx`: style base-rhea → base-nova
+- `registry/examples/attachment-group.tsx`: 1 remote image(s) → local placeholder
+- `registry/examples/attachment-group.tsx`: style base-rhea → base-nova
+- `registry/examples/attachment-image.tsx`: 3 remote image(s) → local placeholder
+- `registry/examples/attachment-image.tsx`: style base-rhea → base-nova
+- `registry/examples/attachment-sizes.tsx`: style base-rhea → base-nova
+- `registry/examples/attachment-states.tsx`: style base-rhea → base-nova
+- `registry/examples/attachment-trigger.tsx`: style base-rhea → base-nova
+- `registry/examples/avatar-badge-icon.tsx`: 1 remote image(s) → local placeholder
+- `registry/examples/avatar-badge.tsx`: 1 remote image(s) → local placeholder
+- `registry/examples/avatar-basic.tsx`: 1 remote image(s) → local placeholder
+- `registry/examples/avatar-demo.tsx`: 5 remote image(s) → local placeholder
+- `registry/examples/avatar-dropdown.tsx`: 1 remote image(s) → local placeholder
+- `registry/examples/avatar-group-count-icon.tsx`: 3 remote image(s) → local placeholder
+- `registry/examples/avatar-group-count.tsx`: 3 remote image(s) → local placeholder
+- `registry/examples/avatar-group.tsx`: 3 remote image(s) → local placeholder
+- `registry/examples/avatar-rtl.tsx`: 5 remote image(s) → local placeholder
+- `registry/examples/avatar-size.tsx`: 3 remote image(s) → local placeholder
+- `registry/examples/bubble-alignment.tsx`: style base-rhea → base-nova
+- `registry/examples/bubble-collapsible.tsx`: style base-rhea → base-nova
+- `registry/examples/bubble-demo.tsx`: style base-rhea → base-nova
+- `registry/examples/bubble-group-demo.tsx`: style base-rhea → base-nova
+- `registry/examples/bubble-link-button.tsx`: style base-rhea → base-nova
+- `registry/examples/bubble-markdown.tsx`: style base-rhea → base-nova
+- `registry/examples/bubble-popover.tsx`: style base-rhea → base-nova
+- `registry/examples/bubble-reactions.tsx`: style base-rhea → base-nova
+- `registry/examples/bubble-tooltip.tsx`: style base-rhea → base-nova
+- `registry/examples/bubble-variants.tsx`: style base-rhea → base-nova
+- `registry/examples/card-image.tsx`: 1 remote image(s) → local placeholder
+- `registry/examples/chain-of-thought-basic.tsx`: style base-rhea → base-nova
+- `registry/examples/chain-of-thought-demo.tsx`: style base-rhea → base-nova
 - `registry/examples/chart-demo.tsx`: adapted from new-york-v4
 - `registry/examples/chat-demo.tsx`: style base-rhea → base-nova
+- `registry/examples/checkpoint-demo.tsx`: style base-rhea → base-nova
+- `registry/examples/code-block-actions.tsx`: style base-rhea → base-nova
+- `registry/examples/code-block-ansi.tsx`: style base-rhea → base-nova
+- `registry/examples/code-block-basic.tsx`: style base-rhea → base-nova
+- `registry/examples/code-block-chat.tsx`: style base-rhea → base-nova
+- `registry/examples/code-block-demo.tsx`: style base-rhea → base-nova
+- `registry/examples/code-block-destructive.tsx`: style base-rhea → base-nova
+- `registry/examples/code-block-diff.tsx`: style base-rhea → base-nova
+- `registry/examples/code-block-floating-actions.tsx`: style base-rhea → base-nova
+- `registry/examples/code-block-header.tsx`: style base-rhea → base-nova
+- `registry/examples/code-block-height.tsx`: style base-rhea → base-nova
+- `registry/examples/code-block-highlighted-lines.tsx`: style base-rhea → base-nova
+- `registry/examples/code-block-highlighting.tsx`: style base-rhea → base-nova
+- `registry/examples/code-block-languages.tsx`: style base-rhea → base-nova
+- `registry/examples/code-block-line-numbers.tsx`: style base-rhea → base-nova
+- `registry/examples/code-block-markdown.tsx`: style base-rhea → base-nova
+- `registry/examples/code-block-show-more-scroll.tsx`: style base-rhea → base-nova
+- `registry/examples/code-block-show-more.tsx`: style base-rhea → base-nova
+- `registry/examples/code-block-size.tsx`: style base-rhea → base-nova
+- `registry/examples/code-block-start-line.tsx`: style base-rhea → base-nova
+- `registry/examples/code-block-streaming.tsx`: style base-rhea → base-nova
+- `registry/examples/code-block-tabs.tsx`: style base-rhea → base-nova
+- `registry/examples/code-block-trace.tsx`: style base-rhea → base-nova
+- `registry/examples/code-block-typeset.tsx`: style base-rhea → base-nova
+- `registry/examples/code-block-wrap.tsx`: style base-rhea → base-nova
+- `registry/examples/confirmation-demo.tsx`: style base-rhea → base-nova
+- `registry/examples/context-demo.tsx`: style base-rhea → base-nova
+- `registry/examples/drawer-demo.tsx`: style base-rhea → base-nova
+- `registry/examples/drawer-dialog.tsx`: style base-rhea → base-nova
+- `registry/examples/drawer-nested.tsx`: style base-rhea → base-nova
+- `registry/examples/drawer-non-modal.tsx`: style base-rhea → base-nova
+- `registry/examples/drawer-sides.tsx`: style base-rhea → base-nova
+- `registry/examples/drawer-snap-points.tsx`: style base-rhea → base-nova
+- `registry/examples/drawer-swipe-handle.tsx`: style base-rhea → base-nova
+- `registry/examples/dropdown-menu-avatar.tsx`: 1 remote image(s) → local placeholder
+- `registry/examples/empty-avatar-group.tsx`: 3 remote image(s) → local placeholder
+- `registry/examples/empty-avatar.tsx`: 1 remote image(s) → local placeholder
+- `registry/examples/file-tree-demo.tsx`: style base-rhea → base-nova
+- `registry/examples/inline-citation-demo.tsx`: style base-rhea → base-nova
 - `registry/examples/item-avatar.tsx`: 4 remote image(s) → local placeholder
 - `registry/examples/item-dropdown.tsx`: 3 remote image(s) → local placeholder
 - `registry/examples/item-group.tsx`: 3 remote image(s) → local placeholder
 - `registry/examples/item-header.tsx`: 3 remote image(s) → local placeholder
 - `registry/examples/item-image.tsx`: 1 remote image(s) → local placeholder
+- `registry/examples/marker-border.tsx`: style base-rhea → base-nova
+- `registry/examples/marker-demo.tsx`: style base-rhea → base-nova
+- `registry/examples/marker-icon.tsx`: style base-rhea → base-nova
+- `registry/examples/marker-link-button.tsx`: style base-rhea → base-nova
+- `registry/examples/marker-separator.tsx`: style base-rhea → base-nova
+- `registry/examples/marker-shimmer.tsx`: style base-rhea → base-nova
+- `registry/examples/marker-status.tsx`: style base-rhea → base-nova
+- `registry/examples/marker-variants.tsx`: style base-rhea → base-nova
+- `registry/examples/message-actions.tsx`: style base-rhea → base-nova
+- `registry/examples/message-attachment.tsx`: 1 remote image(s) → local placeholder
+- `registry/examples/message-attachment.tsx`: style base-rhea → base-nova
+- `registry/examples/message-avatar.tsx`: style base-rhea → base-nova
+- `registry/examples/message-demo.tsx`: style base-rhea → base-nova
+- `registry/examples/message-group.tsx`: style base-rhea → base-nova
+- `registry/examples/message-header-footer.tsx`: style base-rhea → base-nova
+- `registry/examples/message-markdown.tsx`: style base-rhea → base-nova
+- `registry/examples/message-pattern.tsx`: style base-rhea → base-nova
+- `registry/examples/message-scroller-anchoring.tsx`: style base-rhea → base-nova
+- `registry/examples/message-scroller-animation.tsx`: style base-rhea → base-nova
+- `registry/examples/message-scroller-commands.tsx`: style base-rhea → base-nova
+- `registry/examples/message-scroller-demo.tsx`: style base-rhea → base-nova
+- `registry/examples/message-scroller-group-chat.tsx`: style base-rhea → base-nova
+- `registry/examples/message-scroller-load-history.tsx`: style base-rhea → base-nova
+- `registry/examples/message-scroller-opening-position.tsx`: style base-rhea → base-nova
+- `registry/examples/message-scroller-previous-context.tsx`: style base-rhea → base-nova
+- `registry/examples/message-scroller-scrollable.tsx`: style base-rhea → base-nova
+- `registry/examples/message-scroller-state.tsx`: style base-rhea → base-nova
+- `registry/examples/message-scroller-streaming.tsx`: style base-rhea → base-nova
+- `registry/examples/message-scroller-visibility.tsx`: style base-rhea → base-nova
+- `registry/examples/model-selector-demo.tsx`: style base-rhea → base-nova
+- `registry/examples/plan-basic.tsx`: style base-rhea → base-nova
+- `registry/examples/plan-demo.tsx`: style base-rhea → base-nova
+- `registry/examples/plan-description.tsx`: style base-rhea → base-nova
+- `registry/examples/prompt-input-demo.tsx`: style base-rhea → base-nova
+- `registry/examples/queue-basic.tsx`: style base-rhea → base-nova
+- `registry/examples/queue-demo.tsx`: style base-rhea → base-nova
+- `registry/examples/queue-descriptions.tsx`: style base-rhea → base-nova
+- `registry/examples/reasoning-basic.tsx`: style base-rhea → base-nova
+- `registry/examples/reasoning-demo.tsx`: style base-rhea → base-nova
+- `registry/examples/reasoning-duration.tsx`: style base-rhea → base-nova
+- `registry/examples/scroll-area-horizontal-demo.tsx`: 3 remote image(s) → local placeholder
+- `registry/examples/shimmer-marker.tsx`: style base-rhea → base-nova
+- `registry/examples/shimmer-once.tsx`: style base-rhea → base-nova
+- `registry/examples/sources-basic.tsx`: style base-rhea → base-nova
+- `registry/examples/sources-demo.tsx`: style base-rhea → base-nova
+- `registry/examples/stack-trace-basic.tsx`: style base-rhea → base-nova
+- `registry/examples/stack-trace-demo.tsx`: style base-rhea → base-nova
+- `registry/examples/stack-trace-frames.tsx`: style base-rhea → base-nova
+- `registry/examples/subagent-basic.tsx`: style base-rhea → base-nova
+- `registry/examples/subagent-demo.tsx`: style base-rhea → base-nova
+- `registry/examples/subagent-details.tsx`: style base-rhea → base-nova
+- `registry/examples/subagent-running.tsx`: style base-rhea → base-nova
+- `registry/examples/suggestion-demo.tsx`: style base-rhea → base-nova
+- `registry/examples/tanstack-ai-helper-demo.tsx`: style base-rhea → base-nova
+- `registry/examples/task-basic.tsx`: style base-rhea → base-nova
+- `registry/examples/task-demo.tsx`: style base-rhea → base-nova
+- `registry/examples/terminal-basic.tsx`: style base-rhea → base-nova
+- `registry/examples/terminal-demo.tsx`: style base-rhea → base-nova
+- `registry/examples/terminal-error.tsx`: style base-rhea → base-nova
+- `registry/examples/test-results-basic.tsx`: style base-rhea → base-nova
+- `registry/examples/test-results-demo.tsx`: style base-rhea → base-nova
+- `registry/examples/test-results-suites.tsx`: style base-rhea → base-nova
+- `registry/examples/tool-approval.tsx`: style base-rhea → base-nova
+- `registry/examples/tool-basic.tsx`: style base-rhea → base-nova
+- `registry/examples/tool-demo.tsx`: style base-rhea → base-nova
+- `registry/examples/tool-sheet.tsx`: style base-rhea → base-nova
+- `registry/examples/tool-states.tsx`: style base-rhea → base-nova
+- `registry/examples/trace-collapsible.tsx`: style base-rhea → base-nova
+- `registry/examples/trace-commit.tsx`: style base-rhea → base-nova
+- `registry/examples/trace-demo.tsx`: style base-rhea → base-nova
+- `registry/examples/trace-description.tsx`: style base-rhea → base-nova
+- `registry/examples/trace-dialog.tsx`: style base-rhea → base-nova
+- `registry/examples/trace-group.tsx`: style base-rhea → base-nova
+- `registry/examples/trace-link.tsx`: style base-rhea → base-nova
+- `registry/examples/trace-open.tsx`: style base-rhea → base-nova
+- `registry/examples/trace-sheet.tsx`: style base-rhea → base-nova
+- `registry/examples/trace-sources.tsx`: style base-rhea → base-nova
+- `registry/examples/trace-static.tsx`: style base-rhea → base-nova
+- `registry/examples/trace-status.tsx`: style base-rhea → base-nova
+- `registry/examples/trace-steps.tsx`: style base-rhea → base-nova
+- `registry/examples/trace-thinking.tsx`: style base-rhea → base-nova
+- `registry/examples/trace-tool-calls.tsx`: style base-rhea → base-nova
+- `registry/examples/trace-turn.tsx`: style base-rhea → base-nova
 - `registry/examples/form-formisch-array.tsx`: adapted from new-york-v4
 - `registry/examples/form-formisch-checkbox.tsx`: adapted from new-york-v4
 - `registry/examples/form-formisch-complex.tsx`: adapted from new-york-v4
@@ -64,19 +234,174 @@
 - `registry/examples/form-tanstack-select.tsx`: adapted from new-york-v4
 - `registry/examples/form-tanstack-switch.tsx`: adapted from new-york-v4
 - `registry/examples/form-tanstack-textarea.tsx`: adapted from new-york-v4
+- `registry/showcase/aspect-ratio-example.tsx`: 4 remote image(s) → local placeholder
+- `registry/showcase/attachment-example.tsx`: 29 remote image(s) → local placeholder
+- `registry/showcase/avatar-example.tsx`: 39 remote image(s) → local placeholder
+- `registry/showcase/card-example.tsx`: 5 remote image(s) → local placeholder
+- `registry/showcase/component-example.tsx`: 1 remote image(s) → local placeholder
+- `registry/showcase/dropdown-menu-example.tsx`: 2 remote image(s) → local placeholder
 - `registry/showcase/item-example.tsx`: 15 remote image(s) → local placeholder
+- `registry/showcase/message-example.tsx`: 13 remote image(s) → local placeholder
+- `registry/showcase/scroll-area-example.tsx`: 3 remote image(s) → local placeholder
+- `registry/blocks/preview/cards/no-team-members.tsx`: 3 remote image(s) → local placeholder
+- `registry/blocks/preview/cards/observability-card.tsx`: 1 remote image(s) → local placeholder
+- `registry/blocks/preview-02/cards/album-card.tsx`: 1 remote image(s) → local placeholder
+- `registry/charts/chart-area-axes.tsx`: adapted from new-york-v4
+- `registry/charts/chart-area-default.tsx`: adapted from new-york-v4
+- `registry/charts/chart-area-gradient.tsx`: adapted from new-york-v4
+- `registry/charts/chart-area-icons.tsx`: adapted from new-york-v4
+- `registry/charts/chart-area-interactive.tsx`: adapted from new-york-v4
+- `registry/charts/chart-area-legend.tsx`: adapted from new-york-v4
+- `registry/charts/chart-area-linear.tsx`: adapted from new-york-v4
+- `registry/charts/chart-area-stacked-expand.tsx`: adapted from new-york-v4
+- `registry/charts/chart-area-stacked.tsx`: adapted from new-york-v4
+- `registry/charts/chart-area-step.tsx`: adapted from new-york-v4
+- `registry/charts/chart-bar-active.tsx`: adapted from new-york-v4
 - `registry/charts/chart-bar-default.tsx`: adapted from new-york-v4
+- `registry/charts/chart-bar-horizontal.tsx`: adapted from new-york-v4
+- `registry/charts/chart-bar-interactive.tsx`: adapted from new-york-v4
+- `registry/charts/chart-bar-label-custom.tsx`: adapted from new-york-v4
+- `registry/charts/chart-bar-label.tsx`: adapted from new-york-v4
+- `registry/charts/chart-bar-mixed.tsx`: adapted from new-york-v4
+- `registry/charts/chart-bar-multiple.tsx`: adapted from new-york-v4
+- `registry/charts/chart-bar-negative.tsx`: adapted from new-york-v4
+- `registry/charts/chart-bar-stacked.tsx`: adapted from new-york-v4
+- `registry/charts/chart-line-default.tsx`: adapted from new-york-v4
+- `registry/charts/chart-line-dots-colors.tsx`: adapted from new-york-v4
+- `registry/charts/chart-line-dots-custom.tsx`: adapted from new-york-v4
+- `registry/charts/chart-line-dots.tsx`: adapted from new-york-v4
+- `registry/charts/chart-line-interactive.tsx`: adapted from new-york-v4
+- `registry/charts/chart-line-label-custom.tsx`: adapted from new-york-v4
+- `registry/charts/chart-line-label.tsx`: adapted from new-york-v4
+- `registry/charts/chart-line-linear.tsx`: adapted from new-york-v4
+- `registry/charts/chart-line-multiple.tsx`: adapted from new-york-v4
+- `registry/charts/chart-line-step.tsx`: adapted from new-york-v4
+- `registry/charts/chart-pie-donut-active.tsx`: adapted from new-york-v4
+- `registry/charts/chart-pie-donut-text.tsx`: adapted from new-york-v4
+- `registry/charts/chart-pie-donut.tsx`: adapted from new-york-v4
+- `registry/charts/chart-pie-interactive.tsx`: adapted from new-york-v4
+- `registry/charts/chart-pie-label-custom.tsx`: adapted from new-york-v4
+- `registry/charts/chart-pie-label-list.tsx`: adapted from new-york-v4
+- `registry/charts/chart-pie-label.tsx`: adapted from new-york-v4
+- `registry/charts/chart-pie-legend.tsx`: adapted from new-york-v4
+- `registry/charts/chart-pie-separator-none.tsx`: adapted from new-york-v4
+- `registry/charts/chart-pie-simple.tsx`: adapted from new-york-v4
+- `registry/charts/chart-pie-stacked.tsx`: adapted from new-york-v4
+- `registry/charts/chart-radar-default.tsx`: adapted from new-york-v4
+- `registry/charts/chart-radar-dots.tsx`: adapted from new-york-v4
+- `registry/charts/chart-radar-grid-circle-fill.tsx`: adapted from new-york-v4
+- `registry/charts/chart-radar-grid-circle-no-lines.tsx`: adapted from new-york-v4
+- `registry/charts/chart-radar-grid-circle.tsx`: adapted from new-york-v4
+- `registry/charts/chart-radar-grid-custom.tsx`: adapted from new-york-v4
+- `registry/charts/chart-radar-grid-fill.tsx`: adapted from new-york-v4
+- `registry/charts/chart-radar-grid-none.tsx`: adapted from new-york-v4
+- `registry/charts/chart-radar-icons.tsx`: adapted from new-york-v4
+- `registry/charts/chart-radar-label-custom.tsx`: adapted from new-york-v4
+- `registry/charts/chart-radar-legend.tsx`: adapted from new-york-v4
+- `registry/charts/chart-radar-lines-only.tsx`: adapted from new-york-v4
+- `registry/charts/chart-radar-multiple.tsx`: adapted from new-york-v4
+- `registry/charts/chart-radar-radius.tsx`: adapted from new-york-v4
+- `registry/charts/chart-radial-grid.tsx`: adapted from new-york-v4
+- `registry/charts/chart-radial-label.tsx`: adapted from new-york-v4
+- `registry/charts/chart-radial-shape.tsx`: adapted from new-york-v4
+- `registry/charts/chart-radial-simple.tsx`: adapted from new-york-v4
+- `registry/charts/chart-radial-stacked.tsx`: adapted from new-york-v4
+- `registry/charts/chart-radial-text.tsx`: adapted from new-york-v4
+- `registry/charts/chart-tooltip-advanced.tsx`: adapted from new-york-v4
+- `registry/charts/chart-tooltip-default.tsx`: adapted from new-york-v4
+- `registry/charts/chart-tooltip-formatter.tsx`: adapted from new-york-v4
+- `registry/charts/chart-tooltip-icons.tsx`: adapted from new-york-v4
+- `registry/charts/chart-tooltip-indicator-line.tsx`: adapted from new-york-v4
+- `registry/charts/chart-tooltip-indicator-none.tsx`: adapted from new-york-v4
+- `registry/charts/chart-tooltip-label-custom.tsx`: adapted from new-york-v4
+- `registry/charts/chart-tooltip-label-formatter.tsx`: adapted from new-york-v4
+- `registry/charts/chart-tooltip-label-none.tsx`: adapted from new-york-v4
+- `registry/_support/components/message-animated.tsx`: style radix-rhea → base-nova
 - `registry/_support/components/markdown.tsx`: style base-rhea → base-nova
 
-## Overrides (5)
+## Overrides (8)
 
+- `registry/charts/chart-area-interactive.tsx`: applied
+- `registry/charts/chart-pie-interactive.tsx`: applied
+- `registry/examples/calendar-hijri.tsx`: applied
 - `registry/examples/form-formisch-complex.tsx`: applied
 - `registry/examples/form-formisch-select.tsx`: applied
 - `registry/examples/form-rhf-select.tsx`: applied
 - `registry/examples/form-tanstack-complex.tsx`: applied
 - `registry/examples/form-tanstack-select.tsx`: applied
 
-## Quarantined (not imported) (0)
+## Quarantined (not imported) (70)
+
+- `registry/blocks/preview-02/cards/account-access.tsx`: block preview-02 quarantined
+- `registry/blocks/preview-02/cards/album-card.tsx`: block preview-02 quarantined
+- `registry/blocks/preview-02/cards/card-overview.tsx`: block preview-02 quarantined
+- `registry/blocks/preview-02/cards/catalog-toolbar.tsx`: block preview-02 quarantined
+- `registry/blocks/preview-02/cards/claimable-balance.tsx`: block preview-02 quarantined
+- `registry/blocks/preview-02/cards/contribution-history.tsx`: unresolved import @/app/(app)/create/lib/search-params
+- `registry/blocks/preview-02/cards/cover-art.tsx`: block preview-02 quarantined
+- `registry/blocks/preview-02/cards/dividend-income.tsx`: unresolved import @/app/(app)/create/lib/search-params
+- `registry/blocks/preview-02/cards/empty-connect-bank.tsx`: block preview-02 quarantined
+- `registry/blocks/preview-02/cards/empty-distribute-track.tsx`: block preview-02 quarantined
+- `registry/blocks/preview-02/cards/empty-explore-catalog.tsx`: block preview-02 quarantined
+- `registry/blocks/preview-02/cards/faq.tsx`: block preview-02 quarantined
+- `registry/blocks/preview-02/cards/front-door.tsx`: block preview-02 quarantined
+- `registry/blocks/preview-02/cards/index-investing.tsx`: block preview-02 quarantined
+- `registry/blocks/preview-02/cards/kitchen-island.tsx`: block preview-02 quarantined
+- `registry/blocks/preview-02/cards/loading-card.tsx`: block preview-02 quarantined
+- `registry/blocks/preview-02/cards/new-milestone.tsx`: block preview-02 quarantined
+- `registry/blocks/preview-02/cards/notification-settings.tsx`: block preview-02 quarantined
+- `registry/blocks/preview-02/cards/payments.tsx`: block preview-02 quarantined
+- `registry/blocks/preview-02/cards/payout-threshold.tsx`: block preview-02 quarantined
+- `registry/blocks/preview-02/cards/power-usage.tsx`: unresolved import @/app/(app)/create/lib/search-params
+- `registry/blocks/preview-02/cards/preferences.tsx`: block preview-02 quarantined
+- `registry/blocks/preview-02/cards/qr-connect.tsx`: block preview-02 quarantined
+- `registry/blocks/preview-02/cards/receiving-method.tsx`: block preview-02 quarantined
+- `registry/blocks/preview-02/cards/recent-transactions.tsx`: block preview-02 quarantined
+- `registry/blocks/preview-02/cards/release-catalog.tsx`: block preview-02 quarantined
+- `registry/blocks/preview-02/cards/roller-shades.tsx`: block preview-02 quarantined
+- `registry/blocks/preview-02/cards/savings-progress.tsx`: block preview-02 quarantined
+- `registry/blocks/preview-02/cards/savings-targets.tsx`: block preview-02 quarantined
+- `registry/blocks/preview-02/cards/sidebar-nav.tsx`: block preview-02 quarantined
+- `registry/blocks/preview-02/cards/social-links.tsx`: block preview-02 quarantined
+- `registry/blocks/preview-02/cards/stock-performance.tsx`: block preview-02 quarantined
+- `registry/blocks/preview-02/cards/syncing-state.tsx`: block preview-02 quarantined
+- `registry/blocks/preview-02/cards/transfer-funds.tsx`: block preview-02 quarantined
+- `registry/blocks/preview-02/cards/upcoming-payments.tsx`: block preview-02 quarantined
+- `registry/blocks/preview-02/index.tsx`: block preview-02 quarantined
+- `registry/blocks/preview/cards/activate-agent-dialog.tsx`: block preview quarantined
+- `registry/blocks/preview/cards/analytics-card.tsx`: block preview quarantined
+- `registry/blocks/preview/cards/anomaly-alert.tsx`: block preview quarantined
+- `registry/blocks/preview/cards/assign-issue.tsx`: block preview quarantined
+- `registry/blocks/preview/cards/bar-chart-card.tsx`: unresolved import @/app/(app)/create/lib/search-params
+- `registry/blocks/preview/cards/bar-visualizer.tsx`: block preview quarantined
+- `registry/blocks/preview/cards/book-appointment.tsx`: block preview quarantined
+- `registry/blocks/preview/cards/codespaces-card.tsx`: block preview quarantined
+- `registry/blocks/preview/cards/contributions-activity.tsx`: block preview quarantined
+- `registry/blocks/preview/cards/contributors.tsx`: block preview quarantined
+- `registry/blocks/preview/cards/environment-variables.tsx`: block preview quarantined
+- `registry/blocks/preview/cards/feedback-form.tsx`: block preview quarantined
+- `registry/blocks/preview/cards/file-upload.tsx`: block preview quarantined
+- `registry/blocks/preview/cards/github-profile.tsx`: block preview quarantined
+- `registry/blocks/preview/cards/icon-preview-grid.tsx`: unresolved IconPlaceholder x1
+- `registry/blocks/preview/cards/invite-team.tsx`: block preview quarantined
+- `registry/blocks/preview/cards/invoice.tsx`: block preview quarantined
+- `registry/blocks/preview/cards/live-waveform.tsx`: block preview quarantined
+- `registry/blocks/preview/cards/no-team-members.tsx`: block preview quarantined
+- `registry/blocks/preview/cards/not-found.tsx`: block preview quarantined
+- `registry/blocks/preview/cards/observability-card.tsx`: block preview quarantined
+- `registry/blocks/preview/cards/pie-chart-card.tsx`: block preview quarantined
+- `registry/blocks/preview/cards/report-bug.tsx`: block preview quarantined
+- `registry/blocks/preview/cards/shipping-address.tsx`: block preview quarantined
+- `registry/blocks/preview/cards/shortcuts.tsx`: block preview quarantined
+- `registry/blocks/preview/cards/skeleton-loading.tsx`: block preview quarantined
+- `registry/blocks/preview/cards/sleep-report.tsx`: block preview quarantined
+- `registry/blocks/preview/cards/style-overview.tsx`: unresolved import @/app/(create)/lib/fonts
+- `registry/blocks/preview/cards/typography-specimen.tsx`: unresolved import @/app/(create)/lib/fonts
+- `registry/blocks/preview/cards/ui-elements.tsx`: block preview quarantined
+- `registry/blocks/preview/cards/usage-card.tsx`: block preview quarantined
+- `registry/blocks/preview/cards/visitors.tsx`: block preview quarantined
+- `registry/blocks/preview/cards/weekly-fitness-summary.tsx`: block preview quarantined
+- `registry/blocks/preview/index.tsx`: block preview quarantined
 
 ## New npm packages (0)
 

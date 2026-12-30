@@ -81,7 +81,7 @@ indicator for you. With the unstyled package, compose those parts yourself.
 Each `Item` is one step. Its `name` identifies the step and becomes the form
 field name for its answers. `Choice.value` is the submitted answer.
 
-Demo: `questionnaire-demo` (not imported)
+Demo: `registry/examples/questionnaire-demo.tsx`
 
 ```tsx
 const items = [
@@ -191,7 +191,7 @@ shortcuts available in the server-rendered HTML.
 `FormData.getAll()`. Keep `multiple` in your application data and pass it to
 the rendered `Item`.
 
-Demo: `questionnaire-multiple` (not imported)
+Demo: `registry/examples/questionnaire-multiple.tsx`
 
 ```tsx
 const items = [
@@ -244,7 +244,7 @@ const signals = new FormData(form).getAll("signals").map(String)
 
 `Input` adds a freeform answer and renders a native text input.
 
-Demo: `questionnaire-freeform` (not imported)
+Demo: `registry/examples/questionnaire-freeform.tsx`
 
 ```tsx
 const items = [
@@ -296,7 +296,7 @@ items.map((question) => (
 `onStatusChange` when your application needs to distinguish a skipped answer
 from a missing one.
 
-Demo: `questionnaire-skip` (not imported)
+Demo: `registry/examples/questionnaire-skip.tsx`
 
 ```tsx showLineNumbers
 "use client"
@@ -362,7 +362,7 @@ Use `shortcuts="letters"` or `shortcuts="numbers"` to assign a key to each
 enabled fixed choice, following the `items` order when it is provided. Compose
 `ChoiceShortcut` wherever its hint should appear.
 
-Demo: `questionnaire-shortcuts` (not imported)
+Demo: `registry/examples/questionnaire-shortcuts.tsx`
 
 ```tsx
 <Questionnaire.Root shortcuts="letters">
@@ -426,7 +426,7 @@ to screen readers.
 For Zod or another external validator, set `Item.invalid`, render the message in
 `Error`, and move `Root.item` to the first invalid item.
 
-Demo: `questionnaire-validation` (not imported)
+Demo: `registry/examples/questionnaire-validation.tsx`
 
 ```tsx
 <Questionnaire.Root item={item} onItemChange={setItem} onSubmit={handleSubmit}>
@@ -442,7 +442,7 @@ Demo: `questionnaire-validation` (not imported)
 
 Pass `item` and `onItemChange` to control the active item.
 
-Demo: `questionnaire-controlled` (not imported)
+Demo: `registry/examples/questionnaire-controlled.tsx`
 
 ```tsx
 const [item, setItem] = React.useState("scope")
@@ -464,7 +464,7 @@ const [item, setItem] = React.useState("scope")
 
 Restore a saved draft with `defaultItem`, `defaultChecked`, and `defaultValue`.
 
-Demo: `questionnaire-resume` (not imported)
+Demo: `registry/examples/questionnaire-resume.tsx`
 
 ```tsx
 <Questionnaire.Root defaultItem="verification">
@@ -493,7 +493,7 @@ Demo: `questionnaire-resume` (not imported)
 Set `disabled` to remove an item from the current flow. Disabled items are
 excluded from progress, navigation, validation, and submission.
 
-Demo: `questionnaire-conditional` (not imported)
+Demo: `registry/examples/questionnaire-conditional.tsx`
 
 ```tsx
 const [runtime, setRuntime] = React.useState("local")
@@ -534,7 +534,7 @@ Navigation actions stay enabled by default so activating Next or Submit can
 show a validation error. Use the render state when you want to disable an
 action yourself.
 
-Demo: `questionnaire-navigation-state` (not imported)
+Demo: `registry/examples/questionnaire-navigation-state.tsx`
 
 ```tsx
 <Questionnaire.Next
@@ -564,7 +564,7 @@ item's `status`. To change only the appearance, target `data-status` instead:
 `Progress` renders `Question {current} of {total}` by default. Use `render` to
 change its element or format.
 
-Demo: `questionnaire-progress` (not imported)
+Demo: `registry/examples/questionnaire-progress.tsx`
 
 ```tsx
 <Questionnaire.Progress
@@ -584,7 +584,7 @@ localized `aria-label` when needed.
 
 Animate the active item while keeping progress and navigation stationary.
 
-Demo: `questionnaire-animated` (not imported)
+Demo: `registry/examples/questionnaire-animated.tsx`
 
 ```tsx
 const itemClassName =
@@ -607,7 +607,7 @@ Place the root around a card and render `Title` and `Description` into the
 card header. Give the title an `id` and connect it with the item's
 `aria-labelledby` since it replaces the default legend.
 
-Demo: `questionnaire-card` (not imported)
+Demo: `registry/examples/questionnaire-card.tsx`
 
 ```tsx
 const titleId = React.useId()
@@ -644,7 +644,7 @@ const titleId = React.useId()
 Keep dialog dismissal separate from `Skip`: closing cancels the flow, while
 skipping records an intentional unanswered item.
 
-Demo: `questionnaire-dialog` (not imported)
+Demo: `registry/examples/questionnaire-dialog.tsx`
 
 ```tsx
 const titleId = React.useId()

@@ -5,14 +5,96 @@
 ## Components
 
 - [Accordion](components/accordion/docs.official.md): A vertically stacked set of interactive headings that each reveal a section of content.
+- [Alert](components/alert/docs.official.md): Displays a callout for user attention.
+- [Alert Dialog](components/alert-dialog/docs.official.md): A modal dialog that interrupts the user with important content and expects a response.
+- [Aspect Ratio](components/aspect-ratio/docs.official.md): Displays content within a desired ratio.
+- [Attachment](components/attachment/docs.official.md): Displays a file or image attachment with media, metadata, upload state, and actions.
+- [Avatar](components/avatar/docs.official.md): An image element with a fallback for representing the user.
+- [Badge](components/badge/docs.official.md): Displays a badge or a component that looks like a badge.
+- [Breadcrumb](components/breadcrumb/docs.official.md): Displays the path to the current resource using a hierarchy of links.
+- [Bubble](components/bubble/docs.official.md): Displays conversational content in a message bubble. Supports variants, alignment, grouping, reactions, and collapsible content.
 - [Button](components/button/docs.official.md): Displays a button or a component that looks like a button.
+- [Button Group](components/button-group/docs.official.md): A container that groups related buttons together with consistent styling.
+- [Calendar](components/calendar/docs.official.md): A calendar component that allows users to select a date or a range of dates.
+- [Card](components/card/docs.official.md): Displays a card with header, content, and footer.
+- [Carousel](components/carousel/docs.official.md): A carousel with motion and swipe built using Embla.
 - [Chart](components/chart/docs.official.md): Beautiful charts. Built using Recharts. Copy and paste into your apps.
+- [Checkbox](components/checkbox/docs.official.md): A control that allows the user to toggle between checked and not checked.
+- [Code Block](components/code-block/docs.official.md): Displays code, terminal output and diffs with an optional header, line numbers and a copy button.
+- [Collapsible](components/collapsible/docs.official.md): An interactive component which expands/collapses a panel.
+- [Combobox](components/combobox/docs.official.md): Autocomplete input with a list of suggestions.
+- [Command](components/command/docs.official.md): Command menu for search and quick actions.
+- [Context Menu](components/context-menu/docs.official.md): Displays a menu of actions triggered by a right click.
+- [Data Table](components/data-table/docs.official.md): Powerful table and datagrids built using TanStack Table.
+- [Date Picker](components/date-picker/docs.official.md): A date picker component with range and presets.
 - [Dialog](components/dialog/docs.official.md): A window overlaid on either the primary window or another dialog window, rendering the content underneath inert.
+- [Direction](components/direction/docs.official.md): A provider component that sets the text direction for your application.
+- [Drawer](components/drawer/docs.official.md): A drawer component for React.
+- [Dropdown Menu](components/dropdown-menu/docs.official.md): Displays a menu to the user — such as a set of actions or functions — triggered by a button.
+- [Empty](components/empty/docs.official.md): Use the Empty component to display an empty state.
+- [Field](components/field/docs.official.md): Combine labels, controls, and help text to compose accessible form fields and grouped inputs.
+- [Hover Card](components/hover-card/docs.official.md): For sighted users to preview content available behind a link.
+- [Input](components/input/docs.official.md): A text input component for forms and user data entry with built-in styling and accessibility features.
+- [Input Group](components/input-group/docs.official.md): Add addons, buttons, and helper content to inputs.
+- [Input OTP](components/input-otp/docs.official.md): Accessible one-time password component with copy-paste functionality.
 - [Item](components/item/docs.official.md): A versatile component for displaying content with media, title, description, and actions.
+- [Kbd](components/kbd/docs.official.md): Used to display textual user input from keyboard.
+- [Label](components/label/docs.official.md): Renders an accessible label associated with controls.
+- [Marker](components/marker/docs.official.md): Displays an inline status, system note, bordered row, or labeled separator in a conversation.
+- [Menubar](components/menubar/docs.official.md): A visually persistent menu common in desktop applications that provides quick access to a consistent set of commands.
+- [Message](components/message/docs.official.md): Displays a message in a conversation, with optional avatar, header, footer, and alignment.
+- [Message Scroller](components/message-scroller/docs.official.md): A chat scroll container that anchors turns, opens saved transcripts, follows streamed responses, loads history without jumping, and jumps to any message.
+- [Native Select](components/native-select/docs.official.md): A styled native HTML select element with consistent design system integration.
+- [Navigation Menu](components/navigation-menu/docs.official.md): A collection of links for navigating websites.
+- [Pagination](components/pagination/docs.official.md): Pagination with page navigation, next and previous links.
+- [Popover](components/popover/docs.official.md): Displays rich content in a portal, triggered by a button.
+- [Progress](components/progress/docs.official.md): Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.
+- [Questionnaire](components/questionnaire/docs.official.md): A multi-step questionnaire with single-choice, multiple-choice, freeform, and skippable questions.
+- [Radio Group](components/radio-group/docs.official.md): A set of checkable buttons—known as radio buttons—where no more than one of the buttons can be checked at a time.
+- [Resizable](components/resizable/docs.official.md): Accessible resizable panel groups and layouts with keyboard support.
+- [Scroll Area](components/scroll-area/docs.official.md): Augments native scroll functionality for custom, cross-browser styling.
+- [Select](components/select/docs.official.md): Displays a list of options for the user to pick from—triggered by a button.
+- [Separator](components/separator/docs.official.md): Visually or semantically separates content.
+- [Sheet](components/sheet/docs.official.md): Extends the Dialog component to display content that complements the main content of the screen.
+- [Sidebar](components/sidebar/docs.official.md): A composable, themeable and customizable sidebar component.
+- [Skeleton](components/skeleton/docs.official.md): Use to show a placeholder while content is loading.
+- [Slider](components/slider/docs.official.md): An input where the user selects a value from within a given range.
+- [sonner](components/sonner/api.md): UI file without an official doc page.
+- [Spinner](components/spinner/docs.official.md): An indicator that can be used to show a loading state.
+- [Switch](components/switch/docs.official.md): A control that allows the user to toggle between checked and not checked.
+- [Table](components/table/docs.official.md): A responsive table component.
+- [Tabs](components/tabs/docs.official.md): A set of layered sections of content—known as tab panels—that are displayed one at a time.
+- [Textarea](components/textarea/docs.official.md): Displays a form textarea or a component that looks like a textarea.
+- [Toast](components/toast/docs.official.md): A succinct message that is displayed temporarily.
+- [Toggle](components/toggle/docs.official.md): A two-state button that can be either on or off.
+- [Toggle Group](components/toggle-group/docs.official.md): A set of two-state buttons that can be toggled on or off.
+- [Tooltip](components/tooltip/docs.official.md): A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.
+- [Trace](components/trace/docs.official.md): The building block for reasoning, tool calls, sources and more.
+- [Typography](components/typography/docs.official.md): Styles for headings, paragraphs, lists, etc.
 
 ## AI Elements
 
+- [Chain of Thought](ai-elements/chain-of-thought/docs.official.md): Displays a summary that expands into the steps an agent took.
 - [Chat](ai-elements/chat/docs.official.md): The thread. Message Scroller keeps your place while the reply streams.
+- [Checkpoint](ai-elements/checkpoint/docs.official.md): Marks a point in the conversation you can return to.
+- [Confirmation](ai-elements/confirmation/docs.official.md): Asks for approval before a tool runs.
+- [Context](ai-elements/context/docs.official.md): How much of the context window the conversation has used.
+- [File Tree](ai-elements/file-tree/docs.official.md): The files the agent changed, as a folder tree.
+- [Inline Citation](ai-elements/inline-citation/docs.official.md): A source in the sentence that opens on hover.
+- [Message](ai-elements/message/docs.official.md): One turn. The person's message, and the agent's reply with its actions.
+- [Model Selector](ai-elements/model-selector/docs.official.md): Two menus. One picks the model the agent runs, the other picks how hard it thinks.
+- [Plan](ai-elements/plan/docs.official.md): Displays the steps the agent plans to take, and how far it has got.
+- [Prompt Input](ai-elements/prompt-input/docs.official.md): A message field with attachments and a send button.
+- [Queue](ai-elements/queue/docs.official.md): Displays the agent's todo list, split into what is left and what is done.
+- [Reasoning](ai-elements/reasoning/docs.official.md): Displays the agent's thinking as it streams.
+- [Sources](ai-elements/sources/docs.official.md): Displays the links the agent used for a reply.
+- [Stack Trace](ai-elements/stack-trace/docs.official.md): Displays a failed tool call and its stack frames.
+- [Subagent](ai-elements/subagent/docs.official.md): Displays a subagent run, with its tool calls and result.
+- [Suggestion](ai-elements/suggestion/docs.official.md): A short prompt you can send to the agent in one click.
+- [Task](ai-elements/task/docs.official.md): Displays the steps the agent takes, as it takes them.
+- [Terminal](ai-elements/terminal/docs.official.md): Displays a command the agent runs, with its output as it streams.
+- [Test Results](ai-elements/test-results/docs.official.md): Displays a test run by the agent, with its suites and failures.
+- [Tool](ai-elements/tool/docs.official.md): Displays a tool call the agent makes, from input to output.
 
 ## Guides
 

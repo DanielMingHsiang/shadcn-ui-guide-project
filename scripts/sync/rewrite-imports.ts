@@ -20,6 +20,7 @@ export function rewriteImports(
 
   const map = (spec: string): string => {
     if (KEEP.has(spec) || KEEP_PREFIX.some((k) => spec.startsWith(k))) return spec
+    if (spec === "@/registry/icons/__lucide__") return "lucide-react" // site barrel that re-exports lucide-react
     let m: RegExpMatchArray | null
     if ((m = spec.match(/^@\/styles\/([\w-]+)\/(ui|ui-rtl)\/(.+)$/))) {
       if (m[1] !== "base-nova") notes.add(`style ${m[1]} → base-nova`)

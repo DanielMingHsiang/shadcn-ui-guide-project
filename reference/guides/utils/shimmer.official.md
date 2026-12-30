@@ -2,7 +2,7 @@
 
 Utilities for adding a shimmer effect to text elements.
 
-Demo: `shimmer-demo` (not imported)
+Demo: `registry/examples/shimmer-demo.tsx`
 
 ## Installation
 
@@ -55,7 +55,7 @@ The effect is pure CSS. The text is painted with `background-clip: text`, and th
 
 The shimmer composes with any component that renders text. A common pattern is a [Marker](https://ui.shadcn.com/docs/components/marker) (online) showing a live status while the assistant is working:
 
-Demo: `shimmer-marker` (not imported)
+Demo: `registry/examples/shimmer-marker.tsx`
 
 ```tsx
 <Marker role="status">
@@ -70,7 +70,7 @@ Demo: `shimmer-marker` (not imported)
 
 Use `shimmer-color-<color>` to set the highlight color explicitly. It accepts theme colors with an optional opacity modifier, or any arbitrary color value.
 
-Demo: `shimmer-color` (not imported)
+Demo: `registry/examples/shimmer-color.tsx`
 
 ```tsx
 <p className="shimmer shimmer-color-blue-500/60">Generating response&hellip;</p>
@@ -81,7 +81,7 @@ Demo: `shimmer-color` (not imported)
 
 Use `shimmer-duration-<number>` to set the duration of one sweep in milliseconds. The default is `2000`, i.e. `2s`.
 
-Demo: `shimmer-duration` (not imported)
+Demo: `registry/examples/shimmer-duration.tsx`
 
 ```tsx
 <p className="shimmer shimmer-duration-1000">Generating response&hellip;</p>
@@ -91,7 +91,7 @@ Demo: `shimmer-duration` (not imported)
 
 Use `shimmer-spread-<number>` to set the width of the highlight band using the spacing scale. The default is `calc(3ch + 40px)`: a fixed base plus a `3ch` term that scales with the font size.
 
-Demo: `shimmer-spread` (not imported)
+Demo: `registry/examples/shimmer-spread.tsx`
 
 ```tsx
 <p className="shimmer shimmer-spread-24">Generating response&hellip;</p>
@@ -107,7 +107,7 @@ For one-off values, use an arbitrary length or percentage:
 
 Use `shimmer-angle-<number>` to set the tilt of the highlight band in degrees. The default is `20`.
 
-Demo: `shimmer-angle` (not imported)
+Demo: `registry/examples/shimmer-angle.tsx`
 
 ```tsx
 <p className="shimmer shimmer-angle-45">Generating response&hellip;</p>
@@ -125,7 +125,7 @@ Use `shimmer-reverse` to sweep the highlight in the opposite direction. In RTL l
 
 Use `shimmer-once` to play a single sweep instead of looping, useful as a reveal when streaming completes. Pair it with `shimmer-duration-<number>` to control how long the sweep takes.
 
-Demo: `shimmer-once` (not imported)
+Demo: `registry/examples/shimmer-once.tsx`
 
 ```tsx
 <p className="shimmer shimmer-duration-1100 shimmer-once">
@@ -137,7 +137,7 @@ Demo: `shimmer-once` (not imported)
 
 Use `shimmer-none` to turn the effect off and render the text normally. It works in any class order, so the typical use is responsive or stateful:
 
-Demo: `shimmer-none` (not imported)
+Demo: `registry/examples/shimmer-none.tsx`
 
 ```tsx
 <p className="shimmer md:shimmer-none">Generating response&hellip;</p>
@@ -163,4 +163,4 @@ To enable RTL support in shadcn/ui, see the [RTL configuration guide](../rtl/ind
 
 The sweep follows the reading direction, left to right in LTR and right to left in RTL, with no extra classes. Use `shimmer-reverse` to flip the direction manually.
 
-Demo: `shimmer-rtl` (not imported)
+Demo: `registry/examples/shimmer-rtl.tsx`

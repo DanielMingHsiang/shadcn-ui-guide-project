@@ -21,7 +21,7 @@ A typeset is just a small preset class. You can have multiple typesets in your a
 }
 ```
 
-[Build your typeset](/typeset)
+[Build your typeset](https://ui.shadcn.com/typeset) (online)
 
 ---
 
@@ -44,7 +44,7 @@ So we sat down and condensed everything into three controls: size, leading, and 
 
 ## Building Your Typeset
 
-Create your typeset in the [typeset builder](/typeset). Pick your fonts and rhythm, then preview them on docs, chat, articles, and other real content.
+Create your typeset in the [typeset builder](https://ui.shadcn.com/typeset) (online). Pick your fonts and rhythm, then preview them on docs, chat, articles, and other real content.
 
 The panel gives you the `typeset.css` file, the font setup for your framework, a preset class with your choices, and the wrapper to add around your content.
 

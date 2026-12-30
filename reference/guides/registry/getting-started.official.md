@@ -117,7 +117,6 @@ hooks
 The root `registry.json` defines the registry metadata and includes the nested
 registry files.
 
-{/* prettier-ignore */}
 ```json title="registry.json" showLineNumbers
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",

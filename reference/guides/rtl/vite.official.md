@@ -2,13 +2,13 @@
 
 Create a new Vite project with RTL support.
 
-> **Note:** **Starting a new project?** Use [shadcn/create](/create?template=vite&base=base&rtl=true) for a fully configured Vite app with custom themes, Base UI or Radix, and icon libraries.
+> **Note:** **Starting a new project?** Use [shadcn/create](https://ui.shadcn.com/create?template=vite&base=base&rtl=true) (online) for a fully configured Vite app with custom themes, Base UI or Radix, and icon libraries.
 
 ### Create Project
 
 Create a new project using the `--rtl` flag and the `vite` template.
 
-**You can skip this step if you have already created a project using [shadcn/create](/create?template=vite&base=base&rtl=true).**
+**You can skip this step if you have already created a project using [shadcn/create](https://ui.shadcn.com/create?template=vite&base=base&rtl=true) (online).**
 
 ```bash
 npx shadcn@latest create --template vite --rtl

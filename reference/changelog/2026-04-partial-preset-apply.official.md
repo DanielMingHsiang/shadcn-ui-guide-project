@@ -26,4 +26,4 @@ The default behavior is unchanged. Running `shadcn apply --preset <preset>` stil
 
 Partial preset apply currently supports `theme` and `font`.
 
-[Try a Preset](/create)
+[Try a Preset](https://ui.shadcn.com/create) (online)

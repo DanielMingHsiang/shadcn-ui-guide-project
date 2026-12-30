@@ -15,9 +15,15 @@ const urls = [
 for (const url of urls) {
   test(`renders ${url}`, async ({ page }) => {
     const errors: string[] = []
-    page.on("console", (m) => { if (m.type() === "error" && !allow.some((a) => m.text().includes(a.pattern))) errors.push(m.text()) })
+    // Resource failures are tracked by URL below; the matching console line carries no URL.
+    page.on("console", (m) => {
+      const t = m.text()
+      if (m.type() === "error" && !t.startsWith("Failed to load resource") && !allow.some((a) => t.includes(a.pattern))) errors.push(t)
+    })
     page.on("pageerror", (e) => errors.push(e.message))
-    const res = await page.goto(url, { waitUntil: "networkidle" })
+    // RSC prefetches (?_rsc=) come from demo <Link>s to routes of the upstream site (e.g. /docs); not our assets.
+    page.on("response", (r) => { if (r.status() >= 400 && !r.url().includes("_rsc=")) errors.push(`HTTP ${r.status()} ${r.url()}`) })
+    const res = await page.goto(url, { waitUntil: "load" })
     expect(res?.status()).toBe(200)
     await expect(page.locator("[data-demo-loading]")).toHaveCount(0, { timeout: 30_000 })
     await expect(page.locator("[data-demo-error]")).toHaveCount(0)

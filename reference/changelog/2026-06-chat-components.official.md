@@ -2,7 +2,7 @@
 
 MessageScroller, Message, Bubble, Attachment, and Marker. Components for building chat interfaces.
 
-Demo: `message-scroller-demo` (not imported)
+Demo: `registry/examples/message-scroller-demo.tsx`
 
 Today, we’re releasing a new set of components for building chat interfaces:
 [**MessageScroller**](https://ui.shadcn.com/docs/components/message-scroller) (online),
@@ -59,13 +59,13 @@ containers. Use it on `MessageScroller`, `ScrollArea`, attachment rows, and any
 long list where you want to hint at more content without adding overlays or
 scroll listeners.
 
-Demo: `scroll-fade-demo` (not imported)
+Demo: `registry/examples/scroll-fade-demo.tsx`
 
 [`shimmer`](../guides/utils/shimmer.official.md) adds a text shimmer for live status. Use it
 for things like "Thinking…", "Generating response…", running tools, and
 streaming markers.
 
-Demo: `shimmer-demo` (not imported)
+Demo: `registry/examples/shimmer-demo.tsx`
 
 Both utilities ship with `shadcn/tailwind.css`, so projects initialized with
 `npx shadcn@latest init` already have them.

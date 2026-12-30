@@ -147,6 +147,11 @@ description: D
 </Accordion>
 
 <DirectoryList />
+
+{/* prettier-ignore */}
+<Button asChild size="sm" className="mt-6">
+  <a href="/view/base-nova/sidebar-rtl" target="_blank">View RTL Sidebar <ExternalLinkIcon /></a>
+</Button>
 `
   const out = convertMdx(SITE, ctx)
   it("turns Button/Link wrappers and bare Links into markdown links", () => {
@@ -168,6 +173,10 @@ description: D
   })
   it("replaces DirectoryList with an online pointer", () => {
     expect(out.markdown).toContain("https://ui.shadcn.com/docs/directory (online)")
+  })
+  it("turns Button>a wrappers into links and drops MDX comments", () => {
+    expect(out.markdown).toContain("[View RTL Sidebar](https://ui.shadcn.com/view/base-nova/sidebar-rtl) (online)")
+    expect(out.markdown).not.toContain("prettier-ignore")
   })
   it("reports nothing unconverted for these constructs", () => {
     expect(out.unconverted).toEqual([])

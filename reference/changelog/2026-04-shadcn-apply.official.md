@@ -12,4 +12,4 @@ npx shadcn@latest apply --preset b2D0vQ7G4
 
 The CLI keeps the current base and RTL settings from your existing project, even when the preset URL was generated with different values.
 
-[Try a Preset](/create)
+[Try a Preset](https://ui.shadcn.com/create) (online)

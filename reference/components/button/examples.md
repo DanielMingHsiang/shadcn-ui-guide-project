@@ -22,26 +22,22 @@
 | As Link | `registry/examples/button-render.tsx` |
 | RTL | `registry/examples/button-rtl.tsx` |
 
-## Unreferenced demos
-
-Official demo files not linked from the doc page.
-
-- `registry/examples/button-group-dropdown.tsx`
-- `registry/examples/button-group-input.tsx`
-- `registry/examples/button-group-input-group.tsx`
-- `registry/examples/button-group-nested.tsx`
-- `registry/examples/button-group-orientation.tsx`
-- `registry/examples/button-group-popover.tsx`
-- `registry/examples/button-group-rtl.tsx`
-- `registry/examples/button-group-select.tsx`
-- `registry/examples/button-group-separator.tsx`
-- `registry/examples/button-group-size.tsx`
-- `registry/examples/button-group-split.tsx`
-
 ## Showcase (all variants)
 
 - `registry/showcase/button-example.tsx`
 
 ## Blocks using this item
 
+- `registry/blocks/dashboard-01/`
+- `registry/blocks/login-01/`
+- `registry/blocks/login-02/`
 - `registry/blocks/login-03/`
+- `registry/blocks/login-04/`
+- `registry/blocks/login-05/`
+- `registry/blocks/sidebar-13/`
+- `registry/blocks/sidebar-16/`
+- `registry/blocks/signup-01/`
+- `registry/blocks/signup-02/`
+- `registry/blocks/signup-03/`
+- `registry/blocks/signup-04/`
+- `registry/blocks/signup-05/`

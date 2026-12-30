@@ -2,7 +2,7 @@
 
 How to install dependencies and structure your app.
 
-> **Note:** **Recommended for new projects:** Use [shadcn/create](/create) to build your preset visually and generate the right setup command for your framework.
+> **Note:** **Recommended for new projects:** Use [shadcn/create](https://ui.shadcn.com/create) (online) to build your preset visually and generate the right setup command for your framework.
 
 Choose the setup that matches your starting point.
 
@@ -17,7 +17,7 @@ Choose the setup that matches your starting point.
 
 Build your preset visually, preview your choices, and generate a framework-specific setup command.
 
-[Open shadcn/create](/create)
+[Open shadcn/create](https://ui.shadcn.com/create) (online)
 
 Available for Next.js, Vite, Laravel, React Router, Astro, and TanStack Start.
 

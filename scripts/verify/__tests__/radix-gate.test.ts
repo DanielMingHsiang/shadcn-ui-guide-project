@@ -26,4 +26,8 @@ describe("radixGate", () => {
       expect(radixGate([{ path, text: "```tsx\n<X asChild>\n```" }]).failures).toEqual([])
     }
   })
+  it("fails any code (generated included) that loads Google Fonts — breaks offline builds", () => {
+    const { failures } = radixGate([{ path: "registry/examples/x.tsx", text: `import { Vazirmatn } from "next/font/google"` }])
+    expect(failures.map((h) => h.match)).toEqual(["next/font/google"])
+  })
 })
