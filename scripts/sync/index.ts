@@ -40,8 +40,12 @@ function clean() {
 function copyTree(src: string, dest: string) {
   for (const f of listFiles(src)) {
     const out = path.join(dest, path.relative(src, f))
-    fs.mkdirSync(path.dirname(out), { recursive: true })
-    fs.copyFileSync(f, out)
+    // Text files are written with LF so output does not depend on the clone's autocrlf setting.
+    if (/\.(md|mdx|ts|tsx|js|mjs|json|ya?ml|css|txt)$/.test(f)) writeText(out, readText(f))
+    else {
+      fs.mkdirSync(path.dirname(out), { recursive: true })
+      fs.copyFileSync(f, out)
+    }
   }
 }
 
@@ -181,7 +185,7 @@ function main() {
   // 12. local registry: enabled in Task 16
 
   // 13–15. manifest + report
-  fs.copyFileSync(path.join(up.dir, "LICENSE.md"), fromRoot("reference/LICENSE-shadcn.md"))
+  writeText(fromRoot("reference/LICENSE-shadcn.md"), readText(path.join(up.dir, "LICENSE.md")))
   const generated = [
     ...listFiles(fromRoot("registry")), ...listFiles(fromRoot("app/_generated")), ...listFiles(fromRoot(".claude/skills/shadcn")),
     ...listFiles(fromRoot("reference"), (f) => GENERATED_FILE.test(f) || /reference[\\/](changelog|blocks|charts|official-skills)[\\/]/.test(f)),

@@ -52,6 +52,8 @@ export function importCode(upstreamDir: string, outRoot: string, opts: { only?: 
       }
       for (const spec of rw.supportImports) queue.push({ spec, from: outRel })
       entry.code = header + rw.code
+    } else if (/\.(json|css|md|txt)$/.test(srcAbs)) {
+      entry.code = readText(srcAbs) // text: normalized to LF, no rewrites
     } else {
       entry.binary = true
     }
