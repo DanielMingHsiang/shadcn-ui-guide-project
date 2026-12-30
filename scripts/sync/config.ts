@@ -79,5 +79,6 @@ export const OUT = {
  * - Quarantined blocks `preview` and `preview-02`: upstream's design-system preview pages for
  *   ui.shadcn.com/create; they import site-only modules (@/app/(create)/lib/*, @/registry/styles,
  *   IconPlaceholder without lucide names). Not useful outside the site.
- * - Upstream ui entry `form` has no files (deprecated in favor of `field`); never installed.
+ * - Upstream ui entry `form` declares no files in registry/bases/base/ui/_registry.ts; never installed
+ *   (form guidance lives in the field component and reference/guides/forms/).
  */
