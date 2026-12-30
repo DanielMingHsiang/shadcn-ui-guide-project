@@ -158,7 +158,8 @@ function main() {
 
   // 10. demo map + routes
   const blockPages = imp.files.filter((f) => /^registry\/blocks\/[^/]+\/page\.tsx$/.test(f))
-  const demoPaths = imp.files.filter((f) => /^registry\/(examples|showcase|charts)\/[^/]+\.tsx$/.test(f)).concat(blockPages)
+  const snippetPaths = listFiles(fromRoot("reference"), (f) => /[\\/]snippets[\\/][^\\/]+\.tsx$/.test(f)).map(rel)
+  const demoPaths = imp.files.filter((f) => /^registry\/(examples|showcase|charts)\/[^/]+\.tsx$/.test(f)).concat(blockPages, snippetPaths)
   writeText(fromRoot("app/_generated/demos.ts"), renderDemoMap(demoPaths))
   writeText(fromRoot("app/_generated/routes.json"), JSON.stringify({
     components: items.filter((i) => i.kind !== "ai-element").map((i) => i.name),
