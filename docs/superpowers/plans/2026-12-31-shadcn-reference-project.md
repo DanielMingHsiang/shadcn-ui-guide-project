@@ -131,6 +131,7 @@ export interface Manifest {
   changelog: { path: string; title: string }[]
   hashes: Record<string, string>   // posix path → sha256 for every generated file
   packages: string[]               // npm packages imported by generated code
+  only: string[] | null            // --only subset used for this sync, or null for a full sync
   excluded: string[]
   // Comparison point for the report: the last sync at a DIFFERENT upstream commit.
   // Re-syncing the same commit keeps the same baseline, so SYNC-REPORT.md is stable.
@@ -2020,9 +2021,9 @@ describe("extractApi(button)", () => {
   })
   it("classifies props", () => {
     expect(api.props.Button.own).toEqual(expect.arrayContaining(["variant", "size"]))
-    expect(api.props.Button.baseUi).toEqual(expect.arrayContaining(["render"]))
+    expect(api.props.Button.baseUi).toEqual(expect.arrayContaining(["render", "className"]))
     expect(api.props.Button.dom.length).toBeGreaterThan(10)
-    expect(api.props.Button.dom).toContain("className")
+    expect(api.props.Button.dom).toEqual(expect.arrayContaining(["onClick", "disabled"]))
   })
   it("renders markdown", () => {
     const md = renderApiMd("button", [api])
@@ -2922,8 +2923,10 @@ function main() {
     changelog: docs.changelog,
     hashes,
     packages: scanPackages(codeFiles),
+    only: only ?? null,
     excluded: docs.excluded,
-    baseline: !prev ? null : prev.upstream.commit === up.commit ? prev.baseline : { commit: prev.upstream.commit, hashes: prev.hashes, packages: prev.packages },
+    // A subset (--only) sync is never a baseline: the first full sync reports as "initial import".
+    baseline: !prev || prev.only ? null : prev.upstream.commit === up.commit ? prev.baseline : { commit: prev.upstream.commit, hashes: prev.hashes, packages: prev.packages },
   }
   const base = manifest.baseline
   const prevHashes = base?.hashes ?? {}
@@ -3563,11 +3566,17 @@ const manifest = {
     { name: "dialog", kind: "component", uiFiles: ["components/ui/dialog.tsx", "components/ui/button.tsx"], npmDeps: ["@base-ui/react", "lucide-react"] },
     { name: "button", kind: "component", uiFiles: ["components/ui/button.tsx"], npmDeps: ["@base-ui/react", "class-variance-authority"] },
   ],
-  blocks: [{ name: "login-01", files: ["registry/blocks/login-01/page.tsx", "registry/blocks/login-01/components/login-form.tsx"], registryDependencies: ["button"] }],
+  blocks: [
+    { name: "login-01", files: ["registry/blocks/login-01/page.tsx", "registry/blocks/login-01/components/login-form.tsx"], registryDependencies: ["button"] },
+    { name: "dashboard-01", files: ["registry/blocks/dashboard-01/page.tsx", "registry/blocks/dashboard-01/data.json"], registryDependencies: [] },
+  ],
 } as unknown as Manifest
 
 describe("buildRegistryJson", () => {
-  const reg = buildRegistryJson(manifest, ["button", "dialog"], { "components/ui/dialog.tsx": ["button"], "components/ui/button.tsx": [] })
+  const reg = buildRegistryJson(manifest, ["button", "dialog"], { "components/ui/dialog.tsx": ["button"], "components/ui/button.tsx": [] }, [], {
+    "components/ui/dialog.tsx": ["@base-ui/react", "lucide-react"],
+    "components/ui/button.tsx": ["@base-ui/react", "class-variance-authority"],
+  })
   it("creates ui items with local registryDependencies", () => {
     const dialog = reg.items.find((i) => i.name === "dialog")!
     expect(dialog.type).toBe("registry:ui")
@@ -3582,6 +3591,10 @@ describe("buildRegistryJson", () => {
     expect(b.files).toContainEqual({ path: "registry/blocks/login-01/page.tsx", type: "registry:page", target: "app/login-01/page.tsx" })
     expect(b.files).toContainEqual({ path: "registry/blocks/login-01/components/login-form.tsx", type: "registry:component", target: "components/login-form.tsx" })
   })
+  it("keeps files next to the page beside it", () => {
+    const d = reg.items.find((i) => i.name === "dashboard-01")!
+    expect(d.files).toContainEqual({ path: "registry/blocks/dashboard-01/data.json", type: "registry:file", target: "app/dashboard-01/data.json" })
+  })
 })
 ```
 
@@ -3592,7 +3605,7 @@ describe("buildRegistryJson", () => {
 import { execFileSync } from "node:child_process"
 import { fromRoot, listFiles, readText, rel, repoRoot, writeText } from "../lib/paths"
 import { cmp } from "../lib/sort"
-import { importSpecifiers } from "./deps-scan"
+import { importSpecifiers, scanPackages } from "./deps-scan"
 import type { Manifest } from "./types"
 
 interface RegistryFile { path: string; type: string; target?: string }
@@ -3606,26 +3619,25 @@ const dep = (n: string) => `./${n}.json`
  *   "@/components/ui/button" → "button", "@/hooks/use-mobile" → "use-mobile", "@/lib/utils" → "utils".
  * libFiles: hooks/*.ts(x) and lib/*.ts(x) to publish as registry:hook / registry:lib items.
  */
-export function buildRegistryJson(m: Manifest, uiNames: string[], uiImports: Record<string, string[]>, libFiles: string[] = []): RegistryJson {
+/** fileDeps: posix file → npm packages imported by THAT file only (never demo packages such as `next`). */
+export function buildRegistryJson(m: Manifest, uiNames: string[], uiImports: Record<string, string[]>, libFiles: string[] = [], fileDeps: Record<string, string[]> = {}): RegistryJson {
   const items: RegistryItem[] = []
   for (const f of [...libFiles].sort(cmp)) {
     const name = f.replace(/^(hooks|lib)\//, "").replace(/\.tsx?$/, "")
     items.push({
       name,
       type: f.startsWith("hooks/") ? "registry:hook" : "registry:lib",
-      dependencies: [],
+      dependencies: fileDeps[f] ?? [],
       registryDependencies: (uiImports[f] ?? []).filter((d) => d !== name).sort(cmp).map(dep),
       files: [{ path: f, type: f.startsWith("hooks/") ? "registry:hook" : "registry:lib" }],
     })
   }
-  const byFile = new Map(m.items.flatMap((i) => i.uiFiles.map((f) => [f, i] as const)))
-  for (const n of [...uiNames].sort()) {
+  for (const n of [...uiNames].sort(cmp)) {
     const file = `components/ui/${n}.tsx`
-    const owner = m.items.find((i) => i.name === n && i.kind !== "ai-element") ?? byFile.get(file)
     items.push({
       name: n,
       type: "registry:ui",
-      dependencies: owner?.npmDeps ?? [],
+      dependencies: fileDeps[file] ?? [],
       registryDependencies: (uiImports[file] ?? []).filter((d) => d !== n).sort(cmp).map(dep),
       files: [{ path: file, type: "registry:ui" }],
     })
@@ -3635,12 +3647,13 @@ export function buildRegistryJson(m: Manifest, uiNames: string[], uiImports: Rec
       name: b.name,
       type: "registry:block",
       dependencies: [],
-      registryDependencies: b.registryDependencies.filter((d) => uiNames.includes(d)).sort().map(dep),
+      registryDependencies: b.registryDependencies.filter((d) => uiNames.includes(d)).sort(cmp).map(dep),
       files: b.files.filter((f) => /\.(tsx|ts|json)$/.test(f)).map((f) => {
         const rest = f.replace(`registry/blocks/${b.name}/`, "")
-        return rest === "page.tsx"
-          ? { path: f, type: "registry:page", target: `app/${b.name}/page.tsx` }
-          : { path: f, type: "registry:component", target: rest.replace(/^components\//, "components/") }
+        if (rest === "page.tsx") return { path: f, type: "registry:page", target: `app/${b.name}/page.tsx` }
+        if (rest.startsWith("components/")) return { path: f, type: "registry:component", target: rest }
+        // Files next to page.tsx (e.g. dashboard-01/data.json imported as "./data.json") stay next to the page.
+        return { path: f, type: "registry:file", target: `app/${b.name}/${rest}` }
       }),
     })
   }
@@ -3654,7 +3667,9 @@ export function genRegistry(m: Manifest, uiNames: string[]): void {
   for (const f of [...uiNames.map((n) => `components/ui/${n}.tsx`), ...libFiles]) {
     uiImports[f] = [...new Set(importSpecifiers(readText(fromRoot(f))).map(localName).filter((x): x is string => !!x))]
   }
-  writeText(fromRoot("registry.json"), JSON.stringify(buildRegistryJson(m, uiNames, uiImports, libFiles), null, 2))
+  const fileDeps: Record<string, string[]> = {}
+  for (const f of Object.keys(uiImports)) fileDeps[f] = scanPackages([fromRoot(f)]).filter((p) => p !== "react" && p !== "react-dom")
+  writeText(fromRoot("registry.json"), JSON.stringify(buildRegistryJson(m, uiNames, uiImports, libFiles, fileDeps), null, 2))
   execFileSync("npx", ["shadcn", "build"], { cwd: repoRoot(), stdio: "inherit", shell: process.platform === "win32" })
 }
 ```
@@ -3674,7 +3689,7 @@ Add to the Step 2 test:
 
 - [ ] **Step 4: Enable step 12 in `index.ts`**
 
-Replace the comment `// 12. local registry: enabled in Task 16` with:
+Add `import { genRegistry } from "./gen-registry"` to the imports of `index.ts`, then replace the comment `// 12. local registry: enabled in Task 16` with:
 
 ```ts
   // 12. local registry
