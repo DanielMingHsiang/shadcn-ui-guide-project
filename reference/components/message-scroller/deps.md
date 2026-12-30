@@ -16,27 +16,19 @@ PowerShell: `$env:REGISTRY_URL="http://127.0.0.1:4319/r"; npx shadcn add ...`
 
 Copy these files into the same paths in the target project (do not overwrite existing files without diffing):
 
-- `components/ui/bubble.tsx`
-- `components/ui/button.tsx`
-- `components/ui/card.tsx`
-- `components/ui/dropdown-menu.tsx`
-- `components/ui/empty.tsx`
-- `components/ui/hover-card.tsx`
-- `components/ui/input-group.tsx`
-- `components/ui/marker.tsx`
 - `components/ui/message-scroller.tsx`
-- `components/ui/message.tsx`
-- `components/ui/select.tsx`
-- `components/ui/slider.tsx`
-- `components/ui/tabs.tsx`
-- `components/ui/toggle-group.tsx`
-- `components/ui/tooltip.tsx`
-- `registry/_support/components/message-animated.tsx`
-- `registry/_support/lib/ai.ts`
-- `registry/_support/lib/message-animations.ts`
+- `components/ui/button.tsx`
 
 Then install npm packages from the internal mirror:
 
 ```bash
-npm install @ai-sdk/react @base-ui/react @shadcn/helpers @shadcn/react ai class-variance-authority cn lucide-react motion sonner
+npm install @base-ui/react @shadcn/react class-variance-authority cn lucide-react
+```
+
+## Used only by the official demos
+
+Install these too if you reuse the demo code (forms, tables, charts, AI SDK, …):
+
+```bash
+npm install @ai-sdk/react @shadcn/helpers ai motion sonner
 ```

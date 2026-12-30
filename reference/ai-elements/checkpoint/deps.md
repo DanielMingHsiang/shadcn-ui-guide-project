@@ -20,10 +20,17 @@ Copy these files into the same paths in the target project (do not overwrite exi
 - `components/ui/button.tsx`
 - `components/ui/marker.tsx`
 - `components/ui/message.tsx`
-- `registry/_support/lib/ai.ts`
 
 Then install npm packages from the internal mirror:
 
 ```bash
-npm install @ai-sdk/react @base-ui/react @shadcn/helpers ai class-variance-authority cn
+npm install @base-ui/react class-variance-authority cn
+```
+
+## Used only by the official demos
+
+Install these too if you reuse the demo code (forms, tables, charts, AI SDK, …):
+
+```bash
+npm install @ai-sdk/react @shadcn/helpers ai
 ```

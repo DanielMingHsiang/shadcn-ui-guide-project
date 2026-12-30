@@ -7,7 +7,7 @@ Items are self-contained; existing files in the target are skipped, never overwr
 
 ```bash
 node <REF_ROOT>/scripts/registry-serve.mjs
-REGISTRY_URL=http://127.0.0.1:4319/r npx shadcn add http://127.0.0.1:4319/r/attachment.json http://127.0.0.1:4319/r/dropdown-menu.json http://127.0.0.1:4319/r/input-group.json
+REGISTRY_URL=http://127.0.0.1:4319/r npx shadcn add http://127.0.0.1:4319/r/attachment.json http://127.0.0.1:4319/r/dropdown-menu.json http://127.0.0.1:4319/r/input-group.json http://127.0.0.1:4319/r/button.json http://127.0.0.1:4319/r/input.json http://127.0.0.1:4319/r/textarea.json
 ```
 
 PowerShell: `$env:REGISTRY_URL="http://127.0.0.1:4319/r"; npx shadcn add ...`
@@ -19,6 +19,9 @@ Copy these files into the same paths in the target project (do not overwrite exi
 - `components/ui/attachment.tsx`
 - `components/ui/dropdown-menu.tsx`
 - `components/ui/input-group.tsx`
+- `components/ui/button.tsx`
+- `components/ui/input.tsx`
+- `components/ui/textarea.tsx`
 
 Then install npm packages from the internal mirror:
 

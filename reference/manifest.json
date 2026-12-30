@@ -120,10 +120,8 @@
         "components/ui/button.tsx"
       ],
       "npmDeps": [
-        "@base-ui/react",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ],
       "adapted": false
     },
@@ -186,8 +184,7 @@
       "npmDeps": [
         "@base-ui/react",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ],
       "adapted": false
     },
@@ -229,8 +226,7 @@
         "components/ui/aspect-ratio.tsx"
       ],
       "npmDeps": [
-        "cn",
-        "next"
+        "cn"
       ],
       "adapted": false
     },
@@ -288,8 +284,7 @@
       "npmDeps": [
         "@base-ui/react",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ],
       "adapted": true
     },
@@ -378,9 +373,7 @@
       ],
       "npmDeps": [
         "@base-ui/react",
-        "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ],
       "adapted": false
     },
@@ -445,8 +438,7 @@
       "npmDeps": [
         "@base-ui/react",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ],
       "adapted": false
     },
@@ -527,10 +519,8 @@
       ],
       "npmDeps": [
         "@base-ui/react",
-        "class-variance-authority",
         "cn",
-        "lucide-react",
-        "next"
+        "lucide-react"
       ],
       "adapted": false
     },
@@ -614,11 +604,7 @@
       "npmDeps": [
         "@base-ui/react",
         "class-variance-authority",
-        "cn",
-        "lucide-react",
-        "shiki",
-        "sonner",
-        "streamdown"
+        "cn"
       ],
       "adapted": true
     },
@@ -744,10 +730,8 @@
       ],
       "npmDeps": [
         "@base-ui/react",
-        "@tabler/icons-react",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ],
       "adapted": false
     },
@@ -847,10 +831,8 @@
       ],
       "npmDeps": [
         "@base-ui/react",
-        "@tabler/icons-react",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ],
       "adapted": false
     },
@@ -948,10 +930,8 @@
       ],
       "npmDeps": [
         "@base-ui/react",
-        "@daypicker/persian",
         "class-variance-authority",
         "cn",
-        "date-fns",
         "lucide-react",
         "react-day-picker"
       ],
@@ -1021,10 +1001,7 @@
         "components/ui/toggle-group.tsx"
       ],
       "npmDeps": [
-        "@base-ui/react",
-        "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ],
       "adapted": false
     },
@@ -1091,8 +1068,9 @@
         "components/ui/carousel.tsx"
       ],
       "npmDeps": [
+        "@base-ui/react",
+        "class-variance-authority",
         "cn",
-        "embla-carousel-autoplay",
         "embla-carousel-react",
         "lucide-react"
       ],
@@ -1129,10 +1107,7 @@
         "components/ui/trace.tsx"
       ],
       "npmDeps": [
-        "@ai-sdk/react",
         "@base-ui/react",
-        "@shadcn/helpers",
-        "ai",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -1238,17 +1213,11 @@
         "components/ui/trace.tsx"
       ],
       "npmDeps": [
-        "@ai-sdk/react",
         "@base-ui/react",
-        "@shadcn/helpers",
         "@shadcn/react",
-        "ai",
         "class-variance-authority",
         "cn",
-        "lucide-react",
-        "motion",
-        "shiki",
-        "streamdown"
+        "lucide-react"
       ],
       "adapted": true
     },
@@ -1320,7 +1289,6 @@
       ],
       "npmDeps": [
         "@base-ui/react",
-        "class-variance-authority",
         "cn",
         "lucide-react"
       ],
@@ -1349,10 +1317,7 @@
         "components/ui/message.tsx"
       ],
       "npmDeps": [
-        "@ai-sdk/react",
         "@base-ui/react",
-        "@shadcn/helpers",
-        "ai",
         "class-variance-authority",
         "cn"
       ],
@@ -1528,15 +1493,10 @@
         "components/ui/trace.tsx"
       ],
       "npmDeps": [
-        "@ai-sdk/react",
         "@base-ui/react",
-        "@shadcn/helpers",
-        "ai",
         "class-variance-authority",
         "cn",
-        "lucide-react",
-        "shiki",
-        "streamdown"
+        "lucide-react"
       ],
       "adapted": true
     },
@@ -1599,10 +1559,7 @@
         "components/ui/tabs.tsx"
       ],
       "npmDeps": [
-        "@base-ui/react",
-        "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "@base-ui/react"
       ],
       "adapted": false
     },
@@ -1791,10 +1748,7 @@
         "components/ui/trace.tsx"
       ],
       "npmDeps": [
-        "@ai-sdk/react",
         "@base-ui/react",
-        "@shadcn/helpers",
-        "ai",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -1946,7 +1900,6 @@
       ],
       "npmDeps": [
         "@base-ui/react",
-        "@tanstack/react-table",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -2021,10 +1974,8 @@
       ],
       "npmDeps": [
         "@base-ui/react",
-        "chrono-node",
         "class-variance-authority",
         "cn",
-        "date-fns",
         "lucide-react",
         "react-day-picker"
       ],
@@ -2113,8 +2064,7 @@
         "components/ui/direction.tsx"
       ],
       "npmDeps": [
-        "@base-ui/react",
-        "cn"
+        "@base-ui/react"
       ],
       "adapted": false
     },
@@ -2190,10 +2140,7 @@
       ],
       "npmDeps": [
         "@base-ui/react",
-        "class-variance-authority",
-        "cn",
-        "lucide-react",
-        "sonner"
+        "cn"
       ],
       "adapted": true
     },
@@ -2304,7 +2251,6 @@
       ],
       "npmDeps": [
         "@base-ui/react",
-        "class-variance-authority",
         "cn",
         "lucide-react"
       ],
@@ -2376,11 +2322,8 @@
         "components/ui/kbd.tsx"
       ],
       "npmDeps": [
-        "@base-ui/react",
-        "@tabler/icons-react",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ],
       "adapted": false
     },
@@ -2495,8 +2438,7 @@
       "npmDeps": [
         "@base-ui/react",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ],
       "adapted": false
     },
@@ -2523,8 +2465,7 @@
       "npmDeps": [
         "@base-ui/react",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ],
       "adapted": true
     },
@@ -2569,7 +2510,6 @@
       ],
       "npmDeps": [
         "@base-ui/react",
-        "class-variance-authority",
         "cn"
       ],
       "adapted": false
@@ -2724,9 +2664,7 @@
       ],
       "npmDeps": [
         "@base-ui/react",
-        "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ],
       "adapted": false
     },
@@ -2901,12 +2839,8 @@
       ],
       "npmDeps": [
         "@base-ui/react",
-        "@tabler/icons-react",
         "class-variance-authority",
-        "cn",
-        "lucide-react",
-        "react-textarea-autosize",
-        "sonner"
+        "cn"
       ],
       "adapted": false
     },
@@ -2987,8 +2921,6 @@
         "components/ui/input-otp.tsx"
       ],
       "npmDeps": [
-        "@base-ui/react",
-        "class-variance-authority",
         "cn",
         "input-otp",
         "lucide-react"
@@ -3080,9 +3012,7 @@
       "npmDeps": [
         "@base-ui/react",
         "class-variance-authority",
-        "cn",
-        "lucide-react",
-        "next"
+        "cn"
       ],
       "adapted": false
     },
@@ -3140,10 +3070,7 @@
         "components/ui/tooltip.tsx"
       ],
       "npmDeps": [
-        "@base-ui/react",
-        "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ],
       "adapted": false
     },
@@ -3202,10 +3129,7 @@
         "components/ui/textarea.tsx"
       ],
       "npmDeps": [
-        "@base-ui/react",
-        "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ],
       "adapted": false
     },
@@ -3274,9 +3198,7 @@
       "npmDeps": [
         "@base-ui/react",
         "class-variance-authority",
-        "cn",
-        "lucide-react",
-        "sonner"
+        "cn"
       ],
       "adapted": true
     },
@@ -3397,12 +3319,7 @@
         "components/ui/message.tsx"
       ],
       "npmDeps": [
-        "@base-ui/react",
-        "class-variance-authority",
-        "cn",
-        "lucide-react",
-        "shiki",
-        "streamdown"
+        "cn"
       ],
       "adapted": true
     },
@@ -3431,10 +3348,7 @@
       "npmDeps": [
         "@base-ui/react",
         "class-variance-authority",
-        "cn",
-        "lucide-react",
-        "shiki",
-        "streamdown"
+        "cn"
       ],
       "adapted": true
     },
@@ -3538,16 +3452,11 @@
         "components/ui/tooltip.tsx"
       ],
       "npmDeps": [
-        "@ai-sdk/react",
         "@base-ui/react",
-        "@shadcn/helpers",
         "@shadcn/react",
-        "ai",
         "class-variance-authority",
         "cn",
-        "lucide-react",
-        "motion",
-        "sonner"
+        "lucide-react"
       ],
       "adapted": true
     },
@@ -3657,8 +3566,7 @@
         "@base-ui/react",
         "class-variance-authority",
         "cn",
-        "lucide-react",
-        "next"
+        "lucide-react"
       ],
       "adapted": false
     },
@@ -3744,10 +3652,7 @@
         "components/ui/trace.tsx"
       ],
       "npmDeps": [
-        "@ai-sdk/react",
         "@base-ui/react",
-        "@shadcn/helpers",
-        "ai",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -3806,7 +3711,6 @@
       ],
       "npmDeps": [
         "@base-ui/react",
-        "class-variance-authority",
         "cn"
       ],
       "adapted": false
@@ -3990,9 +3894,7 @@
         "@shadcn/react",
         "class-variance-authority",
         "cn",
-        "lucide-react",
-        "sonner",
-        "zod"
+        "lucide-react"
       ],
       "adapted": false
     },
@@ -4031,10 +3933,7 @@
         "components/ui/trace.tsx"
       ],
       "npmDeps": [
-        "@ai-sdk/react",
         "@base-ui/react",
-        "@shadcn/helpers",
-        "ai",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -4100,7 +3999,6 @@
       ],
       "npmDeps": [
         "@base-ui/react",
-        "class-variance-authority",
         "cn"
       ],
       "adapted": false
@@ -4140,10 +4038,7 @@
         "components/ui/trace.tsx"
       ],
       "npmDeps": [
-        "@ai-sdk/react",
         "@base-ui/react",
-        "@shadcn/helpers",
-        "ai",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -4227,8 +4122,7 @@
       ],
       "npmDeps": [
         "@base-ui/react",
-        "cn",
-        "next"
+        "cn"
       ],
       "adapted": false
     },
@@ -4294,7 +4188,6 @@
       ],
       "npmDeps": [
         "@base-ui/react",
-        "class-variance-authority",
         "cn",
         "lucide-react"
       ],
@@ -4537,8 +4430,7 @@
         "@base-ui/react",
         "class-variance-authority",
         "cn",
-        "lucide-react",
-        "sonner"
+        "lucide-react"
       ],
       "adapted": false
     },
@@ -4713,10 +4605,7 @@
         "components/ui/trace.tsx"
       ],
       "npmDeps": [
-        "@ai-sdk/react",
         "@base-ui/react",
-        "@shadcn/helpers",
-        "ai",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -4790,8 +4679,6 @@
         "components/ui/spinner.tsx"
       ],
       "npmDeps": [
-        "@base-ui/react",
-        "class-variance-authority",
         "cn",
         "lucide-react"
       ],
@@ -4833,10 +4720,7 @@
         "components/ui/trace.tsx"
       ],
       "npmDeps": [
-        "@ai-sdk/react",
         "@base-ui/react",
-        "@shadcn/helpers",
-        "ai",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -4886,10 +4770,7 @@
         "components/ui/trace.tsx"
       ],
       "npmDeps": [
-        "@ai-sdk/react",
         "@base-ui/react",
-        "@shadcn/helpers",
-        "ai",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -4921,8 +4802,7 @@
       "npmDeps": [
         "@base-ui/react",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ],
       "adapted": true
     },
@@ -4987,7 +4867,6 @@
       ],
       "npmDeps": [
         "@base-ui/react",
-        "class-variance-authority",
         "cn"
       ],
       "adapted": false
@@ -5034,10 +4913,7 @@
         "components/ui/table.tsx"
       ],
       "npmDeps": [
-        "@base-ui/react",
-        "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ],
       "adapted": false
     },
@@ -5096,8 +4972,7 @@
       "npmDeps": [
         "@base-ui/react",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ],
       "adapted": false
     },
@@ -5130,10 +5005,7 @@
         "components/ui/trace.tsx"
       ],
       "npmDeps": [
-        "@ai-sdk/react",
         "@base-ui/react",
-        "@shadcn/helpers",
-        "ai",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -5176,10 +5048,7 @@
         "components/ui/trace.tsx"
       ],
       "npmDeps": [
-        "@ai-sdk/react",
         "@base-ui/react",
-        "@shadcn/helpers",
-        "ai",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -5222,10 +5091,7 @@
         "components/ui/trace.tsx"
       ],
       "npmDeps": [
-        "@ai-sdk/react",
         "@base-ui/react",
-        "@shadcn/helpers",
-        "ai",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -5284,8 +5150,6 @@
         "components/ui/textarea.tsx"
       ],
       "npmDeps": [
-        "@base-ui/react",
-        "class-variance-authority",
         "cn"
       ],
       "adapted": false
@@ -5382,8 +5246,7 @@
       "npmDeps": [
         "@base-ui/react",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ],
       "adapted": false
     },
@@ -5454,8 +5317,7 @@
       "npmDeps": [
         "@base-ui/react",
         "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ],
       "adapted": false
     },
@@ -5509,10 +5371,7 @@
         "components/ui/trace.tsx"
       ],
       "npmDeps": [
-        "@ai-sdk/react",
         "@base-ui/react",
-        "@shadcn/helpers",
-        "ai",
         "class-variance-authority",
         "cn",
         "lucide-react"
@@ -5566,9 +5425,7 @@
       ],
       "npmDeps": [
         "@base-ui/react",
-        "class-variance-authority",
-        "cn",
-        "lucide-react"
+        "cn"
       ],
       "adapted": false
     },
@@ -5689,11 +5546,7 @@
         "components/ui/trace.tsx"
       ],
       "npmDeps": [
-        "@ai-sdk/react",
         "@base-ui/react",
-        "@shadcn/helpers",
-        "ai",
-        "class-variance-authority",
         "cn",
         "lucide-react"
       ],
@@ -5800,9 +5653,7 @@
       "showcase": null,
       "blocks": [],
       "uiFiles": [],
-      "npmDeps": [
-        "cn"
-      ],
+      "npmDeps": [],
       "adapted": false
     }
   ],
@@ -7559,7 +7410,7 @@
     ".claude/skills/shadcn/rules/styling.md": "f88fbd72dff862805b786dc7d7e4c74c83030fc278c5b97c993e4e665001798c",
     ".claude/skills/shadcn/rules/ui-sdk.md": "acc2bf0736365ae8fed880d1113efbd99ee40c0992124054405f3e29b17f51df",
     ".claude/skills/shadcn/scripts/showcase-coverage.mjs": "fb593e0806414d23b51354a46881f0b2873afc226bda0926a22f83cbd60af2fa",
-    "app/_generated/demos.ts": "3f6cba5523c8dfc2e41835ab7fd64e94f251af5a407aecd9ab90abfa87489402",
+    "app/_generated/demos.ts": "b131b4b2f9db791221771fe35dbf30d8058e9c4a2993343f89bca860ef3239de",
     "app/_generated/routes.json": "521563d95df965d5040d0e9b82424a252afa20dc47367c2003ee562db1c0851a",
     "components/ui-rtl/accordion.tsx": "0eabc3846008892c225d997785dcfe2f4e40e6cb975c556fb19996a2a86a23af",
     "components/ui-rtl/alert-dialog.tsx": "e9fd95af313d07c8ecd37eb0264affd87e97043982966d9bc5184602dec4c306",
@@ -7724,6 +7575,7 @@
     "public/r/field.json": "561e95f04c23f58f3124cdbc2ae4dab0825d185238bc23bb9efcb64f76c4e31f",
     "public/r/highlighter.json": "050d9f3003e27e3c6964da3ead5d1af94d51dd6228e149a21af4179ae9108331",
     "public/r/hover-card.json": "4c87ccd31932b6856ce0f5a860e7aebcc5d3074ed1657a8dd1964906ef45a42a",
+    "public/r/index.json": "2f00d799fe9545c207307907bc072defd9c1f62c1714e3952f41e3833647aec1",
     "public/r/input-group.json": "6d5db86434317da938a8aaca881054d6f31fb8d5e80410ea57571d703b179df3",
     "public/r/input-otp.json": "07908a608ac103289320b0541b5815a3e10645729c7aa78e1f30d0bc400fe3bc",
     "public/r/input.json": "38c9359d120630b2bc3384561b20846f7253dd7604df4cbe35065a53bd978d49",
@@ -7791,22 +7643,22 @@
     "public/r/use-highlighted-code.json": "6ce0a93133b4a618882e02acd069e961f4fa957817aa4977990bb3b0c28ac458",
     "public/r/use-mobile.json": "999f4a4e9c3cae70c2cfe8b180847d02d676c9b89ecab2a4207ec8312d429a4e",
     "public/r/utils.json": "c46a608ec7afa67f89f9cf1f41448821a5759c994df707cbd29f7887cfaec46f",
-    "reference/INDEX.md": "92af5779766640f61722e4ec6c6def31c196f3152dad628db0843453cec0114c",
+    "reference/INDEX.md": "558415cd0c12b626656cf13069b203afcd49b19d4591a802162f1e2bf3e38da3",
     "reference/VERSIONS.md": "71da45e6d4262bafec412d3a7a39e6bb91149d0c4b8afdb8db8859cf247fde99",
     "reference/ai-elements/chain-of-thought/api.md": "ccbdcab451693c9e1758b27ecea8851276ad61ecbf539207c9351ecebe55f4cd",
-    "reference/ai-elements/chain-of-thought/deps.md": "f8f829852fd1d6f476c397e01b122bf2603f57f978c7ce35e42aa25b606649fe",
+    "reference/ai-elements/chain-of-thought/deps.md": "ed70f3c24469c7017f4a7d5d259fbdcafea184f36d5f8802331511feffa24d28",
     "reference/ai-elements/chain-of-thought/docs.official.md": "66573a770b2e4203706aae0f0712aea0cc270278c74c153bed0f6188634fbe95",
     "reference/ai-elements/chain-of-thought/examples.md": "8c80d69cca6bca0f308a67ef74504b08e889b8b4681016a7dacbdc856d2bec8c",
     "reference/ai-elements/chat/api.md": "ead28122de634ac605632b5400faa70ac51b00604775068f45a8736c41bce2ac",
-    "reference/ai-elements/chat/deps.md": "e6aed2b5612a067697b2b67fc42a8f6b33daa06ba5002cf1f3c95460da301f58",
+    "reference/ai-elements/chat/deps.md": "8100d5511f7435d7a55afa4f0431e28f047cbea01aed95fe940f9fc0c813afd8",
     "reference/ai-elements/chat/docs.official.md": "71565af67f3ae6ec4141fc7298860df3e33afadd6ee570bd1aa6f5b6b252ceaf",
     "reference/ai-elements/chat/examples.md": "8d3ca856d8d5009a5399d214dcebdb505966c6f9fe424c6e9913b8db69a41faa",
     "reference/ai-elements/checkpoint/api.md": "498ca5d8f24662a54d46594fe1342e80dc0f940ff70663fa5c70a152e6f24c84",
-    "reference/ai-elements/checkpoint/deps.md": "2deaf3c9835af628be0766313d8e395e54f838a02361b27f835423306041b8ef",
+    "reference/ai-elements/checkpoint/deps.md": "82c2980953598db1bf4d91242fadd9c804b76385be191370571c9964d5b07ad9",
     "reference/ai-elements/checkpoint/docs.official.md": "bdbccd3e494de14ba41f2b1b5a361e7139f19485e918db48be982c196eae6c49",
     "reference/ai-elements/checkpoint/examples.md": "665816d1db86c8ea1b7afe546783b2d3c25ddedc3cfaacaffdfdffc1b06e7cd1",
     "reference/ai-elements/confirmation/api.md": "f12143feab3897f45ecbf5b7fa2a7418f7af7e94e9179460e821212485474d05",
-    "reference/ai-elements/confirmation/deps.md": "0f0816f25383b5d0e9c24ab1ba3f886c5b24a59bcb2b47b66dcb8704fd25a160",
+    "reference/ai-elements/confirmation/deps.md": "3aba77753b4abe88eb4670e6c9aa6a10cdd155cc716c24c465e34fa3c0d49e61",
     "reference/ai-elements/confirmation/docs.official.md": "bde2e405c06ec99577ec15c7201a015227985fe2a15938c756375f24d0315d9b",
     "reference/ai-elements/confirmation/examples.md": "9bf67c232e5b71215403b42e0d2a96101b0c95bdffc7d861c454485dfeb58418",
     "reference/ai-elements/context/api.md": "11d760d67f97de5471e2ad12f54d97b15eb3e3101bdbb11e0ee814d27e858cd4",
@@ -7814,7 +7666,7 @@
     "reference/ai-elements/context/docs.official.md": "0e6aadfa3be7074ffa4b1a9d0c2b16c4d11e6a00d2af89cb31066c14252098a4",
     "reference/ai-elements/context/examples.md": "a337de416d10cd8dac2f2fae7ae554caad7b0a4c238e77d1adc14f7232fddfe4",
     "reference/ai-elements/file-tree/api.md": "d4ea15d215091f3f84939fe0436adb44e4114c0c2fea4f72ef53a123fce4bf1c",
-    "reference/ai-elements/file-tree/deps.md": "6ec2461205cbe0f2227b4d11163c5bcc3c74582745895be4755fe40f73ebe075",
+    "reference/ai-elements/file-tree/deps.md": "b3676002e9fb0de99d4b35dd19769cb81423bb9f34d0729bdb6dd7bf63ee7966",
     "reference/ai-elements/file-tree/docs.official.md": "c19b349b532a6fc8a00778606285eb40f70a4b3cfa8e557dee8c709ea549771f",
     "reference/ai-elements/file-tree/examples.md": "46d81766e5953642e25611c5d286b159947db30c0f379aa9f5ad0f6d154f9e1e",
     "reference/ai-elements/inline-citation/api.md": "9744b943a47dd458fcab4cd71dc057231a35ba382351a2bcdf3989c5ed8c3b6c",
@@ -7822,59 +7674,59 @@
     "reference/ai-elements/inline-citation/docs.official.md": "e73d1a3a21351ccecbc6e4850bf87029001d068c09937541badd56637babb32d",
     "reference/ai-elements/inline-citation/examples.md": "6a7b81c868496d3f199edcd2e2a02e4c055aaf61801ad9f8fcc59b32bbf18590",
     "reference/ai-elements/message/api.md": "7e7d57d27c11a68526bbd2583e8a6c65eed4d2675ba025575a50a87154fe1bc9",
-    "reference/ai-elements/message/deps.md": "fcf66ca65647cec2840f7c3913198b449c7ab323e7cbd450bb5bb902757dd8d8",
+    "reference/ai-elements/message/deps.md": "0cb069457da0a3aedf2712a13ec7cf2ec6710aa682457b2587d98f8cceaa11a5",
     "reference/ai-elements/message/docs.official.md": "2045bebf51567085280a4d3318a94b0583371ca2a2b5fd264649e4f9f309c02b",
     "reference/ai-elements/message/examples.md": "f9b09d34a43ae19096745a756d8c83d6ba64a445763a6b516c0aeee4e7ae721f",
     "reference/ai-elements/model-selector/api.md": "89d47e8ef4e5b7882f57e11f5fc7976317e23d6c02a2efebac22bbf296cec4f5",
-    "reference/ai-elements/model-selector/deps.md": "2e1e13678f58f0ec7a4fed87d248cd82e347214591bdc9bdc3e29260fb245618",
+    "reference/ai-elements/model-selector/deps.md": "0b2b2fac2706f79bfc10a763543fee614edd051b698061c8d41a656a20fb0a35",
     "reference/ai-elements/model-selector/docs.official.md": "2d567cb9ba64b5fbe91aba38031390f9949ff0905b270acffc1085615583515d",
     "reference/ai-elements/model-selector/examples.md": "f87ebbaf138f04f4249fe42c8fc7b11572db21b542b7c675b98da09d5dac2a7a",
     "reference/ai-elements/plan/api.md": "3d54ec0a355f190ccfc92e7573dd1f4734735069cee39b0f93bb363151b55965",
-    "reference/ai-elements/plan/deps.md": "4a67e0cec8397163e91eb51916f53ed87f9d0d495475d95d74bad2881305f6dd",
+    "reference/ai-elements/plan/deps.md": "d730f2c8d24386e313bb87364782939b6a09c373ca329f735118adda3aa40079",
     "reference/ai-elements/plan/docs.official.md": "8ffd67476f892ff3039c21ba7d1762b1b96fd54c0aeac51faa601f2dc3fb9426",
     "reference/ai-elements/plan/examples.md": "5c4abceaa2fd1c0ef7346e69eb22d9fcc7c5037b5c7f87bb45fd9a8b56cd50aa",
     "reference/ai-elements/prompt-input/api.md": "c50f1d7ea0a5fd467e83de74ba55bf8a7933dd7ebfae262aa3556844c5ee48d6",
-    "reference/ai-elements/prompt-input/deps.md": "e6a3424db339721f1cfd42935765c79e2b3c6f727e9e8df9b6adc66fabf2e24a",
+    "reference/ai-elements/prompt-input/deps.md": "b947d6181330f44c1afaf3279e7f558ec6ceaf3112f9489aa8fe22f286a37835",
     "reference/ai-elements/prompt-input/docs.official.md": "c0ac2cf09693d16edbf486b06efd5ca42a2e95342eefad597695e64239d2e20c",
     "reference/ai-elements/prompt-input/examples.md": "a54dfb5f6a5c261e4119ff0b120eafa48026c82efb3cc66638c560144b0eea31",
     "reference/ai-elements/queue/api.md": "2f4129899ca95a10cb7c79a6775b693a3d935bf5908f71377544f043333701b3",
-    "reference/ai-elements/queue/deps.md": "ead6e5798c3ef3b2ca3fae484a6b33b450a2c938a2fff4e42632bcff4c3c2545",
+    "reference/ai-elements/queue/deps.md": "8d97c7589ab4ebee810d2fe3e198f13dc43e3dffed01e9a6a432a3c2890c173a",
     "reference/ai-elements/queue/docs.official.md": "20c0f7f5c9dd84874482bf105ad2ca3808288ad738907c3667e952e53a66733b",
     "reference/ai-elements/queue/examples.md": "426fbc1bb78d7a21479b42fd2f2143d717d3a012ce982915d8327638a148ebfa",
     "reference/ai-elements/reasoning/api.md": "4a96460306ef937e42e668359736c8015208df73d86a7ace5d19045b39c4cc3b",
-    "reference/ai-elements/reasoning/deps.md": "7f81c3cbd0804a28dbe620580470490feb0a91c02e77eea06bf54ad483bf3e5e",
+    "reference/ai-elements/reasoning/deps.md": "4998ed85e427579ff8c192361b78881d083cac700d06c06a7c93495c7edf2c05",
     "reference/ai-elements/reasoning/docs.official.md": "dafb649ac29e9a811605ba0f0d9b4f3b70c1da09cd705653a551b95eb81b19e4",
     "reference/ai-elements/reasoning/examples.md": "e9e2321ccef432063ac28f125f33fc1be34a9a3bbfb75024f939dd241a441e05",
     "reference/ai-elements/sources/api.md": "470cecc6828919e461f04933263c4ec2779e0219cbcdc94f8e98de9c3b56e343",
-    "reference/ai-elements/sources/deps.md": "4446541490a664b7e148a8bdd940a2e35d67cbc8013763adb0b8b634d9e4534e",
+    "reference/ai-elements/sources/deps.md": "d2bfecb26162a8e02ae6e195bd62cb61861436a3d22b2b4f26d99bfee6ff8fcd",
     "reference/ai-elements/sources/docs.official.md": "ff728185c393d2ebece2004f91530b4e9a115d8af22af4c1891c2a9d8111ecd9",
     "reference/ai-elements/sources/examples.md": "bc74bc3adb1c84410cfc047c501ea53529504bf4d0d1d583161f7db09caca4f1",
     "reference/ai-elements/stack-trace/api.md": "ffedf2e9ec5a3b1575736afdc8726e72bac6e00c234c33ec59856f9b680c271d",
-    "reference/ai-elements/stack-trace/deps.md": "9c698455bf2b6ff36b9cf8a4052995f1e3117b4ab14b29f7a23a57a558a6bffb",
+    "reference/ai-elements/stack-trace/deps.md": "3b83d8a7a84d733e015999109bf7de93a96daf77ecd9721d1580feea2e404231",
     "reference/ai-elements/stack-trace/docs.official.md": "aeb844a4a7691861ed868ff274d64c21284212b025ba07fdbc62fcb6df56bd59",
     "reference/ai-elements/stack-trace/examples.md": "bfc960a68f3dedb3f781ee93138f1dcd610c262100fdc674dd178ceabe39e847",
     "reference/ai-elements/subagent/api.md": "f89d4f97710a2a5704937734cf0e09104603bdfea6950ce4f66ca925a97c3a49",
-    "reference/ai-elements/subagent/deps.md": "25733ab0f5172137b07b4af8173fea6e1f0fceb2e1773a1213be4ec08c10f39c",
+    "reference/ai-elements/subagent/deps.md": "75c39b2fa33ca659cc7888fa434240731d68b18b18bee1d799cc0e4e0dede00a",
     "reference/ai-elements/subagent/docs.official.md": "30ab1bb729e91148cdb020743a0ada00961db413a64544982d35a36e3e86c104",
     "reference/ai-elements/subagent/examples.md": "dbf204ec0a2aaf4f17be0bc5ef7904b6eb273f22f2d204acfeccbd51c8319aea",
     "reference/ai-elements/suggestion/api.md": "9147fe5135589085a1b70e37eb3331742ca996823f77dad4a8981e5122134327",
-    "reference/ai-elements/suggestion/deps.md": "9e17d5e98ec64b8cbc6f4239508f5733562154f683e48c14d34df79e0e51630b",
+    "reference/ai-elements/suggestion/deps.md": "b31d4498aa2b7b65e28642335dbfa872801b0fc4075e533fb4f5568607068914",
     "reference/ai-elements/suggestion/docs.official.md": "dca6724661e8d002a9d636372f4e67086b11267142feb724662aee18c712e019",
     "reference/ai-elements/suggestion/examples.md": "a53b5a59214d79c273a383be81e6295377105d75cfa1663dbaccd7f4bb6030d4",
     "reference/ai-elements/task/api.md": "3e5d2ee48685d27845dc788c92f530aa9a25153e95bc90e63f19ee02c6475d8f",
-    "reference/ai-elements/task/deps.md": "4d8b0bcbc83cb58d393fc65df111de5b2ed1786be7b20d169375167425895077",
+    "reference/ai-elements/task/deps.md": "67798a6eaa068eb4b8eff1dc136ae4d286ba566e37a897db2875eb45a74cddbf",
     "reference/ai-elements/task/docs.official.md": "c4287a099f00695d718b83f38ec7bccc13f71ee70c1ded4139de2baea60b447d",
     "reference/ai-elements/task/examples.md": "b5ca36fcab62558d0b15da10381f0de5bee1bc1d30968fb887abfa4fcf99a0c5",
     "reference/ai-elements/terminal/api.md": "9891a774da2720c57188ced93284075875e24a60ac6edd61e64f6fef25fec8f4",
-    "reference/ai-elements/terminal/deps.md": "37284cf582e5ef9e828743daf57e10d59579889216b4dca6c6422cf438e871cf",
+    "reference/ai-elements/terminal/deps.md": "5f5c20f20fe22e9b9c3c7a6afd6be08abbad61d97de3f22a8655f251961bfd43",
     "reference/ai-elements/terminal/docs.official.md": "45f818afd3dbc8cdd7c209767aa7bd58e0e270eb0ec595ada4c969ac1c9149d0",
     "reference/ai-elements/terminal/examples.md": "ae5115aa242dc1c18f3937b0af87795ab9a624c7ddeabdd54902982460999e22",
     "reference/ai-elements/test-results/api.md": "5eeec9b80cb54e8928e9159d09272277d0d51f57eba88d6ac6c632b51302ede7",
-    "reference/ai-elements/test-results/deps.md": "eb54d591c3893b4d390aba005dd54ef4746ad0d7d3ba6a5205df0b5bee30e922",
+    "reference/ai-elements/test-results/deps.md": "e12b22a37c0238024ac624b445b95b8ac1669bd0037f865f6f5c6dc2bd9b8f46",
     "reference/ai-elements/test-results/docs.official.md": "a3b0b24980af31c5ed0f61e1a3c5f6e4c44032a28c04930468e1b6519375e223",
     "reference/ai-elements/test-results/examples.md": "1300940424416c9290d6b3d8884bfa5259a9ef5bdda5e43025d95788fd5baff4",
     "reference/ai-elements/tool/api.md": "e5c803d4dc45b74b25d1dece1598486f682a5aacf226e0ee1e3312b14528be25",
-    "reference/ai-elements/tool/deps.md": "b507cece70066f515ba603a91cb772ce17f87978d310c36b8adb423b8ad6841e",
+    "reference/ai-elements/tool/deps.md": "b75e5121a7dacc6821622ae204ac38e392793b6b70f98f49b4512d011ba1670e",
     "reference/ai-elements/tool/docs.official.md": "f7d6beb8c0c5b0087caeab4e9fa5c044263ab840d3bb80f9b04ecfb6bba4d410",
     "reference/ai-elements/tool/examples.md": "5d177ca5e05840a4fea0d0b876642742ddc384dadb08c3728f33c0e89b1ed688",
     "reference/blocks/INDEX.md": "9765388b45081e33ee3baeb5fdc4323093f936e813e05c2fdeecf24e5cb859c2",
@@ -7938,269 +7790,269 @@
     "reference/changelog/index.official.md": "a8484654ba9383b37e8caa0f05b9ef8a1f631f0cd3da12a9efd4f53628095985",
     "reference/charts/INDEX.md": "d4c1faa8b82321311b84df1104540c04a41017d84f2ecf3c88f3eb4ebac9be0f",
     "reference/components/accordion/api.md": "9caba523c92a23ec434533784cea8c88344bb936d20fa6721a7cba12262d4e96",
-    "reference/components/accordion/deps.md": "d61d35e87e3303b3e94612f18f19610abbb09cb934c88b628f25edadb7eac9e0",
+    "reference/components/accordion/deps.md": "782f4d05086988b2ccd5d038534a04c6cac40cbf4787f3b1c6647e99e8e840e3",
     "reference/components/accordion/docs.official.md": "91f3df5b0b03da4c559929e564268d1862322821c14c3c7a0484e5c409ad5085",
     "reference/components/accordion/examples.md": "0d44b8c48c26f2027ac17511cc62403e52ad834b0442534375335dae896d3254",
     "reference/components/alert-dialog/api.md": "0010e707303f05b02e9ec63fdb0c049fd7643d33105d9e65cccfc996b2a85336",
-    "reference/components/alert-dialog/deps.md": "c114427db2819739ab9a333121b411d7352b377e9cf1756ea85edbbff2ba8a41",
+    "reference/components/alert-dialog/deps.md": "a4ac8e45d53c0b64bf1e50cffbfccacc4ccb5579a928549f9862bd0a0466e033",
     "reference/components/alert-dialog/docs.official.md": "a21189a3128cb5b3351408b990fc262c1a8ac8a3f7ee9d49dcc02df40ad7b6ba",
     "reference/components/alert-dialog/examples.md": "253ab8529f19ac08159d7c54842ab3ed47f4c210fb61eb09c8d8d6d868b62f99",
     "reference/components/alert/api.md": "46a91edfe9e1ec151795d1efefe1b02b4e6f56a6a3d46f645ef1e00deee413cb",
-    "reference/components/alert/deps.md": "1f4eb5b7fa7fb15aa1f8fab37cc6f0be1ab2e93e1fb69cc00d6df3cbfe0b9ba2",
+    "reference/components/alert/deps.md": "d97a857d0b7db4d84689f4a52c7595e80459912bea7dcdb12b874b84e1472b59",
     "reference/components/alert/docs.official.md": "487cfe29638b4f05bc26e90de2baefdcf556c62686a4d663a158ecb5477db141",
     "reference/components/alert/examples.md": "30cc04b496898af048bc132a8a746c1369877304649d093d9d5035ac68cd1d05",
     "reference/components/aspect-ratio/api.md": "1eaf2438f667ccd94b2afca343cd8131ec0901bc071014533297a39de59665aa",
-    "reference/components/aspect-ratio/deps.md": "1130fa83dc6c0520534721d46008eea602eb142587588f22fb76540eb663f7f9",
+    "reference/components/aspect-ratio/deps.md": "0036e924104177d17d60d1e455015c4e330300df553fe35f7d5f40e591ab81d1",
     "reference/components/aspect-ratio/docs.official.md": "cc04eaee5fb68f6df14556616a0f5d9cef90fbb3e622e43cebacaa5df2130714",
     "reference/components/aspect-ratio/examples.md": "a190a7dfc880fca638798f511feee7fdc124f2e22d0eca0c751892540d23b7eb",
     "reference/components/attachment/api.md": "83c1ec9629d2709962ea5bf862004626aca5839f540a5799fcdc657324770f27",
-    "reference/components/attachment/deps.md": "9470f0761f8fd7ea5b1813087764508824a1be64be62aa88a1a1cb668ddfa5ab",
+    "reference/components/attachment/deps.md": "428a49fc68540ec37ea3b6ccaa9c937058fade30ef94c47a9e3bfc4d0fa2c93a",
     "reference/components/attachment/docs.official.md": "69656095cea4af1023b58363f57da9660b83587e4d8d3a2d7b8406aff4b18f99",
     "reference/components/attachment/examples.md": "924742f26250bcbb10f85c21467537f052ec85e55699f9b4dcd3da6acb65a404",
     "reference/components/avatar/api.md": "5e7ca759e15bb476837e1022d4f9fa0c5343131ce10cd72e0e67bf4c0cd9d7a0",
-    "reference/components/avatar/deps.md": "d3ab348a3c2648200fb59b13da02c40e877399684a4835bd81e87f2a050c5fbf",
+    "reference/components/avatar/deps.md": "77a5a0f5d2b41be53692cf3d382b9c5d66d7d5f8ed74a5ccbc703edfbcc4deed",
     "reference/components/avatar/docs.official.md": "e09fd14b54a20b1ecdbffb0a3bb1ccca727f41e07112d7d0c44341a2cb5d9adc",
     "reference/components/avatar/examples.md": "96382d20d7bb6afb1dfffb317f90dc5fd653f00b51f79d02acea49826631707a",
     "reference/components/badge/api.md": "2027dbf1e384390d217f6d2e4096c343f6babe2493402b352c272d4b5339ee1f",
-    "reference/components/badge/deps.md": "0bb6103dece55a502f805a4a56036681c6abd59c26835afaf2bdaf2858b15156",
+    "reference/components/badge/deps.md": "8d7186e306fcbad74857bb61a2495af65fd4a7c4a063d84a96dcaee09eb2ed26",
     "reference/components/badge/docs.official.md": "2fae5340496ee2daf41a6fe8aa32688d5cdae5c9b0aebe0f356ba12cae4b902f",
     "reference/components/badge/examples.md": "9f1bb4df0c17e8edcb1cca00396b0b89ddaef0b0ab7f9eb00c2b41867604d746",
     "reference/components/breadcrumb/api.md": "91650a6535f6371330ca80c4b0b2f2a4a8c1f8490f63e866b8e4d8dc473133e9",
-    "reference/components/breadcrumb/deps.md": "3f52e3a438561e65c62e108c069f0c04c0276a6510810d8bed18c98708dda7a2",
+    "reference/components/breadcrumb/deps.md": "5779fad53770092620d05a29a9bb27d4b4dc07ec9391fab6bcb2c0f22c54392c",
     "reference/components/breadcrumb/docs.official.md": "f8a5d1dcacc1d3b2fa5356af65381cff5c585c3e43f8a1f7a5429b682d790c0f",
     "reference/components/breadcrumb/examples.md": "8b2c9347ea9a1740f9edcf09e93e7f229f7927de1b5f50b28ce05f8a3cc7fc76",
     "reference/components/bubble/api.md": "bed38c4c74347ce077cf5e3215e53d7c862999aca883da58be777960ec07e022",
-    "reference/components/bubble/deps.md": "8b7f67a032baa1356902e72e687cbb945de98d431f3b0e2d7d914bbd6ffce830",
+    "reference/components/bubble/deps.md": "f7258a137bd33cbbb52c8e7a9acce954f4e3c1c840fb72189747c637754e3c51",
     "reference/components/bubble/docs.official.md": "6746b06d7ea8f8892da0c50ab4b8bec6764a682550007c9135bdeff6018e2dc2",
     "reference/components/bubble/examples.md": "f642cfbbfca539d25a3326b14711a8b4ce95787d39a969b35ab5d4d734cdf642",
     "reference/components/button-group/api.md": "d2e8994214dc6ba6971bc5a3d04bb6b350f6d85d1d240f153214612392c43224",
-    "reference/components/button-group/deps.md": "244a5790aec6bf582597796928615844c1fd8f9200aed55b75fe5e01374f7525",
+    "reference/components/button-group/deps.md": "c2a0cc654f449bd0b7052e3c3c8d847f71cb28e47f4ba0c3e86643ebcdd90ba5",
     "reference/components/button-group/docs.official.md": "278059cf9e07a826ef8970ba84d64e43d383a097401c0333acdc18ff0c00781d",
     "reference/components/button-group/examples.md": "ab820505a551829c6db57812126ecb12308dfd47e44f412b968659fe0c56badd",
     "reference/components/button/api.md": "d5d6cc9b24fbc9edf0e0d3bb88d405fe05e641fa39ae88a4a91295643196c642",
-    "reference/components/button/deps.md": "fe270adcd2a5d7a008982aa1c26c88a5d6e4c1515319dfd3595fa36906195c30",
+    "reference/components/button/deps.md": "13a634b959e1b9dafed718ea2c2dd6148a7c5e7a7d3f17b45c440b5ea7920ea1",
     "reference/components/button/docs.official.md": "a25b476a76d8c19f0670d168f89afd0d062b21e9fbb9fcc9be622b5546e5133a",
     "reference/components/button/examples.md": "80a849909b36d3d4fa85c63204dea7d31eb77718a59d9dc5fe1a52c55bad92a4",
     "reference/components/calendar/api.md": "0b753f8dcdb96058d0234d66da02d91f11314e339302fa81c43384b8462754af",
-    "reference/components/calendar/deps.md": "5cc5afc30d0c6657c38b94b223ad4ecf520d508fd1a7013963ee4070d3f42243",
+    "reference/components/calendar/deps.md": "594b698cbd40d12582d3af7a0f23490174ed927ef1820bd3169d3de41858fcd9",
     "reference/components/calendar/docs.official.md": "fd6bf8c812fbb3fda5a89c487e250e5c08db6a30291c1112219f20f584375137",
     "reference/components/calendar/examples.md": "46ebb2c6bc3e214969d43d50e670675dde3fdb8f928413970ea919f50741a042",
     "reference/components/card/api.md": "1744286aadc53398257edaf2963623df61cf30fd11c977d77bbe205dd5011315",
-    "reference/components/card/deps.md": "a49214bf2be554df5087b51150f8f5601a1ff10faa69d37628ef6c3586b5aa6a",
+    "reference/components/card/deps.md": "54b9a37602047a1cd8135a65d55decee4ef1f2889d55e9d6a60770de4d0b2fff",
     "reference/components/card/docs.official.md": "9c7cd0571e03f0899876814e65c46daa2ae6cc7676423645bcd11c43ca2a106f",
     "reference/components/card/examples.md": "c3ccf016cf4ba8c5669436b79346c34ed4fc91033e5cb4c58e485a567a837208",
     "reference/components/carousel/api.md": "f3818dc43120941490932f3914697d4eddc557c81665e14b332eb1f98e3012ed",
-    "reference/components/carousel/deps.md": "fa8d9433f3c3f48529cd17de0ba6e462479088b53c6bdd297b0a62395567a5eb",
+    "reference/components/carousel/deps.md": "9e893099d5cea95b92979465319c0bbc70f1f6dfdaf2387f0404e05c1e638e5d",
     "reference/components/carousel/docs.official.md": "ff9ff3cf2d29be3889da62ae6a5c4d694c624338e96b9cc64d94f8723db25734",
     "reference/components/carousel/examples.md": "0a104c0c196d3f59768eae48f93f23b45635476e5a3f1e7440ce9d4fc7b39c14",
     "reference/components/chart/api.md": "edd000742a02eeb9a0eda880d6fa9ab4f7e573b07e1b0fea6cce3771f98439b5",
-    "reference/components/chart/deps.md": "06340100af0840b35bc228ab1c17dc096085ec7b292b927543149ebcc473177b",
+    "reference/components/chart/deps.md": "7199c31887dac8bb1dcadf536dd59e4c0c7dade1c2ee6f21bd7671737ec89b8e",
     "reference/components/chart/docs.official.md": "3aef42a871c94818de3d9a5ede112ce1674a6d15a3f07879727f598ab4ea1595",
     "reference/components/chart/examples.md": "007c84a59bd7a31718e3d2dbdb52c615771173df26accc0683ca107703170d57",
     "reference/components/checkbox/api.md": "3526cef3a845dca7f6a8f6e388f326c1a27c4a59b90632526ab93a80ae860e90",
-    "reference/components/checkbox/deps.md": "8574303d1ff1abf1a4e84537d9df838e6bbb0b6f50fc81bdc3f808afb3d9da10",
+    "reference/components/checkbox/deps.md": "6bc41a962fcfac34e7fa30006ca2e3b651af9085021e3b483dc2761aac0ae4f6",
     "reference/components/checkbox/docs.official.md": "f0ccd3cfa5a2c05b8f6ea0e6419e25d82ac98fd7d9bbd99cf29e9591080d4049",
     "reference/components/checkbox/examples.md": "c7afcc432699fead99ddc5f03d46c6f78b83b8ccde492b36ba4bc8a5b384374a",
     "reference/components/code-block/api.md": "ab27767932c857b81e45843dd997dbbf3dfb19b445e4354861032e85a64ea5f7",
-    "reference/components/code-block/deps.md": "a9c640bd1675324e72f0816bd81f1a45ceb130c227e4bb52032c498cf711bce8",
+    "reference/components/code-block/deps.md": "60c81aad55aa914ca64cde8ef7769080d18df6d4b08e360a032370b31620dc12",
     "reference/components/code-block/docs.official.md": "a7123d512eb517b6448ddcf9653474e7fa49127411239a53cb39393a64cf4d89",
     "reference/components/code-block/examples.md": "82bf55fb3e81f3784f5e5585822bca379660514ee45abfc4fc49027619cbf191",
     "reference/components/collapsible/api.md": "4cd76eff824640cc34ec703811ad3236d004c05194c09f3f94107419d11c43b6",
-    "reference/components/collapsible/deps.md": "854c9fe61f6abef48751c41e32e7f628fbf54f6c1db1142deba31cadff6fb6de",
+    "reference/components/collapsible/deps.md": "df42edb585fc03e9b693a85c553d478592f15e775367d4e3d48f75ef1c70c6b8",
     "reference/components/collapsible/docs.official.md": "5b71a7af58cf25e89c3fa71135c9fe59ba23ac3c9098b350fae14b479a24220b",
     "reference/components/collapsible/examples.md": "ee6c42887e7c2dbcdc4166ff1333e4ce8090dbf72f13480ea4f78e2eacb1388b",
     "reference/components/combobox/api.md": "7b4c2992f553fb92d0ffc79ec343330dbad8723a5a2eeb587d23f2efb18f805f",
-    "reference/components/combobox/deps.md": "f00a8c72d13092564073d83601d8f6204f612d6db8e4d3e09aca2be44372d470",
+    "reference/components/combobox/deps.md": "5674f3487b49468993be00165514aeb0ea38ee232ca8ee36dcb28480023daf20",
     "reference/components/combobox/docs.official.md": "fca16c41c8402343dc51664e67c376bcf5e0cb4b6c545d0411e8c775945f912b",
     "reference/components/combobox/examples.md": "c5447c4da0a317b3496f173eaee7a4624ac36d72d7ca53b644c34f39a9749751",
     "reference/components/command/api.md": "bc3331ed489cac115e29e9a5ec11a077eb555dbe84f44a13666a880fa9390945",
-    "reference/components/command/deps.md": "7a1db7cffa83f6c6a4c3ae8c4f11fbc171aa187946defe8e3a91cf841a2a466c",
+    "reference/components/command/deps.md": "a3d6cafab0969a9cf1b675d98bb0a266ff9a07d962c75646838858908e707548",
     "reference/components/command/docs.official.md": "b1ff4dac6873c00f02ec8722a01955112ab518dae5d809c2215c4bf152ceb453",
     "reference/components/command/examples.md": "995813770d9305af4cc87aea1270c296db9c7c570bdd15c2d8e5ee18d26d5842",
     "reference/components/context-menu/api.md": "5a34375a82162a87be86f958ae73f83ae33d4cca5df2e04ab62ac4f48e3d168c",
-    "reference/components/context-menu/deps.md": "28009d07163fa8e9efcc9d0066bc333a17bd4242623b6454fd4164ca5390f0df",
+    "reference/components/context-menu/deps.md": "9a5941335c42eb69cb89fab10c9ccffa103e4d5a320c3d005e2cba88fbc53b7a",
     "reference/components/context-menu/docs.official.md": "bb416ada0129322c230ed797c05079b0a11ddbe16d255f2eb4085ba6b9e42a6f",
     "reference/components/context-menu/examples.md": "9e0dacfc3fc45a86ec3312397adc3e321040b12d639c951f042f91ed0534660c",
     "reference/components/data-table/api.md": "bcbd32b644a6551bb5a4c32faad06047773f8f9df572ec205342ec63c4b07177",
-    "reference/components/data-table/deps.md": "4050ed9f56fdaeacfd810a11f6c7ca92e269a64d88ac13ccb780d278c7c4427e",
+    "reference/components/data-table/deps.md": "17973b8bcd84fd6eeec6d192acfc3339c4ce03f0d18aaa22347ed9af1b12221b",
     "reference/components/data-table/docs.official.md": "6b90bfb78ae4444c42f2df9ec51023759678b05b744120e5c5ef95439f029278",
     "reference/components/data-table/examples.md": "fd0923ad36bc77bc0c3365b3302af399fdc7633d08eb345401a6cc21a80c1805",
     "reference/components/date-picker/api.md": "aa6ed204695d444550195aa5d91a918714f145d868418ccc83834d0a6da97d46",
-    "reference/components/date-picker/deps.md": "4f46b29e98cb7c6fafbe79ff1fae4211272d1fc977a9fe1ce8f5e78eb7591258",
+    "reference/components/date-picker/deps.md": "9bf020c31e95046d06564e36edf9228c300595b49f7be16298204f5c68c22c5d",
     "reference/components/date-picker/docs.official.md": "1a5fc45c51e9e32ceedb2c4879996cd3ffc8b2bcfa520b773e70aa7fd5f0da8a",
     "reference/components/date-picker/examples.md": "4aa62784d85b73ed74e12e8cda4e7d5d72de35a13adfea092868222d65c65845",
     "reference/components/dialog/api.md": "d9cfa31257b3748da8e02818a48ca371abb959df4540a2cc7e1f500818d6ef8b",
-    "reference/components/dialog/deps.md": "3691d3ca8ce6c6b1cd3cb6ad35da4aa5f194ffc08ce44069e8292d6e798c6c90",
+    "reference/components/dialog/deps.md": "58a22ecdd73e1bcff07701418d4cb44e9d1677d03d8c5df76c4b91229672bec6",
     "reference/components/dialog/docs.official.md": "8f3bed6d6827ddbe4792f5531e2b2e0c2f4abdee497035ab797721a850c359c1",
     "reference/components/dialog/examples.md": "2e29532b443159c9ca532ac3441d6e282524c5110c20e19158dfc86d01b719b6",
     "reference/components/direction/api.md": "8bb6e0060c841c0b974869541857f808bdcef019f200889cd8820ee0a3dd5a5e",
-    "reference/components/direction/deps.md": "0b123241b5148129bb248a56194903127302fac0ebd80739c0c7c2e019d894fe",
+    "reference/components/direction/deps.md": "0dbcb7a0c6cdbf73be36a31c2db166393cc1d3603c657bcd710546d3b495168a",
     "reference/components/direction/docs.official.md": "a1bc38ad96972d47da3658ce053e5fefd73ef52fb8b6113fcb8c98929812e400",
     "reference/components/direction/examples.md": "38f927b91ffa44c5d9a6459c9bc589350a3a4233b084b326f48d133cde60d4e1",
     "reference/components/drawer/api.md": "63aa04ba92247b43ddb487df10d53508ab4e29a67206375c1f8e1f9d4bc81d07",
-    "reference/components/drawer/deps.md": "949f4a576f0a2f4ed2cfb3ed557a0a58c0e7b40677a7ef6c124156c3234f1951",
+    "reference/components/drawer/deps.md": "77596acb35fb67e89470ba7fa469d64d32cba6aff34704d6411f172506b95ac0",
     "reference/components/drawer/docs.official.md": "5d261b67296766cdc2a8ed53851981c590000c084b675a97d09c702f736fd734",
     "reference/components/drawer/examples.md": "c76984a84726dcf68627f03ee115aec2eb5452d887635e090a33e045fec38258",
     "reference/components/dropdown-menu/api.md": "90e182e9d60465959db51ce0fce04ffb291bfefcc8536a80d4e806fea819ee10",
-    "reference/components/dropdown-menu/deps.md": "148481138cea4e0f266f3fa90635a30dc0bd1bfdcbbd21db5ee9f9e0e7487363",
+    "reference/components/dropdown-menu/deps.md": "9452181c32a4c7b5cb615e06e8f0204dd2e872b22077c90b6748dd334c7f906a",
     "reference/components/dropdown-menu/docs.official.md": "9e2d3074666cf6e2054c8ee72c61242ff6950cfcd1ede9e45c6eb4040045ecd0",
     "reference/components/dropdown-menu/examples.md": "32dbad4c47fc44f15b024e136eb902279e5c9ae9d4c6496de628a1768a7e9c4a",
     "reference/components/empty/api.md": "1bb424b618a0761b5eefd47d421ca47b49114621436a44aaac61a627cdd6da46",
-    "reference/components/empty/deps.md": "8496e42b433d574204a664f40625b35fa2fde204284afacea94055ce0380e46f",
+    "reference/components/empty/deps.md": "9a0c9ccbb9bfeb01875546cc8e9664465ba7686bf439a9a93e9d96f695621392",
     "reference/components/empty/docs.official.md": "6c7d48f0bd6cef4486b01fc00491829ded66438014d09b38cae91c4f8ed51099",
     "reference/components/empty/examples.md": "f15e57dd0aead6253e95aec742b6ab51499248ef84ff07b7fa43c19791b7400d",
     "reference/components/field/api.md": "953e768b2f64f68ffe725dde637f9d523f90f9e2968f93f3246ab2444654ca28",
-    "reference/components/field/deps.md": "21a9cc53ca983c1a6092436aeca0ffa14a8d8b4b920d55f105d714bce60ebe7f",
+    "reference/components/field/deps.md": "bb16a9b1b80295af1f0162bd5b966f1d5402d1c3788799657d904665286a6642",
     "reference/components/field/docs.official.md": "077b91ca7b15019d1765a519fdeed668edf11ae3a16518c2fa2cddc0d9d6ac12",
     "reference/components/field/examples.md": "0b7a78f83bcaee92c76f58c34d90bb832d6aa04d17fc92010954ff3896292d18",
     "reference/components/hover-card/api.md": "26ab16a99733c94faece80a3813585fb474f8d99c4503f77323d8ea6b73a1a79",
-    "reference/components/hover-card/deps.md": "ccc2a087c1177142886fb4f120c8c040881878409ea5575443f75486d95842f9",
+    "reference/components/hover-card/deps.md": "18a665b05f63c1601f676e17890a963fbeb7636bd688ba09715da45a5a7a03ed",
     "reference/components/hover-card/docs.official.md": "2d3faff1ffa476d0c49b706675415dd2be02d2fb1a4fd5562e6ca2dbd6bdf8c7",
     "reference/components/hover-card/examples.md": "b2e11abe95bf1a7b1fe429f3ea99897ef96850197a7c70be265d26d66771627d",
     "reference/components/input-group/api.md": "b097a6256271062b150f93dc20d2907e26a2b17dd1920451720add4a3ea0ab30",
-    "reference/components/input-group/deps.md": "115c5e1222111885d699cd165111377e060b05b44da43be2e65ca7fc6faf7635",
+    "reference/components/input-group/deps.md": "45973878cde6ea0d74b056919627d94619a6a9503f4b146338012e578a14dba7",
     "reference/components/input-group/docs.official.md": "1c98de5e880024ade6f8f0145762da5a2465e6e74adbaaf77e8853bfde1b1bcf",
     "reference/components/input-group/examples.md": "015c2075ddc49509ec3af19e78bdcde2cff27d2a0d24a567d4c3248858305c71",
     "reference/components/input-otp/api.md": "a60e06ee66bbcfd827734426b480f9186a4ebcaea04e3d8c41de5491ccb06ff5",
-    "reference/components/input-otp/deps.md": "de8d413c27549d6ce3314b90cec4b2aa16dea64a398f147a46951a284014da9c",
+    "reference/components/input-otp/deps.md": "fb63d9350ccd2c36ecebc2a70e208423e60188a5316b866d485198127ddca13b",
     "reference/components/input-otp/docs.official.md": "053a0cba45799dc241d13bee3ba63a5e1090e30e2ac478b1a44be48e92c3910a",
     "reference/components/input-otp/examples.md": "04123127a074f65c7c5940ba32bd14c836839f222ce4d9449babb9d75ec0a0cc",
     "reference/components/input/api.md": "c96282e0fa41f4fedaec64eb48865055a639ca0025209e35b93bc5625ae55719",
-    "reference/components/input/deps.md": "3e0a1f2f6784e0f98309221204f458ae4ab1ff004ab2fa1bdac042bd2e779a9b",
+    "reference/components/input/deps.md": "929a4464f66d9f80cd9c4fd838e0bb5c0f8905eecadbadcf270fed7cf3ef2065",
     "reference/components/input/docs.official.md": "743bfee907b00488c01d7356ddc73f47e782f1f52ae0522ea22ce1966e80e083",
     "reference/components/input/examples.md": "39219342b71cdb6c3309ce26de0c23486522fefe872340828c35f359522a6d59",
     "reference/components/item/api.md": "3f209c6cd6e3ff657d100833b7f1aa6980cfde705df6515761f788fbb3bf859b",
-    "reference/components/item/deps.md": "dbb24605746ff62a191767ce8c5318f5db868b5c8fa698561026966be2e24eb7",
+    "reference/components/item/deps.md": "af8ba1a412826d03c124693b5abe4945af343969ace034e50564b9b2fcb43c76",
     "reference/components/item/docs.official.md": "d33b9d8768c569a3c7c29159ab31555357e567824675679cf24bad001fac9f5f",
     "reference/components/item/examples.md": "088ee92c1cc603d6c43efd159a1d04572fe90f9ef647081e7d6fd5133c00676d",
     "reference/components/kbd/api.md": "e367b98d8217ca50477c86ede4440939f4a3082b378b14c677e9afbc05227ce9",
-    "reference/components/kbd/deps.md": "d11c7dd3273349192f3e5cee71a8d80c5e6bf046dc4d0acc0b4489b32f5c9c21",
+    "reference/components/kbd/deps.md": "88bfb99f26d3552a08db5fd31af28bd0d864787bd14fb2b11444af4005f7e9fc",
     "reference/components/kbd/docs.official.md": "d2fef986c4742964464d3cc39380472ae239f70f91ce6c903f18dadfee130c6d",
     "reference/components/kbd/examples.md": "1a3ea010e1b5bf03f5794f87e233d65c8c6fb9775b1ef00e81367da93a6703ab",
     "reference/components/label/api.md": "818517cad21649405ed96d41c3bb89aaf08ff22f3ea6e69f4357b80a0f9ada8e",
-    "reference/components/label/deps.md": "8c36884f09cb2d368646424f51a4007c1ac3130ed805e9f04e170cf614b12a81",
+    "reference/components/label/deps.md": "39a82569e53f8f3dd194da64d1b302074bdfb6c06c1bb520be0d5676b39b5d45",
     "reference/components/label/docs.official.md": "cd2ce4dc55e2f534fe35743a481f45807be80fdac3a1836a477cd6218274c0b5",
     "reference/components/label/examples.md": "37c00ed7f5b324de1722a25d11906e14d9743f387d0a74306855baec9b82f106",
     "reference/components/marker/api.md": "fef04002a0ef2c60f7d72b34d3f36136f45506624942905212adfab0c90226c9",
-    "reference/components/marker/deps.md": "dbc28dd41d5bb8fd475d770998069f7aec9302637bce90c16775d39164d66e07",
+    "reference/components/marker/deps.md": "d5b34794dba5c26ef1fd2551a14409affc8be905f777892c89dbb65c5c78766f",
     "reference/components/marker/docs.official.md": "28a2762d72a2556212626329ede1b880e28d20f98011dfa435befcc5462b0c5e",
     "reference/components/marker/examples.md": "7ce89d1aa0164121a659835d4fef9835a717090528efde4242cd64227168d5ab",
     "reference/components/menubar/api.md": "f8d7bc14e9b9b28079ae597af687be52f0013be4b2557513411ff27f585bc8b9",
-    "reference/components/menubar/deps.md": "85ffa04c09dc767f24c5beca694151549215f62c0cafb6f9299544bac7213528",
+    "reference/components/menubar/deps.md": "a309a2d72bba185645b2d988556d1fb9ba81fca2e55ad1766be0ad074bfe10b2",
     "reference/components/menubar/docs.official.md": "84567fa5f26e558204c99e8a2a7610ce156943d202d929e88b5b6a93ba2446ad",
     "reference/components/menubar/examples.md": "ef8b90dbe097e06109fefe1357046f83804551807cbbdc7ae95cd0eb5295bc53",
     "reference/components/message-scroller/api.md": "f096aebcb164931a87665d7ff3a54328c588c5d7861bc8d6a38b22e182ea4f53",
-    "reference/components/message-scroller/deps.md": "61f4b901bc2a22eada1d1554496eaac46eb98b2cfba0c9687009b59ff03502f1",
+    "reference/components/message-scroller/deps.md": "1c30b1d72e65bbdcb604c1d9af2b880b3114e5825611684e0bd5a5c75936d9bc",
     "reference/components/message-scroller/docs.official.md": "c774a7347d7a22c0a647cbe54307c85a353586dc25f184b8b3d44eea1a47fb79",
     "reference/components/message-scroller/examples.md": "c8326b3da85c26e2f922b4dfa7df84b2d0fbd8169d8f7cfa50a0c5adc0dcaec8",
     "reference/components/message/api.md": "7e7d57d27c11a68526bbd2583e8a6c65eed4d2675ba025575a50a87154fe1bc9",
-    "reference/components/message/deps.md": "9356cde5bb8fdb54eed8f375fa29ef46e0a0d82084f47559d64cb8cf4939d2ee",
+    "reference/components/message/deps.md": "15ad2bf0ea445c15ed7382d8a3ac251872c6f74616b7cafaa1227672135573a8",
     "reference/components/message/docs.official.md": "97322b88deb5db187b5e8f0d8b73741059c290757e1868c873da5b74b46d8970",
     "reference/components/message/examples.md": "51e1ae8008efe38b30857b8873c767c1ba52a1914b8a72404d5dc42855dee673",
     "reference/components/native-select/api.md": "c05be003822a46a0548710f495439a9f6575200b5354d1ef20bbb281c55da76a",
-    "reference/components/native-select/deps.md": "54d3d4f53ce74bab84b09e6cb5f055a80512c70bc9fec8293f3590a6e5c79dc8",
+    "reference/components/native-select/deps.md": "5067a0b6c8525f8674d9d595e0b84e02e7c871b954f2e03f760e81825593055b",
     "reference/components/native-select/docs.official.md": "a374d8b4a73b6bd9197231df3e2c904365529525630bd933a1e58a85fbd54da2",
     "reference/components/native-select/examples.md": "b9f47083496a2c4c7b5db5e9a792e227ad444bcdadf31e889434d9c1bfe69233",
     "reference/components/navigation-menu/api.md": "b24e9ff13a747e30c7c04a30069d6efb29cdd5c4b00c4929b4aff2c92721e61b",
-    "reference/components/navigation-menu/deps.md": "be8b1c90e8ed3db100c9220d210d5032a8228f4c722058fbeb8c1aeaf9f938e7",
+    "reference/components/navigation-menu/deps.md": "937db73b9da85dff29593d5c69074bf3d0ac470ce23bff19fd58b410874bfd92",
     "reference/components/navigation-menu/docs.official.md": "3ef66d4d75f721e3cf40be356f122b1341a0014d432d95e3c0fe49f2a44fea04",
     "reference/components/navigation-menu/examples.md": "88e8b0dd3c62f20ae09e4b6a7db75790e1b819a15357a37ce46e16fbc26436b5",
     "reference/components/pagination/api.md": "217aa037098d532ba6f818ac3a22d9c9a1d32e7f7235b53d5b400ba9fbce74c6",
-    "reference/components/pagination/deps.md": "ac284df4b8eeceeed769fbccd2e83af0b0614410b62a5f34d3f20d38d5006a7d",
+    "reference/components/pagination/deps.md": "cd9f5416892c27d731ec90234fa964515fb8948a2098534859c1d12a4bb26f11",
     "reference/components/pagination/docs.official.md": "371821e1d40e62b938891b9407a65794357409f4f0c64f1f3f43a6f9ce91d583",
     "reference/components/pagination/examples.md": "125387799fd37796897eaa02f3ba14cfff7ed2101dc138e0dd600362a45eaf66",
     "reference/components/popover/api.md": "139b473089a0b3aeb864c0d71d4455c9861ffde6468eeefce3490408a6b9f672",
-    "reference/components/popover/deps.md": "1f947685e7caff3bd7f65d7ebc23df5d06c15c8bdbad6a340cc3cb7d56346cb0",
+    "reference/components/popover/deps.md": "7a129fe32e9e6e9c0b255947542f1caa5216a3ea9d991225b708f835f367e496",
     "reference/components/popover/docs.official.md": "09215deb18ab66e3ce78cac01d682f6d1cb82b324141e9b1cd505361e1d51f4d",
     "reference/components/popover/examples.md": "2cb77fa85432ca8bad575f816f37384f63562b512947678b7fa5bb4474ceea23",
     "reference/components/progress/api.md": "e15182920db8bffe868abcf55e7b4af646efd586a351baa44bd8d195089c2e83",
-    "reference/components/progress/deps.md": "01693789b2c5ef1e9fb9c68981dc74087b2671c0a70dddbcd939ec5576220959",
+    "reference/components/progress/deps.md": "4756083c5c84a6bb817576a5f40d3579341bc743a55d44370f682ea8ab42b9dc",
     "reference/components/progress/docs.official.md": "89373352a6c6f845756ec7f59aeb0595e2f7ba7409a4f1ce977afca90d266839",
     "reference/components/progress/examples.md": "3079360e44ded74da036887475d81537de214021e6e4ca46cc5449be9b8302e8",
     "reference/components/questionnaire/api.md": "03cabc1f4fcc11ae015dfc3bc90ea60eaa347018dd308859438fa80bcfd83e96",
-    "reference/components/questionnaire/deps.md": "873863b91a5c0ab18026383e56bfdbe136dd0e54482ff412bb01c92fd3c6b937",
+    "reference/components/questionnaire/deps.md": "10a61d18950408331330b9b92e742d6b820928c71f2a9028b7aee2be609006c8",
     "reference/components/questionnaire/docs.official.md": "d77cc234f57c1d8bfacd4559f8f42e3f2d99725e5496a7d9060faf9526041516",
     "reference/components/questionnaire/examples.md": "015564ab506f76ff27ab695d5f3a9765210d9a7883de73565600257a110bb466",
     "reference/components/radio-group/api.md": "9ef9ed534e5ee90a631e0a2d3827b77cf17c136bab4912f06eb824f983027509",
-    "reference/components/radio-group/deps.md": "6f5aea78c270665de340820f85c7649d0e8dff4803849d9c9275df0de1efadc8",
+    "reference/components/radio-group/deps.md": "8e61cfe3a76a2a459f3f39a46aeb4cc8c8f1b2e5313110b2a0d26f8284ea6e06",
     "reference/components/radio-group/docs.official.md": "99b09d051a9b965b11c335f2530be1fa621620f513a141b4896aaca686987b47",
     "reference/components/radio-group/examples.md": "483eda83403796e2cb4794d9db72917fb181e19b4e5cb44db55081b1f38ac258",
     "reference/components/resizable/api.md": "cde6ee9da86eb22f1aee608404904a8c869471dd16945549ae067497d4ba0989",
-    "reference/components/resizable/deps.md": "86173299ed732ec024292dc2edf77726e4222fe6201b43c9748f97a687086ee4",
+    "reference/components/resizable/deps.md": "77982c7c2b202dd93d50917501cc69d15be0f380854f2c8df00a0b11a9d40278",
     "reference/components/resizable/docs.official.md": "eb40f8ea0dbeb4ad56a381ac673ec575b0c16d36eaebc8811f1ed4b00cc7149c",
     "reference/components/resizable/examples.md": "90544eefb2a71a805696b22d0d3efdc3e267ba1a46b3b873e9ae6df1c1b554a8",
     "reference/components/scroll-area/api.md": "b4c32470ed68ceab6a2be44db393fa3a4915a8be57a1c99f94b5a6966e232768",
-    "reference/components/scroll-area/deps.md": "b8b24f82a6f1b8a4946a23a8c2494bde273792aae35d539f03b824f747e55006",
+    "reference/components/scroll-area/deps.md": "01bb91d61f54a2d9082ae60d3054f50d344ebdc202be21e5c9314244d9089f11",
     "reference/components/scroll-area/docs.official.md": "325503168ca7b6e52308e4edc6235e5bcbb1af752d1de4bb78d5be1eb429baa1",
     "reference/components/scroll-area/examples.md": "49612684d7818f86f6c885c4945596a2878a18ed9562327fa499d760ad37f9b2",
     "reference/components/select/api.md": "903299429a8722fb80bf088639edff472ceab0a3339b48388cd6f06dcf1eb3ae",
-    "reference/components/select/deps.md": "ac2e587f326751596a7403fcb027b18c96e8d0f8cce81038841e725690b104b1",
+    "reference/components/select/deps.md": "c9ff05701c11e4775493a67b29973334d9b3f823794287f9ffa4717cea44f9ee",
     "reference/components/select/docs.official.md": "62f4d00d8c0edf7117ee3e9f24dca880e22fe97059290cfb89b6332bf93f37a8",
     "reference/components/select/examples.md": "59159a776887b1f05a2e9be6afb898db9a1d9a3ad1a69f97521966d872763141",
     "reference/components/separator/api.md": "b230da815f61c0dea4bb7313bb1b3fb923ef7b641a32d47a14cb801e91829e14",
-    "reference/components/separator/deps.md": "faa0b04f4d95f561558b4d65960f4645e986daa95cb398e5f8a88e0f8109f037",
+    "reference/components/separator/deps.md": "5d73ea450675f7c943c35cca95c7dca0dc7bcdc0f7d8e87f26f7145b757fe0bc",
     "reference/components/separator/docs.official.md": "e5673543279148df1b137b1ac24a8e702d3a6a051759ba78471c99aa597c07f4",
     "reference/components/separator/examples.md": "90d4f429cdac4cba1d2eb7fb6fdd50755176bb0805640bb0c1d138998ef8d5cf",
     "reference/components/sheet/api.md": "fa3e66ca89b6fcb2f36d50ea902a5da2ce60ccdbd7ac9640bd4eb735058ce832",
-    "reference/components/sheet/deps.md": "ea8f677947864d364273318adebec583b80a900a7d18fb458c4b716da3f10f2b",
+    "reference/components/sheet/deps.md": "20049c338885fd90e41625eee2643a52d6ca95b7187ff9768c5ddbd2aa753fd9",
     "reference/components/sheet/docs.official.md": "45c78d772270efc144f441491a83d57b6029d1919dd6e9c6d78b0e5a7fcf34d3",
     "reference/components/sheet/examples.md": "671adf755d65cb492b457f8f28fff8120bd0af039eda83da51d2fcce01f1063f",
     "reference/components/sidebar/api.md": "3ef3b620c50e1f072e9b4877fc7877786ebbcacb3a2ea963841fefd6edd475b2",
-    "reference/components/sidebar/deps.md": "737aca7d98cfe824f119a87fa9dc46e84ec4250d2fc4dc5486834c0c0c3e9f26",
+    "reference/components/sidebar/deps.md": "38789b16fa2a161d073e91e2b01bf9549b9c9525ce9605c60604092f1a52c96d",
     "reference/components/sidebar/docs.official.md": "a076bf2aa56a31d9edaaf1e9e045d429959c79219d36d5003b97469e74e56623",
     "reference/components/sidebar/examples.md": "2d8692b75d2708493bf98c16b6a45803604c52398fd74761430d08f0dad5630c",
     "reference/components/skeleton/api.md": "d8f758b62b0e33019f317e18f40d81a4a3dda582d36228853f035b529d88713c",
-    "reference/components/skeleton/deps.md": "8e0692f794b70d046d0a8d00aa3adc6147684f2848a053b48778e15e21e45c08",
+    "reference/components/skeleton/deps.md": "e00a71ac50d1276779f9f73074eac67d8f088e868e7ce218427be9a91a5652f2",
     "reference/components/skeleton/docs.official.md": "5695c01ce3618ee11e294e099c04af33409e44f6262262c2d20b2fca78a62644",
     "reference/components/skeleton/examples.md": "c1e3f7c2b4c0556ec7de63aae627a456787985a280e30770d43f106824c57226",
     "reference/components/slider/api.md": "17c4a001ef71f7b82f4c4515243cdc8cbe1854933c230b7e40c80119f4ebc43e",
-    "reference/components/slider/deps.md": "256bcdb2f7395c3599c3c173e79ad02780bb24a6c25845915211179f857ffcb8",
+    "reference/components/slider/deps.md": "9185544420ec2ea2370da119ecf0bc93a0dc972aea880810460c70cbf8edfd7b",
     "reference/components/slider/docs.official.md": "c822876361a01f5f135c5160b0320ce5e0d2fa713f97779ff4c76db46dbb4369",
     "reference/components/slider/examples.md": "ca575c78ef9f9ae58452e7d50695f7bcf7933db8ea81cf4526a7e9516b29118f",
     "reference/components/sonner/api.md": "71d3e4022098b09050a9af7c79ef2cd9bc7db418c8c9b585a9f241818c5ec074",
     "reference/components/sonner/deps.md": "6b3b05f04185b67c0080bb96f60daa3a93caacdc8fcc64b07135c0fb012e46a0",
     "reference/components/spinner/api.md": "30dbd00ffb6667a84185a1590903ee8b491212175f91eaa35938324e47fb9b9c",
-    "reference/components/spinner/deps.md": "416df15258303a5c720f0affc8a7466f4471621ec28145063fda76f93cfd957c",
+    "reference/components/spinner/deps.md": "6ee2018bdb5018b43a862b3db70148bedf3dafcbbcec7f55af1314470cf7a169",
     "reference/components/spinner/docs.official.md": "350857815795c9f6d332de9f3e6cce67d31df7226b192b7d4682ad6dd2eaf2d1",
     "reference/components/spinner/examples.md": "12bb1507ecfa0bb9e4218bb7744712aa82cc62246322f67953014772f46c2e22",
     "reference/components/switch/api.md": "138f1336ab511db9bac53474442a0594bc45e87e6c449f06fa85e7ca88af9bd7",
-    "reference/components/switch/deps.md": "e0b4cf9e5aaff22e688d8c3a513d77114b16ee8a796efdc23d5d9ff09832db00",
+    "reference/components/switch/deps.md": "a4631cf2f86eb507cbd3a33c270a3f4aad3b5af1bef07bef0b24ec936df7e34c",
     "reference/components/switch/docs.official.md": "84edfd0b530f5923d09c2ded6057a2af8ca2b65c2faed191729962983ec2bf66",
     "reference/components/switch/examples.md": "167ea78bbf6f4b8fd58aa21451d7091c01f0f281c6b8ddb29e26c50a56126e79",
     "reference/components/table/api.md": "c25099e09402944192f24ac496d8ab2d272224dc46c6ac74840cb7d3d3cea6fa",
-    "reference/components/table/deps.md": "f17db9bab3731b6d37c87f1e4c27b37c102017683c825c222160136639345289",
+    "reference/components/table/deps.md": "d6cbe904324e74578179581c910a1157398753edfb0fe099bddd721058d7bd0b",
     "reference/components/table/docs.official.md": "4da8b37b7ee761def10ed3bfc538493927b7e6645cf1ce2223114e1c77421e99",
     "reference/components/table/examples.md": "2d1d8c3a971e829a7b31ce09c66ea56181fa0011083a96a959d8298353bde29f",
     "reference/components/tabs/api.md": "e038a4cc968627ea3d7d6859e804c7637d8272acea57f2cc69d6658285b0ec8f",
-    "reference/components/tabs/deps.md": "a82c43b5940ce21ef06c5f5f14ccdc817d5987fde383c3be2fce4541efa31848",
+    "reference/components/tabs/deps.md": "f8b221c19f08b715e9fa89ae092d33da84ae612387c6378326e41038c0b87ee7",
     "reference/components/tabs/docs.official.md": "ae7424c6083def23cce91d87d94f09fe990961b078a5f655c9a8c5c2610454f0",
     "reference/components/tabs/examples.md": "da545964b199be6576cd9bd9dd56245492f8aaf85d5f2cb735881a01ca994ff1",
     "reference/components/textarea/api.md": "5b3c20b3311bdab3414806623ce31ab56fe8ce0ae37bb623a35b39af81d84ab5",
-    "reference/components/textarea/deps.md": "cf60990c2e497b0eb8bd677bc0384c44a062db487684ec036a7bf4706b9532b5",
+    "reference/components/textarea/deps.md": "963d5a638886ad6f304f735ccd15de203cbb50fb59fc38bf94bc65142852debe",
     "reference/components/textarea/docs.official.md": "3134912f0c4bed0cadcd5efb44d77dc207b7e404325223c305e508a6c1c73e1f",
     "reference/components/textarea/examples.md": "142ace3e50c41a5c1b5a72503b3d9022722624131dd30cd77cfd187fdd7a7d95",
     "reference/components/toast/api.md": "05fc6d6eff578a2c961d406c0342b7ebe9a60f3436b28a023d0711f7a08b774f",
-    "reference/components/toast/deps.md": "34204cd0675b1262980ed3c33b2fceaa5a963ce3c8fd648f12d4d7a7efb6cc2b",
+    "reference/components/toast/deps.md": "98375eb539ea6e9344abda59b780f55f22a0f98b02d99154fdb5c1db11bbbcd0",
     "reference/components/toast/docs.official.md": "dd5876447bea203967e8941564fcac88f363490c9df62187b7d033a0c28a147b",
     "reference/components/toast/examples.md": "f8da189f04ef2396832829b50b7293085e9515d88c8e1e7f3a3471b68b592291",
     "reference/components/toggle-group/api.md": "f81f62f198d3dde96e92375dac2ea810ba0c8c0421382c95869e141ea65c4fa1",
-    "reference/components/toggle-group/deps.md": "f50c42605881a9711842b0ae74f4ef3751bf43ac1592cbf79b7bf073aee63ad5",
+    "reference/components/toggle-group/deps.md": "73fff32715ba665eee97e97490eacb1b6f7e2b12f29e1c8ca394a227ee4f9863",
     "reference/components/toggle-group/docs.official.md": "2268921e64cf346d06b91743bfa643798b59f37f9c8aad7f63edb06cf597e0ff",
     "reference/components/toggle-group/examples.md": "0f36b561f36431da00fea3599560a0e36638371fddab8d84432be5c33a417e63",
     "reference/components/toggle/api.md": "0acbc490c7d01f46a18c51f1632639519a64353fb75576e404e32e9fe8dc8b68",
-    "reference/components/toggle/deps.md": "cdc3a8bc8bb0024e24445fc0aace98cea535d4dce762d48240ef0ea6ba824b6e",
+    "reference/components/toggle/deps.md": "ad321491f6da50c6aa038c949a0dd26c698cd9e8983d0e9dc62d8b1eec2678e2",
     "reference/components/toggle/docs.official.md": "7ff315feb4e475221f875a5319792820bfe60f1a65d0f66967681a94974f87d9",
     "reference/components/toggle/examples.md": "b1112b2b4288adf2f1f8e24be4482eabde3bec68d77b8fc5e95b58053abf703d",
     "reference/components/tooltip/api.md": "4df97c5a9ad96a0088c0f20b3a04f1f21dcdaca1941b2b8bb9cb833a9dc97b93",
-    "reference/components/tooltip/deps.md": "558be05068d0d53b7a3b27ddc197e7eefa4e34887ac52002a5c2e4543eb5b2ab",
+    "reference/components/tooltip/deps.md": "821079fc64916ca54a7cc6acff5239e41b8d3e882f1f96f4888e067f1837ea1f",
     "reference/components/tooltip/docs.official.md": "4fbb14ed4e5feb59a62981a844d1a8043f7bbb3341d13b34151392332e45521d",
     "reference/components/tooltip/examples.md": "8570d02629976e4b90f2ef9aff6c8c0c260f6cca69d1dd3e18f1263b0321c848",
     "reference/components/trace/api.md": "88d783adbed3bc6d64dae236eeb1c39a28c932dfd3fda470e125dd7987b5bcb7",
-    "reference/components/trace/deps.md": "a17f5d769b5bc32ed4e2193aad75639a9e070065dc2f3f2ec3390fccfdda093e",
+    "reference/components/trace/deps.md": "c5574beb61adf949dc3ef86fc841b1bb36e8ce186898efa3272206210a079bfe",
     "reference/components/trace/docs.official.md": "0692f5e9648299f384781cae14b236ffc87bfc473dd8cceb92eb91b467275b5a",
     "reference/components/trace/examples.md": "ccb497f8f834c098f32a856d3ba678ada4543be2cfbba0557c08d69d98479e20",
     "reference/components/typography/api.md": "9fc77c488c66b152032e7257918f5101579a10847814ca55436cc38f985a003b",
-    "reference/components/typography/deps.md": "bff24225384107690902c0fcad16ecf0224689a63a78a6774098a27dd02920e5",
+    "reference/components/typography/deps.md": "ab251dacab9798eabbf5271e6ecc082d5b98b1c11012d191a6cb825b3431cedb",
     "reference/components/typography/docs.official.md": "47978b79de7cf3f68bf91f1c57eb7d320a6c969b148d5b5894544eff594b0fa3",
     "reference/components/typography/examples.md": "f01076dfaf0504805e2e8873773be5600e6deddfbdfe59a8b809e93508716a32",
     "reference/guides/core/_blocks.official.md": "6c6128bb572a52aac680fa496df3b38d96945054c2c1aecf03600cff63014f10",
@@ -8264,7 +8116,7 @@
     "reference/guides/rtl/vite.official.md": "15c12e0cf33db1173742fe11b6be7f359a4e2080fade16f8666ba368d18c5cac",
     "reference/guides/utils/scroll-fade.official.md": "1fcf4e6904525bda0b6fc9a95fe78d7a33eff1f32ed583d025a1b33b6afd0a0a",
     "reference/guides/utils/shimmer.official.md": "986d04f9cc28f1a50708b7b17b16d8ccd37ea479dd732fb707217c45973e1403",
-    "reference/llms.txt": "7485b8e3724bc8e5d952e84d13046a672303f061990285d2e7a992c64280c4ba",
+    "reference/llms.txt": "773b16d33ec255765252460b9dc185cab7ef763812d69d1ffe492fd8ec19a369",
     "reference/official-skills/migrate-radix-to-base/SKILL.md": "64c879f6f1eab0decc306ca52ad32d41327c05c4d2fb7e708335e956c61dadf8",
     "reference/official-skills/migrate-radix-to-base/class-mapping.md": "c288738167c663c6188caf958cdac6d72061b0ce44d6bce14d9dc6d40b4e79f9",
     "reference/official-skills/migrate-radix-to-base/consumer-props.md": "f6f62f7173b95350339e930eb6ff2c9496b4d5df3571deed78d5b0159f91b1d0",

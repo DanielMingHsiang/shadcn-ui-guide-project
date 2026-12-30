@@ -17,10 +17,17 @@ PowerShell: `$env:REGISTRY_URL="http://127.0.0.1:4319/r"; npx shadcn add ...`
 Copy these files into the same paths in the target project (do not overwrite existing files without diffing):
 
 - `components/ui/resizable.tsx`
-- `registry/_support/components/language-selector.tsx`
 
 Then install npm packages from the internal mirror:
 
 ```bash
 npm install cn react-resizable-panels
+```
+
+## Used only by the official demos
+
+Install these too if you reuse the demo code (forms, tables, charts, AI SDK, …):
+
+```bash
+npm install @base-ui/react lucide-react
 ```

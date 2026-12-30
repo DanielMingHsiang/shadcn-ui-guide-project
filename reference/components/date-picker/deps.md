@@ -7,7 +7,7 @@ Items are self-contained; existing files in the target are skipped, never overwr
 
 ```bash
 node <REF_ROOT>/scripts/registry-serve.mjs
-REGISTRY_URL=http://127.0.0.1:4319/r npx shadcn add http://127.0.0.1:4319/r/button.json http://127.0.0.1:4319/r/calendar.json http://127.0.0.1:4319/r/field.json http://127.0.0.1:4319/r/input-group.json http://127.0.0.1:4319/r/input.json http://127.0.0.1:4319/r/popover.json
+REGISTRY_URL=http://127.0.0.1:4319/r npx shadcn add http://127.0.0.1:4319/r/button.json http://127.0.0.1:4319/r/calendar.json http://127.0.0.1:4319/r/field.json http://127.0.0.1:4319/r/input-group.json http://127.0.0.1:4319/r/input.json http://127.0.0.1:4319/r/popover.json http://127.0.0.1:4319/r/label.json http://127.0.0.1:4319/r/separator.json http://127.0.0.1:4319/r/textarea.json
 ```
 
 PowerShell: `$env:REGISTRY_URL="http://127.0.0.1:4319/r"; npx shadcn add ...`
@@ -22,10 +22,20 @@ Copy these files into the same paths in the target project (do not overwrite exi
 - `components/ui/input-group.tsx`
 - `components/ui/input.tsx`
 - `components/ui/popover.tsx`
-- `registry/_support/components/language-selector.tsx`
+- `components/ui/label.tsx`
+- `components/ui/separator.tsx`
+- `components/ui/textarea.tsx`
 
 Then install npm packages from the internal mirror:
 
 ```bash
-npm install @base-ui/react chrono-node class-variance-authority cn date-fns lucide-react react-day-picker
+npm install @base-ui/react class-variance-authority cn lucide-react react-day-picker
+```
+
+## Used only by the official demos
+
+Install these too if you reuse the demo code (forms, tables, charts, AI SDK, …):
+
+```bash
+npm install chrono-node date-fns
 ```

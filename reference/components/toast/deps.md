@@ -16,8 +16,8 @@ PowerShell: `$env:REGISTRY_URL="http://127.0.0.1:4319/r"; npx shadcn add ...`
 
 Copy these files into the same paths in the target project (do not overwrite existing files without diffing):
 
-- `components/ui/button.tsx`
 - `components/ui/toast.tsx`
+- `components/ui/button.tsx`
 
 Then install npm packages from the internal mirror:
 

@@ -7,7 +7,7 @@ Items are self-contained; existing files in the target are skipped, never overwr
 
 ```bash
 node <REF_ROOT>/scripts/registry-serve.mjs
-REGISTRY_URL=http://127.0.0.1:4319/r npx shadcn add http://127.0.0.1:4319/r/bubble.json http://127.0.0.1:4319/r/button.json http://127.0.0.1:4319/r/code-block.json http://127.0.0.1:4319/r/item.json http://127.0.0.1:4319/r/message.json http://127.0.0.1:4319/r/sheet.json http://127.0.0.1:4319/r/trace.json
+REGISTRY_URL=http://127.0.0.1:4319/r npx shadcn add http://127.0.0.1:4319/r/bubble.json http://127.0.0.1:4319/r/button.json http://127.0.0.1:4319/r/code-block.json http://127.0.0.1:4319/r/item.json http://127.0.0.1:4319/r/message.json http://127.0.0.1:4319/r/sheet.json http://127.0.0.1:4319/r/trace.json http://127.0.0.1:4319/r/collapsible.json http://127.0.0.1:4319/r/separator.json
 ```
 
 PowerShell: `$env:REGISTRY_URL="http://127.0.0.1:4319/r"; npx shadcn add ...`
@@ -23,10 +23,19 @@ Copy these files into the same paths in the target project (do not overwrite exi
 - `components/ui/message.tsx`
 - `components/ui/sheet.tsx`
 - `components/ui/trace.tsx`
-- `registry/_support/lib/ai.ts`
+- `components/ui/collapsible.tsx`
+- `components/ui/separator.tsx`
 
 Then install npm packages from the internal mirror:
 
 ```bash
-npm install @ai-sdk/react @base-ui/react @shadcn/helpers ai class-variance-authority cn lucide-react
+npm install @base-ui/react class-variance-authority cn lucide-react
+```
+
+## Used only by the official demos
+
+Install these too if you reuse the demo code (forms, tables, charts, AI SDK, …):
+
+```bash
+npm install @ai-sdk/react @shadcn/helpers ai
 ```

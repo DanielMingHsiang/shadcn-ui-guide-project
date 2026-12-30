@@ -17,11 +17,18 @@ PowerShell: `$env:REGISTRY_URL="http://127.0.0.1:4319/r"; npx shadcn add ...`
 Copy these files into the same paths in the target project (do not overwrite existing files without diffing):
 
 - `components/ui/attachment.tsx`
-- `components/ui/dialog.tsx`
-- `components/ui/spinner.tsx`
+- `components/ui/button.tsx`
 
 Then install npm packages from the internal mirror:
 
 ```bash
-npm install @base-ui/react class-variance-authority cn lucide-react
+npm install @base-ui/react class-variance-authority cn
+```
+
+## Used only by the official demos
+
+Install these too if you reuse the demo code (forms, tables, charts, AI SDK, …):
+
+```bash
+npm install lucide-react
 ```

@@ -21,10 +21,17 @@ Copy these files into the same paths in the target project (do not overwrite exi
 - `components/ui/dropdown-menu.tsx`
 - `components/ui/input.tsx`
 - `components/ui/table.tsx`
-- `registry/_support/components/language-selector.tsx`
 
 Then install npm packages from the internal mirror:
 
 ```bash
-npm install @base-ui/react @tanstack/react-table class-variance-authority cn lucide-react
+npm install @base-ui/react class-variance-authority cn lucide-react
+```
+
+## Used only by the official demos
+
+Install these too if you reuse the demo code (forms, tables, charts, AI SDK, …):
+
+```bash
+npm install @tanstack/react-table
 ```

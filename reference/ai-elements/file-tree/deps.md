@@ -22,5 +22,13 @@ Copy these files into the same paths in the target project (do not overwrite exi
 Then install npm packages from the internal mirror:
 
 ```bash
-npm install @base-ui/react class-variance-authority cn lucide-react
+npm install @base-ui/react class-variance-authority cn
+```
+
+## Used only by the official demos
+
+Install these too if you reuse the demo code (forms, tables, charts, AI SDK, …):
+
+```bash
+npm install lucide-react
 ```

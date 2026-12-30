@@ -20,12 +20,17 @@ Copy these files into the same paths in the target project (do not overwrite exi
 - `components/ui/button.tsx`
 - `components/ui/message.tsx`
 - `components/ui/tooltip.tsx`
-- `hooks/use-highlighted-code.ts`
-- `lib/highlighter.tsx`
-- `registry/_support/components/markdown.tsx`
 
 Then install npm packages from the internal mirror:
 
 ```bash
-npm install @base-ui/react class-variance-authority cn lucide-react shiki streamdown
+npm install @base-ui/react class-variance-authority cn
+```
+
+## Used only by the official demos
+
+Install these too if you reuse the demo code (forms, tables, charts, AI SDK, …):
+
+```bash
+npm install lucide-react shiki streamdown
 ```

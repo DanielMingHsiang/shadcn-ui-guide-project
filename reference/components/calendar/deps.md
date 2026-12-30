@@ -16,15 +16,19 @@ PowerShell: `$env:REGISTRY_URL="http://127.0.0.1:4319/r"; npx shadcn add ...`
 
 Copy these files into the same paths in the target project (do not overwrite existing files without diffing):
 
-- `components/ui/button.tsx`
 - `components/ui/calendar.tsx`
-- `components/ui/card.tsx`
-- `components/ui/field.tsx`
-- `components/ui/input-group.tsx`
-- `registry/_support/components/language-selector.tsx`
+- `components/ui/button.tsx`
 
 Then install npm packages from the internal mirror:
 
 ```bash
-npm install @base-ui/react @daypicker/persian class-variance-authority cn date-fns lucide-react react-day-picker
+npm install @base-ui/react class-variance-authority cn lucide-react react-day-picker
+```
+
+## Used only by the official demos
+
+Install these too if you reuse the demo code (forms, tables, charts, AI SDK, …):
+
+```bash
+npm install @daypicker/persian date-fns
 ```
