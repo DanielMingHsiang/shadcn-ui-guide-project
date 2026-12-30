@@ -4,4 +4,12 @@ node_modules/
 .turbo/
 coverage/
 pnpm-lock.yaml
-.pnpm-store/
+.pnpm-store/registry/
+reference/**/*.official.md
+reference/changelog/
+reference/official-skills/
+.claude/skills/shadcn/
+public/r/
+registry.json
+components/ui/
+templates/**/node_modules/
