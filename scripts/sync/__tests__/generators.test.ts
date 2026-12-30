@@ -27,15 +27,24 @@ describe("item files", () => {
     expect(md).toContain("`registry/blocks/preview/`")
   })
   it("deps.md lists files, packages, registry install", () => {
-    const md = renderDepsMd(item, [], new Set(["dialog", "button"]))
+    const deps = { files: ["components/ui/dialog.tsx", "components/ui/button.tsx"], packages: ["@base-ui/react", "lucide-react"], demoPackages: [] }
+    const md = renderDepsMd(item, deps, new Set(["dialog", "button"]))
     expect(md).toContain("node <REF_ROOT>/scripts/registry-serve.mjs")
     expect(md).toContain("REGISTRY_URL=http://127.0.0.1:4319/r npx shadcn add http://127.0.0.1:4319/r/dialog.json")
-    const composite = renderDepsMd({ ...item, name: "data-table", uiFiles: ["components/ui/table.tsx", "components/ui/button.tsx"] }, [], new Set(["table", "button"]))
-    expect(composite).toContain("npx shadcn add http://127.0.0.1:4319/r/table.json http://127.0.0.1:4319/r/button.json")
-    expect(composite).not.toContain("data-table.json")
     expect(md).toContain("- `components/ui/dialog.tsx`")
+    expect(md).toContain("- `components/ui/button.tsx`")
     expect(md).toContain("npm install @base-ui/react lucide-react")
+    expect(md).not.toContain("Used only by the official demos")
   })
+  it("deps.md for composite items installs the ui items they need and lists demo-only packages separately", () => {
+    const deps = { files: ["components/ui/table.tsx", "components/ui/button.tsx"], packages: ["@base-ui/react"], demoPackages: ["@tanstack/react-table"] }
+    const md = renderDepsMd({ ...item, name: "data-table", uiFiles: deps.files }, deps, new Set(["table", "button"]))
+    expect(md).toContain("npx shadcn add http://127.0.0.1:4319/r/table.json http://127.0.0.1:4319/r/button.json")
+    expect(md).not.toContain("data-table.json")
+    expect(md).toContain("## Used only by the official demos")
+    expect(md).toContain("npm install @tanstack/react-table")
+  })
+
 })
 
 describe("indexes", () => {

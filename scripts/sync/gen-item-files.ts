@@ -21,11 +21,16 @@ export function renderExamplesMd(item: Item, showcasePath: string | null, blocks
   return out.join("\n")
 }
 
-export function renderDepsMd(item: Item, hooksLib: string[], registryNames: Set<string>): string {
-  const targets = registryNames.has(item.name) && item.kind !== "ai-element"
-    ? [item.name]
-    : item.uiFiles.map((f) => f.replace(/^components\/ui\//, "").replace(/\.tsx$/, "")).filter((n) => registryNames.has(n))
-  return [
+export interface ItemDeps {
+  files: string[]        // everything to copy: the item's ui files + transitive components/ui, hooks, lib
+  packages: string[]     // npm packages those files import
+  demoPackages: string[] // extra npm packages used only by the official demos (e.g. @tanstack/react-table)
+}
+
+export function renderDepsMd(item: Item, deps: ItemDeps, registryNames: Set<string>): string {
+  const own = deps.files.filter((f) => f.startsWith("components/ui/")).map((f) => f.replace(/^components\/ui\//, "").replace(/\.tsx$/, ""))
+  const targets = registryNames.has(item.name) && item.kind !== "ai-element" ? [item.name] : own.filter((n) => registryNames.has(n))
+  const out = [
     `# ${item.title} — Dependencies (generated)`,
     "",
     "## Install offline from the local registry (preferred)",
@@ -46,12 +51,16 @@ export function renderDepsMd(item: Item, hooksLib: string[], registryNames: Set<
     "",
     "Copy these files into the same paths in the target project (do not overwrite existing files without diffing):",
     "",
-    ...[...item.uiFiles, ...hooksLib].map((f) => `- \`${f}\``),
+    ...deps.files.map((f) => `- \`${f}\``),
     "",
     "Then install npm packages from the internal mirror:",
     "",
     "```bash",
-    `npm install ${item.npmDeps.join(" ")}`,
+    deps.packages.length ? `npm install ${deps.packages.join(" ")}` : "# no npm packages beyond react",
     "```",
-  ].join("\n")
+  ]
+  if (deps.demoPackages.length) {
+    out.push("", "## Used only by the official demos", "", "Install these too if you reuse the demo code (forms, tables, charts, AI SDK, …):", "", "```bash", `npm install ${deps.demoPackages.join(" ")}`, "```")
+  }
+  return out.join("\n")
 }

@@ -13,7 +13,7 @@ import { pinExactVersions } from "../lib/pin-versions"
 import { genRegistry, mirrorRegistryAssets } from "./gen-registry"
 import { referencedPublicAssets } from "./public-assets"
 import { extractApi, renderApiMd } from "./gen-api"
-import { renderExamplesMd, renderDepsMd } from "./gen-item-files"
+import { renderExamplesMd, renderDepsMd, type ItemDeps } from "./gen-item-files"
 import { renderIndexMd, renderLlmsTxt, renderDemoMap } from "./gen-indexes"
 import { renderTokensMd, renderVersionsMd } from "./gen-manifest"
 import { renderReport } from "./report"
@@ -143,13 +143,13 @@ async function main() {
   if (specs.length) console.log(`installing on upstream lines: ${specs.join(" ")}`)
   installPackages(specs)
   pinExactVersions() // shadcn add / npm may have written caret ranges
-  // Local closure: everything an item's ui files AND demos pull in via @/hooks, @/lib, @/registry/_support (transitively, .ts or .tsx).
-  const resolveLocal = (spec: string): string | null => {
-    const m = spec.match(/^@\/((?:hooks|lib|registry\/_support)\/.+)$/)
+  // Closures over local imports (transitive, .ts/.tsx/index).
+  const resolveUnder = (re: RegExp) => (spec: string): string | null => {
+    const m = spec.match(re)
     if (!m) return null
     return ["", ".ts", ".tsx", "/index.ts", "/index.tsx"].map((x) => m[1] + x).find((c) => fs.existsSync(fromRoot(c)) && fs.statSync(fromRoot(c)).isFile()) ?? null
   }
-  const closure = (start: string[]): string[] => {
+  const closure = (start: string[], resolve: (spec: string) => string | null): string[] => {
     const seen = new Set<string>()
     const stack = [...start]
     while (stack.length) {
@@ -157,14 +157,29 @@ async function main() {
       if (seen.has(f) || !fs.existsSync(fromRoot(f))) continue
       seen.add(f)
       for (const spec of importSpecifiers(readText(fromRoot(f)))) {
-        const local = resolveLocal(spec)
+        const local = resolve(spec)
         if (local) stack.push(local)
       }
     }
     return [...seen].sort(cmp)
   }
-  const itemClosure = new Map(items.map((it) => [itemKey(it), closure([...it.uiFiles, ...it.demos.filter((d) => d.path).map((d) => d.path)])]))
-  for (const it of items) it.npmDeps = scanPackages(itemClosure.get(itemKey(it))!.map((f) => fromRoot(f))).filter((p) => p !== "react" && p !== "react-dom")
+  // What a project must copy: the item's own ui file (or, for composite items, the ui files its demos use)
+  // plus everything those import from components/ui, hooks, lib — the same content as the registry item.
+  const installable = resolveUnder(/^@\/((?:components\/ui|hooks|lib)\/.+)$/)
+  // Everything the official demos touch (adds site support files and demo-only packages).
+  const demoReach = resolveUnder(/^@\/((?:components\/ui|hooks|lib|registry\/_support)\/.+)$/)
+  const noReact = (p: string) => p !== "react" && p !== "react-dom" && p !== "next"
+  const itemDeps = new Map<string, ItemDeps>()
+  for (const it of items) {
+    const ownFile = `components/ui/${it.name}.tsx`
+    const start = it.kind !== "ai-element" && fs.existsSync(fromRoot(ownFile)) ? [ownFile] : it.uiFiles
+    const files = closure(start, installable)
+    const packages = scanPackages(files.map((f) => fromRoot(f))).filter(noReact)
+    const demoFiles = closure([...files, ...it.demos.filter((d) => d.path).map((d) => d.path)], demoReach)
+    const demoPackages = scanPackages(demoFiles.map((f) => fromRoot(f))).filter((p) => noReact(p) && !packages.includes(p))
+    itemDeps.set(itemKey(it), { files: [...start, ...files.filter((f) => !start.includes(f))], packages, demoPackages })
+    it.npmDeps = packages
+  }
 
   // 8. per-item files
   const allUi = listFiles(fromRoot("components/ui"))
@@ -174,9 +189,7 @@ async function main() {
     const apiFiles = own.length ? own : it.uiFiles
     writeText(fromRoot(dir, "api.md"), renderApiMd(it.name, apiFiles.map((f) => extractApi(fromRoot(f), allUi))))
     if (it.kind !== "ui-only") writeText(fromRoot(dir, "examples.md"), renderExamplesMd(it, it.showcase, it.blocks))
-    // Files to copy besides ui files: hooks, lib, and support files reached from the item's ui files and demos.
-    const hooksLib = itemClosure.get(itemKey(it))!.filter((p) => /^(hooks|lib|registry\/_support)\//.test(p))
-    writeText(fromRoot(dir, "deps.md"), renderDepsMd(it, hooksLib, new Set(uiInstalled)))
+    writeText(fromRoot(dir, "deps.md"), renderDepsMd(it, itemDeps.get(itemKey(it))!, new Set(uiInstalled)))
   }
 
   // 9. tokens, versions

@@ -1,4 +1,17 @@
 {
+  "alert-dialog": {
+    "reference/components/alert-dialog/docs.official.md": "a21189a3128cb5b3351408b990fc262c1a8ac8a3f7ee9d49dcc02df40ad7b6ba",
+    "reference/components/alert-dialog/api.md": "0010e707303f05b02e9ec63fdb0c049fd7643d33105d9e65cccfc996b2a85336",
+    "registry/examples/alert-dialog-demo.tsx": "03c7f4e9e6f0513cfe43b03d2cee185b4acf3d315638f8469a8ba1f2afba208e",
+    "registry/examples/alert-dialog-basic.tsx": "49c24fa79e0ce9e4fafbbb0489213f196fa7125a2f49bf40b26006af948e01d4",
+    "registry/examples/alert-dialog-small.tsx": "5d1ed50d62ab43c1dcd9d4f3c7f776fbc45b49c0b3eedb0eef65632517132220",
+    "registry/examples/alert-dialog-media.tsx": "9cb713832ff3798bd031ad7fe20b2c0c5d9123f90c8bda003c9933b3c89b7672",
+    "registry/examples/alert-dialog-small-media.tsx": "e43826f049651b0d45f26f420867103a82c2fec868f8b25717961636008a69c1",
+    "registry/examples/alert-dialog-destructive.tsx": "7d89d546906b88ba4581d30321f3370afdae40f130b6c1de47922fc36d5f691b",
+    "registry/examples/alert-dialog-rtl.tsx": "890ca5cc40a3378d3a9b733494fb0618a5f2666ff81e94fac8b65f20fec69368",
+    "components/ui/alert-dialog.tsx": "d39348ea094dea9b83ecf1baac1cd0ef98b73944bcca1e592da04fd30f452787",
+    "components/ui/button.tsx": "313353436d0fcc8e44ab470adb614b9fd013d28626f624328ea0d66d41a6c81b"
+  },
   "checkbox": {
     "reference/components/checkbox/docs.official.md": "f0ccd3cfa5a2c05b8f6ea0e6419e25d82ac98fd7d9bbd99cf29e9591080d4049",
     "reference/components/checkbox/api.md": "3526cef3a845dca7f6a8f6e388f326c1a27c4a59b90632526ab93a80ae860e90",
@@ -15,6 +28,22 @@
     "components/ui/label.tsx": "b3b7b21d2877838fc73713df48a47248392de04a3b3fafa8961369f33ab14530",
     "components/ui/table.tsx": "749b0501e97591f8d7c9ef81366d636e4b47857a15a28e6cf3b87841232e74bf"
   },
+  "context-menu": {
+    "reference/components/context-menu/docs.official.md": "bb416ada0129322c230ed797c05079b0a11ddbe16d255f2eb4085ba6b9e42a6f",
+    "reference/components/context-menu/api.md": "5a34375a82162a87be86f958ae73f83ae33d4cca5df2e04ab62ac4f48e3d168c",
+    "registry/examples/context-menu-demo.tsx": "a2ffafdd8c483aea21760e73d918b836f459b2592f5150c3eb9b66d6b0c4e590",
+    "registry/examples/context-menu-basic.tsx": "772252d3e7ee8d873fe43cf7c0b0e5ffa9d03677f69a40be511a40c1157d6cd4",
+    "registry/examples/context-menu-submenu.tsx": "99fb2e0001c461fe45834004bd0621684328ef4d9ec2b7bd56cb16e57155da5d",
+    "registry/examples/context-menu-shortcuts.tsx": "d735c6d0037edf20715c18d73cbc0096ff930e1afbbd58b08cd0a2e3ae194a21",
+    "registry/examples/context-menu-groups.tsx": "605536dbf8b28a339dc6d32e6614192f0f053629cc677aa705872a5689eec160",
+    "registry/examples/context-menu-icons.tsx": "b05c5c79e67a36dc5710643f04193e9e1f0f3518794c74a0a64dce2ec788fb20",
+    "registry/examples/context-menu-checkboxes.tsx": "f1831a82d22f8af4a4feb379c6c57d59b5a557c1f0d74f8efa4937577ca53adc",
+    "registry/examples/context-menu-radio.tsx": "ece37cff1c63049113b88c4457dd9c2ab802083818618d31fad83435997d759b",
+    "registry/examples/context-menu-destructive.tsx": "d7788557e81f6afe0f6392c962f51e6009ecd7dece8dcfe7fb81e69dd85e7d1f",
+    "registry/examples/context-menu-sides.tsx": "9b77ed41a129c21cd6400ab7f79977700eeee069cc017cde49e60dc2e4bd7af4",
+    "registry/examples/context-menu-rtl.tsx": "97406f7a21095d20ad6ba8ecd828cf36d973df9566b527be34f8495ad5c9f5c8",
+    "components/ui/context-menu.tsx": "e21f114b58310cb4d14e24932d228923ad2dfaea39587659236728d59a8fe548"
+  },
   "dialog": {
     "reference/components/dialog/docs.official.md": "8f3bed6d6827ddbe4792f5531e2b2e0c2f4abdee497035ab797721a850c359c1",
     "reference/components/dialog/api.md": "d9cfa31257b3748da8e02818a48ca371abb959df4540a2cc7e1f500818d6ef8b",
@@ -29,6 +58,46 @@
     "components/ui/field.tsx": "8e54d2838051eeb741f6925863b690c98928b25bbb26f3cd26a5b75121d06acb",
     "components/ui/input.tsx": "dab990dfefa0ba78854ab6602ad074270dba9d7d1262184d9bfbb62bd990903b",
     "components/ui/label.tsx": "b3b7b21d2877838fc73713df48a47248392de04a3b3fafa8961369f33ab14530"
+  },
+  "drawer": {
+    "reference/components/drawer/docs.official.md": "5d261b67296766cdc2a8ed53851981c590000c084b675a97d09c702f736fd734",
+    "reference/components/drawer/api.md": "63aa04ba92247b43ddb487df10d53508ab4e29a67206375c1f8e1f9d4bc81d07",
+    "registry/examples/drawer-demo.tsx": "d57c1e352ce719804e9d1748d802c0676a9c1fa4d6a4188c2ac3a8fbec1bfc65",
+    "registry/examples/drawer-sides.tsx": "5cb638117b5a82a70fa3c03ecfc0b5f45a34d4e626a5d582eba77fb6fac352ef",
+    "registry/examples/drawer-swipe-handle.tsx": "edb8273573f138fd8f52e5529012c34de9fec00ad2824517388785a91a22273a",
+    "registry/examples/drawer-nested.tsx": "8a935a83516572e7d9cbd0fb2e3c4fee6afd432e269147987cd3b64bdac211cd",
+    "registry/examples/drawer-non-modal.tsx": "c3de77bac8ac977e6f656a1ae7da6d30c7693a469beb18cbf8a4ccca747f4b1f",
+    "registry/examples/drawer-snap-points.tsx": "7e81f017449d3d56883dee9d7ecb6a7ac6c4c1658678a5803a08129f5d7a0764",
+    "registry/examples/drawer-dialog.tsx": "35f16aece515ba1a729a0e09583a8060ef84ea6063a6739aab26c12f1a66c012",
+    "registry/examples/drawer-rtl.tsx": "28ee4bfc4c2082b1e34482b4c5592e184901295a28599569fadf367c62379199",
+    "components/ui/badge.tsx": "d9fb280e266119c4b62a4c518e63152de27b094c68d3e5f8929d05bfb0c1bc6c",
+    "components/ui/button.tsx": "313353436d0fcc8e44ab470adb614b9fd013d28626f624328ea0d66d41a6c81b",
+    "components/ui/dialog.tsx": "7e96b921d921ee9fb7c53e9372b17e775d087be9788ce1d51cbcdbab2b0d4ba5",
+    "components/ui/drawer.tsx": "40ebfe5567a498da849addbfb1e966fd147c0b7503523fb1c3ebad9df077a02d",
+    "components/ui/field.tsx": "8e54d2838051eeb741f6925863b690c98928b25bbb26f3cd26a5b75121d06acb",
+    "components/ui/input.tsx": "dab990dfefa0ba78854ab6602ad074270dba9d7d1262184d9bfbb62bd990903b",
+    "components/ui/label.tsx": "b3b7b21d2877838fc73713df48a47248392de04a3b3fafa8961369f33ab14530",
+    "components/ui/radio-group.tsx": "f779542f2370b82fcbb91278fb94f7ad4af59d0f36512633492604b27da48e8d"
+  },
+  "dropdown-menu": {
+    "reference/components/dropdown-menu/docs.official.md": "9e2d3074666cf6e2054c8ee72c61242ff6950cfcd1ede9e45c6eb4040045ecd0",
+    "reference/components/dropdown-menu/api.md": "90e182e9d60465959db51ce0fce04ffb291bfefcc8536a80d4e806fea819ee10",
+    "registry/examples/dropdown-menu-demo.tsx": "7c48d6237bbaabb33520bed4c34046dd60ac8aa8b49133c5236a37e050714202",
+    "registry/examples/dropdown-menu-basic.tsx": "fad60b7156373a2586796c1a27e73838f20ebb761e7df3380467bf77ca5c4523",
+    "registry/examples/dropdown-menu-submenu.tsx": "18d415a3b88d2b1d334003e5960049ef9c20092b2866821ff42b9ac8943e3803",
+    "registry/examples/dropdown-menu-shortcuts.tsx": "06d70511ddacbb39b9564095b5c9d1f317be8316e34da63c82f961c118aa96ab",
+    "registry/examples/dropdown-menu-icons.tsx": "cd15cc76a1f917ccf0844fdef07b1c2e63310431ac7678d980822424f7145315",
+    "registry/examples/dropdown-menu-checkboxes.tsx": "69239682918d9388005ee3e4f2bd41c7051c0fd68a2585555df4bab8a1545046",
+    "registry/examples/dropdown-menu-checkboxes-icons.tsx": "685df60931e79eec5fa3197d67910644cd8be4e0ccce4c3a8138f921c26a8a54",
+    "registry/examples/dropdown-menu-radio-group.tsx": "a425bf98fa9091bcddd5a8329c9292c59b950cdca2b729ef6f62c31d219c4e0a",
+    "registry/examples/dropdown-menu-radio-icons.tsx": "3bbd5f521f9cd32a45ee8ce51c191c7b38569eb275c5ad37c6a16655c7b54f68",
+    "registry/examples/dropdown-menu-destructive.tsx": "b15947cc927b9ecbadabe6e34fced2f640968d3a1f6570a9d70e65c4579e3954",
+    "registry/examples/dropdown-menu-avatar.tsx": "90d4bcbcf57f0051b8d72cb3628b9c76c2bccc3cc148871f707fe8345833f9d9",
+    "registry/examples/dropdown-menu-complex.tsx": "57b69a5f0286fb8d93307f00bea38e34d914aa206d82d98eb9e0e8152ea68e49",
+    "registry/examples/dropdown-menu-rtl.tsx": "81bf3088e2a268fc589e6646893ae5d5bde7fd8b9f1a7953105278473ffc86bb",
+    "components/ui/avatar.tsx": "bff76087ea9af25c6aa5a5306088dc66e62204a126752c38561736acff00717f",
+    "components/ui/button.tsx": "313353436d0fcc8e44ab470adb614b9fd013d28626f624328ea0d66d41a6c81b",
+    "components/ui/dropdown-menu.tsx": "ffd69006ed9c79e16ffefffbf8a9ebbf1c34ca38f40cb9939c946a71943127d7"
   },
   "field": {
     "reference/components/field/docs.official.md": "077b91ca7b15019d1765a519fdeed668edf11ae3a16518c2fa2cddc0d9d6ac12",
@@ -55,6 +124,16 @@
     "components/ui/slider.tsx": "1fd32ee03ddaa382aabccce0bd88669aa8f91e4fe487622a68745d2ed1d5f5b9",
     "components/ui/switch.tsx": "d232e2ffcfa122c59099872bcb8395eaad36d42fa9d2e0e40382ad19994065e2",
     "components/ui/textarea.tsx": "82601c91ffc6c727d924162c78d7cb853114bcced4e2eb922a68ca12d4239c0f"
+  },
+  "hover-card": {
+    "reference/components/hover-card/docs.official.md": "2d3faff1ffa476d0c49b706675415dd2be02d2fb1a4fd5562e6ca2dbd6bdf8c7",
+    "reference/components/hover-card/api.md": "26ab16a99733c94faece80a3813585fb474f8d99c4503f77323d8ea6b73a1a79",
+    "registry/examples/hover-card-demo.tsx": "aa77b561121d1ecdabd32b65bfe62f44f749b79f68130d9c00ba416645ec763d",
+    "registry/examples/hover-card-sides.tsx": "c079baaa5491018d15a88a14d911cd2859dabd4e60202cbe239a2a38b3638e1f",
+    "registry/examples/hover-card-rtl.tsx": "7aa95e02aa55b25310aecc9ef87002ed9960320206ade0e990738631725ef481",
+    "components/ui/avatar.tsx": "bff76087ea9af25c6aa5a5306088dc66e62204a126752c38561736acff00717f",
+    "components/ui/button.tsx": "313353436d0fcc8e44ab470adb614b9fd013d28626f624328ea0d66d41a6c81b",
+    "components/ui/hover-card.tsx": "dbac09bf55d501e4f22e52dffe298f009b8cce8f1539902b3104a5c029163d0c"
   },
   "input": {
     "reference/components/input/docs.official.md": "743bfee907b00488c01d7356ddc73f47e782f1f52ae0522ea22ce1966e80e083",
@@ -141,6 +220,31 @@
     "components/ui/field.tsx": "8e54d2838051eeb741f6925863b690c98928b25bbb26f3cd26a5b75121d06acb",
     "components/ui/input-otp.tsx": "bde6c6132e01a75f3dcb890028304cd9929e85a5d6ec81150fa30d2206fb190d"
   },
+  "menubar": {
+    "reference/components/menubar/docs.official.md": "84567fa5f26e558204c99e8a2a7610ce156943d202d929e88b5b6a93ba2446ad",
+    "reference/components/menubar/api.md": "f8d7bc14e9b9b28079ae597af687be52f0013be4b2557513411ff27f585bc8b9",
+    "registry/examples/menubar-demo.tsx": "89a26b60024b74d60717d2dcc1534ef64b0ad63ae62910fefa7c06dcc884ac41",
+    "registry/examples/menubar-checkbox.tsx": "c96c403560fe326a7cafa0c3b6e0b6500e26857104ef21ebea84a6d5567a9a33",
+    "registry/examples/menubar-radio.tsx": "486e42eb68856f40e2b64fb2951b5e89ad55d19347b0b67576fce32ba00b82ce",
+    "registry/examples/menubar-submenu.tsx": "b271d4e55927377d27960401bd187ac355a7788cec484cdf3ba08d71cee2a2a9",
+    "registry/examples/menubar-icons.tsx": "58e40a06ff5bc1c139cc981892724e9476ce7981d29fecb9a5932724f09930f7",
+    "registry/examples/menubar-rtl.tsx": "fb30abb13c78a2f3b873df7ba0993874b74b217f58722c0bcdb3453b1f426adc",
+    "components/ui/menubar.tsx": "e3f170bf9e9bc3dfce956f6f21213650779952fd7b9f586ce2068f6439654117"
+  },
+  "popover": {
+    "reference/components/popover/docs.official.md": "09215deb18ab66e3ce78cac01d682f6d1cb82b324141e9b1cd505361e1d51f4d",
+    "reference/components/popover/api.md": "139b473089a0b3aeb864c0d71d4455c9861ffde6468eeefce3490408a6b9f672",
+    "registry/examples/popover-demo.tsx": "22f7fd3e92ae49a698942278082c9aeb89acb87e2fcecd252b10966c595b1689",
+    "registry/examples/popover-basic.tsx": "a5ab74b5f28ed2cdae8738c8c1073f37cd6e71af52a1751cb3cf83cf4b4d003b",
+    "registry/examples/popover-alignments.tsx": "d510895e8f1d8664ecb2b20c4bb95f74970a826a2e8ab1f81023066ce220427c",
+    "registry/examples/popover-form.tsx": "db2dd782334d528c9517b2ad27756493c0daf66632ce2bb9db918b63d43fdda3",
+    "registry/examples/popover-rtl.tsx": "9a7e88b816ac3b155046832fd69131a14ea183a6476efb2f47a066427139b687",
+    "components/ui/button.tsx": "313353436d0fcc8e44ab470adb614b9fd013d28626f624328ea0d66d41a6c81b",
+    "components/ui/field.tsx": "8e54d2838051eeb741f6925863b690c98928b25bbb26f3cd26a5b75121d06acb",
+    "components/ui/input.tsx": "dab990dfefa0ba78854ab6602ad074270dba9d7d1262184d9bfbb62bd990903b",
+    "components/ui/label.tsx": "b3b7b21d2877838fc73713df48a47248392de04a3b3fafa8961369f33ab14530",
+    "components/ui/popover.tsx": "b6bc5045e7b67414816f813788b5f699d0cc5e4a23debe76c89a6ddb68079c26"
+  },
   "radio-group": {
     "reference/components/radio-group/docs.official.md": "99b09d051a9b965b11c335f2530be1fa621620f513a141b4896aaca686987b47",
     "reference/components/radio-group/api.md": "9ef9ed534e5ee90a631e0a2d3827b77cf17c136bab4912f06eb824f983027509",
@@ -154,6 +258,18 @@
     "components/ui/field.tsx": "8e54d2838051eeb741f6925863b690c98928b25bbb26f3cd26a5b75121d06acb",
     "components/ui/label.tsx": "b3b7b21d2877838fc73713df48a47248392de04a3b3fafa8961369f33ab14530",
     "components/ui/radio-group.tsx": "f779542f2370b82fcbb91278fb94f7ad4af59d0f36512633492604b27da48e8d"
+  },
+  "sheet": {
+    "reference/components/sheet/docs.official.md": "45c78d772270efc144f441491a83d57b6029d1919dd6e9c6d78b0e5a7fcf34d3",
+    "reference/components/sheet/api.md": "fa3e66ca89b6fcb2f36d50ea902a5da2ce60ccdbd7ac9640bd4eb735058ce832",
+    "registry/examples/sheet-demo.tsx": "e01e01b7691e8d3e29c44a265f193af0dc108d52d34f5b1194e7e6f2c7c7ba41",
+    "registry/examples/sheet-side.tsx": "4997c12616ffb10aedcad4950ab37dfa1603a497d613b96fc1f8d2126fc0640c",
+    "registry/examples/sheet-no-close-button.tsx": "0d7a1263517812a46b325f7918fe3ab0a2b32e683dbaaf372905e4bd44577c76",
+    "registry/examples/sheet-rtl.tsx": "baaa5c6fdaaa46b2a1f4eb1b5d1aa9410f65e4417801ac2f711c85672f36a4e9",
+    "components/ui/button.tsx": "313353436d0fcc8e44ab470adb614b9fd013d28626f624328ea0d66d41a6c81b",
+    "components/ui/input.tsx": "dab990dfefa0ba78854ab6602ad074270dba9d7d1262184d9bfbb62bd990903b",
+    "components/ui/label.tsx": "b3b7b21d2877838fc73713df48a47248392de04a3b3fafa8961369f33ab14530",
+    "components/ui/sheet.tsx": "67ed95ab6bb4f61cdcee2cf2811a80b40a7e11adfec5d35eb71707b51f753598"
   },
   "slider": {
     "reference/components/slider/docs.official.md": "c822876361a01f5f135c5160b0320ce5e0d2fa713f97779ff4c76db46dbb4369",
@@ -194,5 +310,17 @@
     "components/ui/button.tsx": "313353436d0fcc8e44ab470adb614b9fd013d28626f624328ea0d66d41a6c81b",
     "components/ui/field.tsx": "8e54d2838051eeb741f6925863b690c98928b25bbb26f3cd26a5b75121d06acb",
     "components/ui/textarea.tsx": "82601c91ffc6c727d924162c78d7cb853114bcced4e2eb922a68ca12d4239c0f"
+  },
+  "tooltip": {
+    "reference/components/tooltip/docs.official.md": "4fbb14ed4e5feb59a62981a844d1a8043f7bbb3341d13b34151392332e45521d",
+    "reference/components/tooltip/api.md": "4df97c5a9ad96a0088c0f20b3a04f1f21dcdaca1941b2b8bb9cb833a9dc97b93",
+    "registry/examples/tooltip-demo.tsx": "527e4db450d66c9f27864ab47e775f69e7654be9cac1aadb4fbd05ae9b73cb5a",
+    "registry/examples/tooltip-sides.tsx": "352c07f5f22f72b4aeb4736a3b618b0179a8326aa03b1879d3349ab5dfa55ed6",
+    "registry/examples/tooltip-keyboard.tsx": "ef554e4b5ddf112fe4ebe1a9f1a183a5a4bc369f05baad160606a78f2c13edff",
+    "registry/examples/tooltip-disabled.tsx": "8d5546be4ebaf747596478550d487e3d9910363851c8d7541783ac0138fbb302",
+    "registry/examples/tooltip-rtl.tsx": "bf161fdda2291998fdb30925adbfca261ae52fa3d54d4661f661150f0b53b3b9",
+    "components/ui/button.tsx": "313353436d0fcc8e44ab470adb614b9fd013d28626f624328ea0d66d41a6c81b",
+    "components/ui/kbd.tsx": "d17724eb15923ea4f0432cd1cf22538addb14a386f4f9326661efcce7f97e33b",
+    "components/ui/tooltip.tsx": "f83d5f511812573f4ac98b866d397a46fda0f27eeb0af0ea89af01969eefbc5a"
   }
 }
