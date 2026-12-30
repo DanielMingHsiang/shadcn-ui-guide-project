@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { buildRegistryJson, REGISTRY_PORT } from "../gen-registry"
+import { buildRegistryJson, MIRRORED_FILES, REGISTRY_PORT } from "../gen-registry"
 import type { Manifest } from "../types"
 
 // Spike (Task 16 Step 1, shadcn 4.24.1, Windows): relative registryDependencies resolve against the
@@ -61,5 +61,8 @@ describe("buildRegistryJson (self-contained items)", () => {
   })
   it("uses a port that does not collide with common npm mirrors (Verdaccio 4873)", () => {
     expect(REGISTRY_PORT).not.toBe(4873)
+  })
+  it("mirrors every upstream file the offline CLI reads from REGISTRY_URL (add + info)", () => {
+    expect(MIRRORED_FILES).toEqual(expect.arrayContaining(["index.json", "colors/neutral.json"]))
   })
 })

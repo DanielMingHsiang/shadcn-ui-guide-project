@@ -5,7 +5,7 @@
 //   1. items are self-contained (all needed files inlined, no registryDependencies),
 //   2. `node scripts/registry-serve.mjs` serves public/ on http://127.0.0.1:<REGISTRY_PORT>,
 //   3. REGISTRY_URL=http://127.0.0.1:<port>/r npx shadcn add http://127.0.0.1:<port>/r/<item>.json
-//   colors/*.json are mirrored into public/r/colors during sync (connected machine).
+//   colors/*.json and index.json (read by `shadcn info`) are mirrored into public/r during sync.
 import { execFileSync } from "node:child_process"
 import fs from "node:fs"
 import { fromRoot, listFiles, readText, rel, repoRoot, writeText } from "../lib/paths"
@@ -15,6 +15,8 @@ import type { Manifest } from "./types"
 
 export const REGISTRY_PORT = 4319
 export const BASE_COLORS = ["neutral", "stone", "zinc", "gray", "slate"]
+/** Upstream files the CLI fetches from REGISTRY_URL: colors (add) and index.json (info, used by the shadcn skill). */
+export const MIRRORED_FILES = ["index.json", ...BASE_COLORS.map((c) => `colors/${c}.json`)]
 
 interface RegistryFile { path: string; type: string; target?: string }
 interface RegistryItem { name: string; type: string; dependencies: string[]; registryDependencies: string[]; files: RegistryFile[] }
@@ -109,11 +111,11 @@ export function genRegistry(m: Manifest, uiNames: string[]): void {
 /** Mirror the upstream files `shadcn add` fetches from REGISTRY_URL (connected machine only). */
 export async function mirrorRegistryAssets(): Promise<string[]> {
   const got: string[] = []
-  for (const c of BASE_COLORS) {
-    const res = await fetch(`https://ui.shadcn.com/r/colors/${c}.json`)
+  for (const f of MIRRORED_FILES) {
+    const res = await fetch(`https://ui.shadcn.com/r/${f}`)
     if (!res.ok) continue
-    writeText(fromRoot("public", "r", "colors", `${c}.json`), JSON.stringify(await res.json(), null, 2))
-    got.push(`public/r/colors/${c}.json`)
+    writeText(fromRoot("public", "r", ...f.split("/")), JSON.stringify(await res.json(), null, 2))
+    got.push(`public/r/${f}`)
   }
   return got
 }
