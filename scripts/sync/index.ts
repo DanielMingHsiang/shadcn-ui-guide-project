@@ -10,6 +10,7 @@ import { convertDocs } from "./docs"
 import { parseUiItemNames, installUi, reconcileUi } from "./ui-install"
 import { scanPackages, missingPackages, installPackages, importSpecifiers } from "./deps-scan"
 import { pinExactVersions } from "../lib/pin-versions"
+import { genRegistry, mirrorRegistryAssets } from "./gen-registry"
 import { extractApi, renderApiMd } from "./gen-api"
 import { renderExamplesMd, renderDepsMd } from "./gen-item-files"
 import { renderIndexMd, renderLlmsTxt, renderDemoMap } from "./gen-indexes"
@@ -49,7 +50,7 @@ function copyTree(src: string, dest: string) {
   }
 }
 
-function main() {
+async function main() {
   const root = repoRoot()
   const prev: Manifest | null = fs.existsSync(fromRoot("reference/manifest.json")) ? JSON.parse(readText(fromRoot("reference/manifest.json"))) : null
   const only = arg("only")?.split(",")
@@ -182,7 +183,11 @@ function main() {
   writeText(fromRoot("reference/blocks/INDEX.md"), ["# Blocks (generated)", "", ...blocks.map((b) => `- \`registry/blocks/${b.name}/\` — uses ${b.registryDependencies.join(", ")}`)].join("\n"))
   writeText(fromRoot("reference/charts/INDEX.md"), ["# Charts (generated, adapted from new-york-v4)", "", ...imp.chartNames.map((c) => `- \`registry/charts/${c}.tsx\``)].join("\n"))
 
-  // 12. local registry: enabled in Task 16
+  // 12. local registry (self-contained items + mirrored colors; see gen-registry.ts header)
+  const manifestBlocks = blocks.map((b) => ({ name: b.name, files: imp.files.filter((f) => f.startsWith(`registry/blocks/${b.name}/`)), registryDependencies: b.registryDependencies }))
+  genRegistry({ blocks: manifestBlocks } as unknown as Manifest, uiInstalled)
+  const mirrored = await mirrorRegistryAssets()
+  if (!mirrored.length) throw new Error("could not mirror registry colors from ui.shadcn.com (sync needs network)")
 
   // 13–15. manifest + report
   writeText(fromRoot("reference/LICENSE-shadcn.md"), readText(path.join(up.dir, "LICENSE.md")))
@@ -191,6 +196,8 @@ function main() {
     ...listFiles(fromRoot("reference"), (f) => GENERATED_FILE.test(f) || /reference[\\/](changelog|blocks|charts|official-skills)[\\/]/.test(f)),
     fromRoot("reference/INDEX.md"), fromRoot("reference/llms.txt"), fromRoot("reference/VERSIONS.md"), fromRoot("reference/theming/tokens.md"),
     ...allUi,
+    ...listFiles(fromRoot("public", "r")),
+    fromRoot("registry.json"),
   ]
   const hashes = Object.fromEntries(generated.map((f) => [rel(f), sha256(readText(f))]).sort(([a], [b]) => cmp(a, b)))
   const commitDate = execFileSync("git", ["log", "-1", "--format=%cs"], { cwd: up.dir, encoding: "utf8" }).trim()
@@ -200,7 +207,7 @@ function main() {
     upstream: { repo: UPSTREAM_REPO, commit: up.commit },
     cli: versions.shadcn,
     items,
-    blocks: blocks.map((b) => ({ name: b.name, files: imp.files.filter((f) => f.startsWith(`registry/blocks/${b.name}/`)), registryDependencies: b.registryDependencies })),
+    blocks: manifestBlocks,
     charts: imp.chartNames.map((c) => ({ name: c, path: `registry/charts/${c}.tsx`, adapted: true as const })),
     guides: docs.guides,
     changelog: docs.changelog,
@@ -255,5 +262,8 @@ if (process.argv.includes("--print-hash")) {
   if (!res.rewrittenHashes[target]) throw new Error(`not a generated code path: ${target}`)
   console.log(res.rewrittenHashes[target])
 } else {
-  main()
+  main().catch((e) => {
+    console.error(e)
+    process.exit(1)
+  })
 }

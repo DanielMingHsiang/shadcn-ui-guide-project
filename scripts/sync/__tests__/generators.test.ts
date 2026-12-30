@@ -28,9 +28,10 @@ describe("item files", () => {
   })
   it("deps.md lists files, packages, registry install", () => {
     const md = renderDepsMd(item, [], new Set(["dialog", "button"]))
-    expect(md).toContain("npx shadcn add <REF_ROOT>/public/r/dialog.json")
+    expect(md).toContain("node <REF_ROOT>/scripts/registry-serve.mjs")
+    expect(md).toContain("REGISTRY_URL=http://127.0.0.1:4319/r npx shadcn add http://127.0.0.1:4319/r/dialog.json")
     const composite = renderDepsMd({ ...item, name: "data-table", uiFiles: ["components/ui/table.tsx", "components/ui/button.tsx"] }, [], new Set(["table", "button"]))
-    expect(composite).toContain("npx shadcn add <REF_ROOT>/public/r/table.json <REF_ROOT>/public/r/button.json")
+    expect(composite).toContain("npx shadcn add http://127.0.0.1:4319/r/table.json http://127.0.0.1:4319/r/button.json")
     expect(composite).not.toContain("data-table.json")
     expect(md).toContain("- `components/ui/dialog.tsx`")
     expect(md).toContain("npm install @base-ui/react lucide-react")

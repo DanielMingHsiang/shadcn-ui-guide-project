@@ -2,9 +2,15 @@
 
 ## Install offline from the local registry (preferred)
 
+Start the local registry server from the reference repo (keep it running), then run the add command in the target project.
+Items are self-contained; existing files in the target are skipped, never overwritten (no `--overwrite`).
+
 ```bash
-npx shadcn add <REF_ROOT>/public/r/dialog.json
+node <REF_ROOT>/scripts/registry-serve.mjs
+REGISTRY_URL=http://127.0.0.1:4319/r npx shadcn add http://127.0.0.1:4319/r/dialog.json
 ```
+
+PowerShell: `$env:REGISTRY_URL="http://127.0.0.1:4319/r"; npx shadcn add ...`
 
 ## Manual copy (fallback)
 
