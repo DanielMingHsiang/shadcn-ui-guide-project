@@ -22,7 +22,7 @@ async function freePort(): Promise<number> {
  * The registry server runs as a separate process: execFileSync blocks this process's event loop,
  * so an in-process server could never answer the CLI's requests.
  */
-export async function runStarters(items = ["dialog", "sidebar"]): Promise<void> {
+export async function runStarters(items = ["dialog", "sidebar", "login-03", "sidebar-07"]): Promise<void> {
   const port = await freePort()
   const server = spawn(process.execPath, [fromRoot("scripts", "registry-serve.mjs"), String(port)], { stdio: ["ignore", "pipe", "inherit"] })
   await new Promise<void>((resolve, reject) => {
