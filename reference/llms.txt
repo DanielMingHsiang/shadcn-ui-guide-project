@@ -27,12 +27,12 @@
 - [Context Menu](components/context-menu/docs.official.md): Displays a menu of actions triggered by a right click.
 - [Data Table](components/data-table/docs.official.md): Powerful table and datagrids built using TanStack Table.
 - [Date Picker](components/date-picker/docs.official.md): A date picker component with range and presets.
-- [Dialog](components/dialog/docs.official.md): A window overlaid on either the primary window or another dialog window, rendering the content underneath inert.
+- [Dialog](components/dialog/AI-GUIDE.md): A window overlaid on either the primary window or another dialog window, rendering the content underneath inert.
 - [Direction](components/direction/docs.official.md): A provider component that sets the text direction for your application.
 - [Drawer](components/drawer/docs.official.md): A drawer component for React.
 - [Dropdown Menu](components/dropdown-menu/docs.official.md): Displays a menu to the user — such as a set of actions or functions — triggered by a button.
 - [Empty](components/empty/docs.official.md): Use the Empty component to display an empty state.
-- [Field](components/field/docs.official.md): Combine labels, controls, and help text to compose accessible form fields and grouped inputs.
+- [Field](components/field/AI-GUIDE.md): Combine labels, controls, and help text to compose accessible form fields and grouped inputs.
 - [Hover Card](components/hover-card/docs.official.md): For sighted users to preview content available behind a link.
 - [Input](components/input/docs.official.md): A text input component for forms and user data entry with built-in styling and accessibility features.
 - [Input Group](components/input-group/docs.official.md): Add addons, buttons, and helper content to inputs.

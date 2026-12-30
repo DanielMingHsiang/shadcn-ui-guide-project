@@ -14,4 +14,7 @@ describe("checkGuide", () => {
     const md = full + "\nUse `variant=\"outline\"` and `sizee=\"sm\"`."
     expect(checkGuide(md, "full", new Set(["variant", "size"]))).toEqual(["unknown prop: sizee"])
   })
+  it("ignores env assignments such as REGISTRY_URL= in inline code", () => {
+    expect(checkGuide(full + "\nRun `REGISTRY_URL=http://127.0.0.1:4319/r npx shadcn add …`.", "full", new Set(["variant"]))).toEqual([])
+  })
 })

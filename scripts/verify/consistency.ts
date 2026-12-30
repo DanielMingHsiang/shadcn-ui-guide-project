@@ -12,7 +12,7 @@ export function checkGuide(md: string, tier: "full" | "short", apiProps: Set<str
   const headings = new Set([...md.matchAll(/^## (.+)$/gm)].map((m) => m[1].trim()))
   for (const s of REQUIRED_SECTIONS[tier]) if (!headings.has(s)) problems.push(`missing section: ${s}`)
   if (apiProps.size) {
-    for (const m of md.matchAll(/`(\w+)=/g)) if (!apiProps.has(m[1])) problems.push(`unknown prop: ${m[1]}`)
+    for (const m of md.matchAll(/`([a-z]\w*)=/g)) if (!apiProps.has(m[1])) problems.push(`unknown prop: ${m[1]}`)
   }
   return problems
 }

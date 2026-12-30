@@ -34,12 +34,12 @@ Task-based lookup: [TASKS.md](TASKS.md).
 | [context-menu](components/context-menu/) | component | Displays a menu of actions triggered by a right click. | — |
 | [data-table](components/data-table/) | component | Powerful table and datagrids built using TanStack Table. | — |
 | [date-picker](components/date-picker/) | component | A date picker component with range and presets. | — |
-| [dialog](components/dialog/) | component | A window overlaid on either the primary window or another dialog window, rendering the content underneath inert. | — |
+| [dialog](components/dialog/) | component | A window overlaid on either the primary window or another dialog window, rendering the content underneath inert. | ~2536 |
 | [direction](components/direction/) | component | A provider component that sets the text direction for your application. | — |
 | [drawer](components/drawer/) | component (adapted) | A drawer component for React. | — |
 | [dropdown-menu](components/dropdown-menu/) | component | Displays a menu to the user — such as a set of actions or functions — triggered by a button. | — |
 | [empty](components/empty/) | component | Use the Empty component to display an empty state. | — |
-| [field](components/field/) | component | Combine labels, controls, and help text to compose accessible form fields and grouped inputs. | — |
+| [field](components/field/) | component | Combine labels, controls, and help text to compose accessible form fields and grouped inputs. | ~2334 |
 | [file-tree](ai-elements/file-tree/) | ai-element (adapted) | The files the agent changed, as a folder tree. | — |
 | [hover-card](components/hover-card/) | component | For sighted users to preview content available behind a link. | — |
 | [inline-citation](ai-elements/inline-citation/) | ai-element (adapted) | A source in the sentence that opens on hover. | — |
