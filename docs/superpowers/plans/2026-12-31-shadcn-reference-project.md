@@ -20,7 +20,7 @@
 - Offline-safe at build and runtime: no `next/font/google`, no remote images, no runtime fetches. Only `npm run sync` and Playwright browser download may use the network.
 - Exact dependency versions (`--save-exact`); `package-lock.json` committed; `.nvmrc` = `22`; `engines.node` = `>=22`.
 - The shadcn CLI is invoked as `npx shadcn` (resolves the pinned local dependency `shadcn@4.24.1`; it is a runtime dependency because `app/globals.css` imports `shadcn/tailwind.css`), never `shadcn@latest`, inside scripts.
-- Generated outputs contain no timestamps or machine-specific data (spec §1 criterion 6).
+- Generated outputs contain no timestamps or machine-specific data (spec §1 criterion 6). All sorting uses `cmp` from `scripts/lib/sort.ts` (never `localeCompare` or bare `.sort()` on strings that reach output); every module that calls `cmp` imports it (`import { cmp } from "../lib/sort"` from `scripts/sync/*` and `scripts/verify/*`, `"./sort"` inside `scripts/lib`).
 - Sync writes only generated paths (spec §4 ownership rule). Generated paths are ignored by ESLint/Prettier but gated by `tsc` and `next build`.
 - Local git only. Never push. Every commit message ends with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
 - Next.js code follows `node_modules/next/dist/docs/` (e.g. page `params` is a `Promise`).
@@ -125,7 +125,11 @@ export interface Manifest {
   charts: { name: string; path: string; adapted: true }[]
   guides: { path: string; title: string }[]
   hashes: Record<string, string>   // posix path → sha256 for every generated file
+  packages: string[]               // npm packages imported by generated code
   excluded: string[]
+  // Comparison point for the report: the last sync at a DIFFERENT upstream commit.
+  // Re-syncing the same commit keeps the same baseline, so SYNC-REPORT.md is stable.
+  baseline: { commit: string; hashes: Record<string, string>; packages: string[] } | null
 }
 export interface SyncReport {
   added: string[]; removed: string[]; changed: string[]
@@ -134,6 +138,7 @@ export interface SyncReport {
   unconvertedMdx: { file: string; line: number; text: string }[]
   rewrites: { file: string; note: string }[]
   overrides: { file: string; status: "applied" | "stale" }[]
+  quarantined: { file: string; reason: string }[]
   newPackages: string[]
   uiMismatch: { missingLocally: string[]; extraLocally: string[] }
   uiDrift: string[]
@@ -250,7 +255,7 @@ In `eslint.config.mjs`, add to the exported config array an ignore entry:
 { ignores: ["registry/**", "components/ui/**", "public/r/**", ".claude/**", "templates/**", ".verify/**"] },
 ```
 
-In `tsconfig.json`, add `"exclude": ["node_modules", "templates", ".verify"]`.
+In `tsconfig.json`, add `"exclude": ["node_modules", "templates", ".verify", "scripts/**/__tests__/fixtures"]` (fixtures import upstream-only paths on purpose).
 
 - [ ] **Step 6: Verify and commit**
 
@@ -271,7 +276,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ### Task 2: Path, hash, token helpers
 
 **Files:**
-- Create: `scripts/lib/paths.ts`, `scripts/lib/hash.ts`, `scripts/lib/tokens.ts`
+- Create: `scripts/lib/paths.ts`, `scripts/lib/hash.ts`, `scripts/lib/tokens.ts`, `scripts/lib/sort.ts`
 - Test: `scripts/lib/__tests__/lib.test.ts`
 
 **Interfaces:**
@@ -283,6 +288,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
   - `writeText(p: string, content: string): void` — mkdir -p, LF, exactly one trailing newline.
   - `sha256(text: string): string` — hex of LF-normalized text.
   - `approxTokens(text: string): number` — `Math.ceil(text.length / 4)`.
+  - `cmp(a: string, b: string): number` — locale-independent code-unit comparison; the only comparator used for sorting anywhere in `scripts/` (determinism).
 
 - [ ] **Step 1: Write failing tests**
 
@@ -294,6 +300,7 @@ import path from "node:path"
 import { toPosix, writeText, readText, rel, repoRoot } from "../paths"
 import { sha256 } from "../hash"
 import { approxTokens } from "../tokens"
+import { cmp } from "../sort"
 
 describe("paths", () => {
   it("toPosix converts backslashes", () => {
@@ -316,6 +323,9 @@ describe("hash/tokens", () => {
   })
   it("approxTokens", () => {
     expect(approxTokens("12345678")).toBe(2)
+  })
+  it("cmp is locale independent", () => {
+    expect(["b", "B", "a", "_x"].sort(cmp)).toEqual(["B", "_x", "a", "b"])
   })
 })
 ```
@@ -398,6 +408,16 @@ export function approxTokens(text: string): number {
   return Math.ceil(text.length / 4)
 }
 ```
+
+`scripts/lib/sort.ts`:
+
+```ts
+export function cmp(a: string, b: string): number {
+  return a < b ? -1 : a > b ? 1 : 0
+}
+```
+
+`listFiles` in `paths.ts` must use it: replace `return out.sort()` with `return out.sort(cmp)` and add `import { cmp } from "./sort"`.
 
 - [ ] **Step 4: Run tests**
 
@@ -562,6 +582,7 @@ export const CODE = {
   baseUi: `${V4}/registry/bases/base/ui`,
   baseComponents: `${V4}/registry/bases/base/components`,
   charts: `${V4}/registry/new-york-v4/charts`,
+  formExamples: `${V4}/registry/new-york-v4/examples`,
   siteComponents: `${V4}/components`,
   siteLib: `${V4}/lib`,
   siteHooks: `${V4}/hooks`,
@@ -574,6 +595,7 @@ export const SPARSE_PATHS = [
   `${V4}/examples/base`,
   `${V4}/registry/bases/base`,
   `${V4}/registry/new-york-v4/charts`,
+  `${V4}/registry/new-york-v4/examples`,
   `${V4}/components`,
   `${V4}/lib`,
   `${V4}/hooks`,
@@ -611,7 +633,7 @@ export function fetchUpstream(opts: { commit?: string } = {}): { dir: string; co
   git(dir, ["init", "-q"])
   git(dir, ["remote", "add", "origin", UPSTREAM_REPO])
   git(dir, ["config", "core.sparseCheckout", "true"])
-  git(dir, ["sparse-checkout", "set", "--no-cone", ...SPARSE_PATHS.map((p) => `/${p}/`)])
+  git(dir, ["sparse-checkout", "set", "--no-cone", ...SPARSE_PATHS.map((p) => `/${p}/`), "/LICENSE.md"])
   const ref = opts.commit ?? "main"
   git(dir, ["fetch", "-q", "--depth", "1", "--filter=blob:none", "origin", ref])
   git(dir, ["checkout", "-q", "FETCH_HEAD"])
@@ -656,6 +678,7 @@ export interface RewriteResult {
   code: string
   supportImports: string[]   // upstream site-internal specifiers needing a copy, e.g. "@/components/markdown"
   notes: string[]            // human-readable rewrite notes for the report
+  unresolved: string[]       // `@/` specifiers with no rule (site-only: @/app/*, @/registry/icons/*, @/registry/styles, …)
 }
 ```
 
@@ -673,11 +696,14 @@ Rules (spec §5.2), applied to string literals in `import`/`export … from`/`im
 | `@/registry/new-york-v4/hooks/<x>` | `@/hooks/<x>` |
 | `@/registry/new-york-v4/lib/utils` | `@/lib/utils` |
 | `@/examples/base/<x>` | `@/registry/examples/<x>` |
-| `@/hooks/use-mobile`, `@/lib/utils` | unchanged |
+| `@/registry/bases/base/blocks/<x>` | `@/registry/blocks/<x>` (blocks import their own sub-components) |
+| `@/registry/new-york-v4/examples/<x>` | `@/registry/examples/<x>` (form demos, Task 7) |
+| `@/hooks/use-mobile`, `@/lib/utils`, `@/components/ui/<x>` | unchanged (already project paths) |
 | other `@/components/<x>` | `@/registry/_support/components/<x>` (support import) |
 | other `@/lib/<x>` | `@/registry/_support/lib/<x>` (support import) |
 | other `@/hooks/<x>` | `@/registry/_support/hooks/<x>` (support import) |
-| `@/app/(create)/components/icon-placeholder` | removed by Task 6 (left untouched here) |
+| `@/app/(create)/components/icon-placeholder` | removed by Task 6 before this runs; if still present → `unresolved` |
+| any other `@/…` (e.g. `@/app/*`, `@/registry/icons/*`, `@/registry/styles`) | unchanged and added to `unresolved` |
 
 - [ ] **Step 1: Write failing tests**
 
@@ -732,6 +758,18 @@ describe("rewriteImports", () => {
     const code = `import { cn } from "@/lib/utils"\nimport { useIsMobile } from "@/hooks/use-mobile"`
     expect(r(code).code).toBe(code)
   })
+  it("maps block-internal imports", () => {
+    expect(r(`import { LoginForm } from "@/registry/bases/base/blocks/login-03/components/login-form"`, "block").code).toContain(`"@/registry/blocks/login-03/components/login-form"`)
+  })
+  it("keeps @/components/ui paths", () => {
+    const out = r(`import { Button } from "@/components/ui/button"`)
+    expect(out.code).toContain(`"@/components/ui/button"`)
+    expect(out.supportImports).toEqual([])
+  })
+  it("reports site-only specifiers as unresolved", () => {
+    const out = r(`import { fonts } from "@/app/(create)/lib/fonts"\nimport { X } from "@/registry/icons/__lucide__"\nimport { s } from "@/registry/styles"`, "block")
+    expect(out.unresolved).toEqual(["@/app/(create)/lib/fonts", "@/registry/icons/__lucide__", "@/registry/styles"])
+  })
   it("handles dynamic import and export-from", () => {
     const out = r(`const m = import("@/styles/base-nova/ui/card")\nexport { Card } from "@/styles/base-nova/ui/card"`)
     expect(out.code.match(/@\/components\/ui\/card/g)?.length).toBe(2)
@@ -750,9 +788,11 @@ export interface RewriteResult {
   code: string
   supportImports: string[]
   notes: string[]
+  unresolved: string[]
 }
 
 const KEEP = new Set(["@/lib/utils", "@/hooks/use-mobile"])
+const KEEP_PREFIX = ["@/components/ui/"]
 const SPECIFIER = /(\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)(["'])(@\/[^"']+)\2/g
 
 export function rewriteImports(
@@ -761,9 +801,10 @@ export function rewriteImports(
 ): RewriteResult {
   const supportImports = new Set<string>()
   const notes = new Set<string>()
+  const unresolved = new Set<string>()
 
   const map = (spec: string): string => {
-    if (KEEP.has(spec)) return spec
+    if (KEEP.has(spec) || KEEP_PREFIX.some((k) => spec.startsWith(k))) return spec
     let m: RegExpMatchArray | null
     if ((m = spec.match(/^@\/styles\/([\w-]+)\/(ui|ui-rtl)\/(.+)$/))) {
       if (m[1] !== "base-nova") notes.add(`style ${m[1]} → base-nova`)
@@ -784,16 +825,18 @@ export function rewriteImports(
     if ((m = spec.match(/^@\/registry\/new-york-v4\/hooks\/(.+)$/))) return `@/hooks/${m[1]}`
     if (spec === "@/registry/new-york-v4/lib/utils") return "@/lib/utils"
     if ((m = spec.match(/^@\/examples\/base\/(.+)$/))) return `@/registry/examples/${m[1]}`
-    if (spec.startsWith("@/app/")) return spec // handled by icon-placeholder or reported
+    if ((m = spec.match(/^@\/registry\/bases\/base\/blocks\/(.+)$/))) return `@/registry/blocks/${m[1]}`
+    if ((m = spec.match(/^@\/registry\/new-york-v4\/examples\/(.+)$/))) return `@/registry/examples/${m[1]}`
     if ((m = spec.match(/^@\/(components|lib|hooks)\/(.+)$/))) {
       supportImports.add(spec)
       return `@/registry/_support/${m[1]}/${m[2]}`
     }
+    unresolved.add(spec)
     return spec
   }
 
   const out = code.replace(SPECIFIER, (_all, lead: string, q: string, spec: string) => `${lead}${q}${map(spec)}${q}`)
-  return { code: out, supportImports: [...supportImports].sort(), notes: [...notes].sort() }
+  return { code: out, supportImports: [...supportImports].sort(), notes: [...notes].sort(), unresolved: [...unresolved].sort() }
 }
 ```
 
@@ -944,7 +987,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 **Interfaces:**
 - Consumes: `rewriteImports`, `rewriteIconPlaceholders`, `CODE`, `OUT`, `writeText`, `listFiles`, `rel`.
 - Produces:
-  - `importCode(upstreamDir: string, outRoot: string): ImportResult`
+  - `importCode(upstreamDir: string, outRoot: string, opts?: { only?: string[] }): ImportResult`
 
 ```ts
 export interface ImportResult {
@@ -952,9 +995,10 @@ export interface ImportResult {
   rewrites: { file: string; note: string }[]
   unresolvedImports: { file: string; specifier: string }[]
   unresolvedIcons: { file: string; count: number }[]
-  demoNames: string[]                               // examples basenames without .tsx
+  quarantined: { file: string; reason: string }[]   // not written; see behavior 7
+  demoNames: string[]                               // written examples basenames without .tsx
   showcaseNames: string[]                           // e.g. "button-example"
-  blockNames: string[]
+  blockNames: string[]                              // written blocks only
   chartNames: string[]
 }
 ```
@@ -967,8 +1011,11 @@ Behavior:
 2. Showcase: `CODE.showcase/*-example.tsx` → `registry/showcase/`.
 3. Blocks: each dir in `CODE.blocks` (skip `_registry.ts`) copied recursively → `registry/blocks/<block>/…` (non-tsx files like `data.json` copied verbatim). Block metadata parsed from `CODE.blocks/_registry.ts` (`name`, `registryDependencies`) for the manifest.
 4. Charts: `CODE.charts/chart-*.tsx` → `registry/charts/`, prefixed with the comment `// Adapted from new-york-v4 (Radix) chart; not an upstream Base UI file.`
-5. Every file: `rewriteIconPlaceholders` then `rewriteImports`.
-6. Support scan: resolve each support import to an upstream file (`<spec>.tsx`, `.ts`, `/index.tsx`, `/index.ts` under `CODE.siteComponents`/`siteLib`/`siteHooks`/`CODE.baseComponents`); copy to `registry/_support/…` with the same rewrites; repeat until no new support imports. Unresolvable → `unresolvedImports`.
+5. Form demos: `CODE.formExamples/form-*.tsx` → `registry/examples/`, prefixed with `// Adapted from new-york-v4 (Radix) example; not an upstream Base UI file.` (forms docs reference these names; spec §3.1 forms "yes").
+6. Every file: `rewriteIconPlaceholders` then `rewriteImports`.
+7. Support scan: resolve each support import to an upstream file (`<spec>.tsx`, `.ts`, `/index.tsx`, `/index.ts` under `CODE.siteComponents`/`siteLib`/`siteHooks`/`CODE.baseComponents`); process with the same rewrites; repeat until no new support imports.
+8. Quarantine: a file is quarantined (not written, listed in `quarantined`) if it has an `unresolved` specifier, an unresolvable support import, an unresolved IconPlaceholder, or imports a quarantined support file (transitively). If any file of a block is quarantined, the whole block is quarantined. All files are held in memory until quarantine is computed, then written. (Upstream `preview*` blocks depend on site-only `@/app/*`, `@/registry/icons/*`, `@/registry/styles` and are expected to be quarantined.)
+9. `only` filter (P1 subset): when set, examples are limited to names equal to or starting with `<entry>-`; showcase to `<entry>-example`; blocks and charts to names listed in `only`; form demos only if `only` contains `forms`. Support files follow imports.
 
 - [ ] **Step 1: Create fixtures and write failing tests**
 
@@ -1064,6 +1111,26 @@ export function ChartBarDefault() {
 }
 ```
 
+`…/apps/v4/registry/new-york-v4/examples/form-rhf-demo.tsx`:
+
+```tsx
+import { Button } from "@/registry/new-york-v4/ui/button"
+export default function FormRhfDemo() {
+  return <Button type="submit">Submit</Button>
+}
+```
+
+`…/apps/v4/registry/bases/base/blocks/preview/index.tsx`:
+
+```tsx
+import { fonts } from "@/app/(create)/lib/fonts"
+export default function Preview() {
+  return <div>{String(fonts)}</div>
+}
+```
+
+Add `{ name: "preview", type: "registry:block", registryDependencies: ["button"], files: [{ path: "blocks/preview/index.tsx" }] },` to the fixture `blocks/_registry.ts` array.
+
 Test `scripts/sync/__tests__/import-code.test.ts`:
 
 ```ts
@@ -1085,7 +1152,25 @@ describe("importCode", () => {
   it("imports examples with rewritten imports", () => {
     const { out, res } = run()
     expect(read(out, "registry/examples/button-outline.tsx")).toContain(`"@/components/ui/button"`)
-    expect(res.demoNames).toEqual(["button-outline", "chat-mini"])
+    expect(res.demoNames).toEqual(["button-outline", "form-rhf-demo"])
+  })
+  it("imports form demos as adapted examples", () => {
+    const { out } = run()
+    expect(read(out, "registry/examples/form-rhf-demo.tsx").startsWith("// Adapted from new-york-v4 (Radix) example; not an upstream Base UI file.")).toBe(true)
+  })
+  it("quarantines blocks with site-only imports", () => {
+    const { out, res } = run()
+    expect(fs.existsSync(path.join(out, "registry/blocks/preview"))).toBe(false)
+    expect(res.blockNames).toEqual(["login-01"])
+    expect(res.quarantined.map((q) => q.file)).toContain("registry/blocks/preview/index.tsx")
+  })
+  it("applies the only filter", () => {
+    const outDir = fs.mkdtempSync(path.join(os.tmpdir(), "imp-"))
+    const res = importCode(FIX, outDir, { only: ["button"] })
+    expect(res.demoNames).toEqual(["button-outline"])
+    expect(res.showcaseNames).toEqual(["button-example"])
+    expect(res.blockNames).toEqual([])
+    expect(res.chartNames).toEqual([])
   })
   it("rewrites showcase icons and copies the Example support file", () => {
     const { out } = run()
@@ -1099,9 +1184,11 @@ describe("importCode", () => {
     expect(read(out, "registry/_support/components/markdown.tsx")).toContain(`"@/registry/_support/lib/markdown-helper"`)
     expect(fs.existsSync(path.join(out, "registry/_support/lib/markdown-helper.ts"))).toBe(true)
   })
-  it("reports unresolved site-internal import", () => {
-    const { res } = run()
+  it("reports and quarantines unresolved site-internal import", () => {
+    const { out, res } = run()
     expect(res.unresolvedImports).toEqual([{ file: "registry/examples/chat-mini.tsx", specifier: "@/components/does-not-exist" }])
+    expect(fs.existsSync(path.join(out, "registry/examples/chat-mini.tsx"))).toBe(false)
+    expect(res.quarantined).toContainEqual({ file: "registry/examples/chat-mini.tsx", reason: "unresolved import @/components/does-not-exist" })
   })
   it("imports blocks and charts with adapted header", () => {
     const { out, res } = run()
@@ -1129,78 +1216,124 @@ import { CODE, OUT } from "./config"
 import { rewriteImports } from "./rewrite-imports"
 import { rewriteIconPlaceholders } from "./icon-placeholder"
 import { listFiles, readText, toPosix, writeText } from "../lib/paths"
+import { cmp } from "../lib/sort"
 
 export interface ImportResult {
   files: string[]
   rewrites: { file: string; note: string }[]
   unresolvedImports: { file: string; specifier: string }[]
   unresolvedIcons: { file: string; count: number }[]
+  quarantined: { file: string; reason: string }[]
   demoNames: string[]
   showcaseNames: string[]
   blockNames: string[]
   chartNames: string[]
 }
 
-const CHART_HEADER = "// Adapted from new-york-v4 (Radix) chart; not an upstream Base UI file.\n"
+const ADAPTED_CHART = "// Adapted from new-york-v4 (Radix) chart; not an upstream Base UI file.\n"
+const ADAPTED_EXAMPLE = "// Adapted from new-york-v4 (Radix) example; not an upstream Base UI file.\n"
 type Kind = "example" | "showcase" | "block" | "chart" | "support"
 
-export function importCode(upstreamDir: string, outRoot: string): ImportResult {
-  const res: ImportResult = { files: [], rewrites: [], unresolvedImports: [], unresolvedIcons: [], demoNames: [], showcaseNames: [], blockNames: [], chartNames: [] }
-  const pendingSupport: { spec: string; from: string }[] = []
-  const copiedSupport = new Set<string>()
+interface Pending { code: string; binary: boolean; srcAbs: string; supportDeps: string[]; problems: string[]; block?: string }
 
-  const emit = (srcAbs: string, outRel: string, kind: Kind) => {
-    let code = readText(srcAbs)
+export function importCode(upstreamDir: string, outRoot: string, opts: { only?: string[] } = {}): ImportResult {
+  const res: ImportResult = { files: [], rewrites: [], unresolvedImports: [], unresolvedIcons: [], quarantined: [], demoNames: [], showcaseNames: [], blockNames: [], chartNames: [] }
+  const pending = new Map<string, Pending>() // outRel → content
+  const queue: { spec: string; from: string }[] = []
+  const only = opts.only
+  const matchesItem = (name: string) => !only || only.some((o) => name === o || name.startsWith(`${o}-`))
+
+  const add = (srcAbs: string, outRel: string, kind: Kind, header = "", block?: string) => {
+    const entry: Pending = { code: "", binary: false, srcAbs, supportDeps: [], problems: [], block }
     if (/\.(tsx|ts)$/.test(srcAbs)) {
+      let code = readText(srcAbs)
       const icons = rewriteIconPlaceholders(code)
       code = icons.code
-      if (icons.unresolved) res.unresolvedIcons.push({ file: outRel, count: icons.unresolved })
+      if (icons.unresolved) {
+        res.unresolvedIcons.push({ file: outRel, count: icons.unresolved })
+        entry.problems.push(`unresolved IconPlaceholder x${icons.unresolved}`)
+      }
       const rw = rewriteImports(code, { kind })
-      code = rw.code
       for (const note of rw.notes) res.rewrites.push({ file: outRel, note })
-      for (const spec of rw.supportImports) pendingSupport.push({ spec, from: outRel })
-      if (kind === "chart") code = CHART_HEADER + code
+      for (const u of rw.unresolved) {
+        res.unresolvedImports.push({ file: outRel, specifier: u })
+        entry.problems.push(`unresolved import ${u}`)
+      }
+      for (const spec of rw.supportImports) queue.push({ spec, from: outRel })
+      entry.code = header + rw.code
+    } else {
+      entry.binary = true
     }
-    writeText(path.join(outRoot, outRel), code)
-    res.files.push(outRel)
+    pending.set(outRel, entry)
   }
 
   const up = (p: string) => path.join(upstreamDir, p)
+  const tsx = (dir: string, re: RegExp) => (fs.existsSync(up(dir)) ? fs.readdirSync(up(dir)).filter((f) => re.test(f)).sort(cmp) : [])
 
-  for (const f of fs.readdirSync(up(CODE.examples)).filter((f) => f.endsWith(".tsx")).sort()) {
-    emit(path.join(up(CODE.examples), f), `${OUT.examples}/${f}`, "example")
-    res.demoNames.push(f.replace(/\.tsx$/, ""))
+  for (const f of tsx(CODE.examples, /\.tsx$/)) if (matchesItem(f.replace(/\.tsx$/, ""))) add(path.join(up(CODE.examples), f), `${OUT.examples}/${f}`, "example")
+  if (!only || only.includes("forms")) for (const f of tsx(CODE.formExamples, /^form-.*\.tsx$/)) add(path.join(up(CODE.formExamples), f), `${OUT.examples}/${f}`, "example", ADAPTED_EXAMPLE)
+  for (const f of tsx(CODE.showcase, /-example\.tsx$/)) if (!only || only.includes(f.replace(/-example\.tsx$/, ""))) add(path.join(up(CODE.showcase), f), `${OUT.showcase}/${f}`, "showcase")
+  const blockDirs = fs.readdirSync(up(CODE.blocks), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name).sort(cmp)
+  for (const name of blockDirs) {
+    if (only && !only.includes(name)) continue
+    const dir = path.join(up(CODE.blocks), name)
+    for (const file of listFiles(dir)) add(file, `${OUT.blocks}/${name}/${toPosix(path.relative(dir, file))}`, "block", "", name)
   }
-  for (const f of fs.readdirSync(up(CODE.showcase)).filter((f) => f.endsWith("-example.tsx")).sort()) {
-    emit(path.join(up(CODE.showcase), f), `${OUT.showcase}/${f}`, "showcase")
-    res.showcaseNames.push(f.replace(/\.tsx$/, ""))
-  }
-  for (const entry of fs.readdirSync(up(CODE.blocks), { withFileTypes: true }).filter((e) => e.isDirectory()).sort((a, b) => a.name.localeCompare(b.name))) {
-    const dir = path.join(up(CODE.blocks), entry.name)
-    for (const file of listFiles(dir)) {
-      emit(file, `${OUT.blocks}/${entry.name}/${toPosix(path.relative(dir, file))}`, "block")
+  for (const f of tsx(CODE.charts, /^chart-.*\.tsx$/)) if (!only || only.includes(f.replace(/\.tsx$/, ""))) add(path.join(up(CODE.charts), f), `${OUT.charts}/${f}`, "chart", ADAPTED_CHART)
+
+  // Support scan (transitive).
+  const supportOf = new Map<string, string | null>() // spec → outRel | null
+  while (queue.length) {
+    const { spec, from } = queue.shift()!
+    if (!supportOf.has(spec)) {
+      const resolved = resolveSupport(upstreamDir, spec)
+      supportOf.set(spec, resolved?.outRel ?? null)
+      if (resolved && !pending.has(resolved.outRel)) add(resolved.abs, resolved.outRel, "support")
     }
-    res.blockNames.push(entry.name)
-  }
-  for (const f of fs.readdirSync(up(CODE.charts)).filter((f) => /^chart-.*\.tsx$/.test(f)).sort()) {
-    emit(path.join(up(CODE.charts), f), `${OUT.charts}/${f}`, "chart")
-    res.chartNames.push(f.replace(/\.tsx$/, ""))
+    const target = supportOf.get(spec)!
+    const fromEntry = pending.get(from)!
+    if (target) fromEntry.supportDeps.push(target)
+    else {
+      res.unresolvedImports.push({ file: from, specifier: spec })
+      fromEntry.problems.push(`unresolved import ${spec}`)
+    }
   }
 
-  while (pendingSupport.length) {
-    const { spec, from } = pendingSupport.shift()!
-    const resolved = resolveSupport(upstreamDir, spec)
-    if (!resolved) {
-      if (!res.unresolvedImports.some((u) => u.specifier === spec && u.file === from)) res.unresolvedImports.push({ file: from, specifier: spec })
+  // Quarantine propagation.
+  const bad = new Map<string, string>()
+  for (const [f, e] of pending) if (e.problems.length) bad.set(f, e.problems[0])
+  let changed = true
+  while (changed) {
+    changed = false
+    for (const [f, e] of pending) {
+      if (bad.has(f)) continue
+      const dep = e.supportDeps.find((d) => bad.has(d))
+      if (dep) {
+        bad.set(f, `imports quarantined ${dep}`)
+        changed = true
+      }
+    }
+  }
+  const badBlocks = new Set([...bad.keys()].map((f) => pending.get(f)!.block).filter((b): b is string => !!b))
+  for (const [f, e] of pending) if (e.block && badBlocks.has(e.block) && !bad.has(f)) bad.set(f, `block ${e.block} quarantined`)
+
+  for (const [f, e] of [...pending].sort(([a], [b]) => cmp(a, b))) {
+    if (bad.has(f)) {
+      res.quarantined.push({ file: f, reason: bad.get(f)! })
       continue
     }
-    if (copiedSupport.has(resolved.outRel)) continue
-    copiedSupport.add(resolved.outRel)
-    emit(resolved.abs, resolved.outRel, "support")
+    const dest = path.join(outRoot, f)
+    if (e.binary) {
+      fs.mkdirSync(path.dirname(dest), { recursive: true })
+      fs.copyFileSync(e.srcAbs, dest)
+    } else writeText(dest, e.code)
+    res.files.push(f)
+    if (f.startsWith(`${OUT.examples}/`)) res.demoNames.push(path.posix.basename(f, ".tsx"))
+    if (f.startsWith(`${OUT.showcase}/`)) res.showcaseNames.push(path.posix.basename(f, ".tsx"))
+    if (f.startsWith(`${OUT.charts}/`)) res.chartNames.push(path.posix.basename(f, ".tsx"))
   }
-
-  res.files.sort()
-  res.unresolvedImports.sort((a, b) => (a.file + a.specifier).localeCompare(b.file + b.specifier))
+  res.blockNames = blockDirs.filter((b) => (!only || only.includes(b)) && !badBlocks.has(b))
+  res.unresolvedImports.sort((a, b) => cmp(a.file + a.specifier, b.file + b.specifier))
   return res
 }
 
@@ -1256,7 +1389,7 @@ export function applyOverrides(outRoot: string, upstreamHashes: Record<string, s
     writeText(path.join(outRoot, target), text.replace(HEADER, ""))
     results.push({ file: target, status })
   }
-  return results.sort((a, b) => a.file.localeCompare(b.file))
+  return results.sort((a, b) => cmp(a.file, b.file))
 }
 
 export function overrideHeaderFor(rewrittenUpstream: string): string {
@@ -2109,7 +2242,7 @@ export function renderIndexMd(items: Item[], tokensByPath: Record<string, number
     "| Item | Kind | Purpose | Guide tokens |",
     "|---|---|---|---|",
   ]
-  for (const i of [...items].sort((a, b) => a.name.localeCompare(b.name))) {
+  for (const i of [...items].sort((a, b) => cmp(a.name, b.name))) {
     const guide = `reference/${dirOf(i)}/AI-GUIDE.md`
     const t = tokensByPath[guide]
     out.push(`| [${i.name}](${dirOf(i)}/) | ${i.kind}${i.adapted ? " (adapted)" : ""} | ${i.description} | ${t ? `~${t}` : "—"} |`)
@@ -2208,7 +2341,7 @@ export function guideInputs(item: Item): string[] {
 export function writeStamp(item: string, inputs: string[]): void {
   const stamps = readStamps()
   stamps[item] = Object.fromEntries(inputs.map((p) => [p, sha256(readText(fromRoot(p)))]))
-  const sorted = Object.fromEntries(Object.entries(stamps).sort(([a], [b]) => a.localeCompare(b)))
+  const sorted = Object.fromEntries(Object.entries(stamps).sort(([a], [b]) => cmp(a, b)))
   writeText(FILE(), JSON.stringify(sorted, null, 2))
 }
 
@@ -2218,7 +2351,7 @@ export function staleGuides(stamps: Record<string, Record<string, string>>, hash
     const changed = Object.entries(inputs).filter(([p, h]) => hashes[p] !== h).map(([p]) => p).sort()
     if (changed.length) out.push({ item, changedInputs: changed })
   }
-  return out.sort((a, b) => a.item.localeCompare(b.item))
+  return out.sort((a, b) => cmp(a.item, b.item))
 }
 ```
 
@@ -2259,6 +2392,7 @@ export function renderReport(r: SyncReport, m: Manifest): string {
     `- Release: ${m.release}`,
     `- Upstream: ${m.upstream.repo} @ \`${m.upstream.commit}\``,
     `- shadcn CLI: ${m.cli}`,
+    `- Compared with: ${m.baseline ? `\`${m.baseline.commit}\`` : "nothing (initial import)"}`,
     "",
     ...list("Added", r.added),
     ...list("Removed", r.removed),
@@ -2268,6 +2402,7 @@ export function renderReport(r: SyncReport, m: Manifest): string {
     ...list("Unconverted MDX", r.unconvertedMdx.map((u) => `\`${u.file}:${u.line}\` \`${u.text}\``)),
     ...list("Rewrites and adaptations", r.rewrites.map((x) => `\`${x.file}\`: ${x.note}`)),
     ...list("Overrides", r.overrides.map((o) => `\`${o.file}\`: ${o.status}`)),
+    ...list("Quarantined (not imported)", r.quarantined.map((q) => `\`${q.file}\`: ${q.reason}`)),
     ...list("New npm packages", r.newPackages),
     ...list("UI items missing locally", r.uiMismatch.missingLocally),
     ...list("UI items extra locally", r.uiMismatch.extraLocally),
@@ -2346,6 +2481,7 @@ describe("convertDocs", () => {
       showcaseNames: ["button-example"],
       blocks: [{ name: "login-01", registryDependencies: ["button", "card"] }],
       only: ["button"],
+      sections: [{ upstream: "components/base", dest: "components", kind: "item", itemKind: "component", demos: true }],
     })
     const button = res.items.find((i) => i.name === "button")!
     expect(button.demos).toEqual([
@@ -2369,7 +2505,8 @@ Run: `npx vitest run scripts/sync/__tests__/docs.test.ts`
 ```ts
 import fs from "node:fs"
 import path from "node:path"
-import { CODE, DOC_SECTIONS, EXCLUDED_DOCS, OUT } from "./config"
+import { CODE, DOC_SECTIONS, EXCLUDED_DOCS, OUT, type DocSection } from "./config"
+import { cmp } from "../lib/sort"
 import { convertMdx } from "./mdx-to-md"
 import { readText, toPosix, writeText, fromRoot } from "../lib/paths"
 import type { Item } from "./types"
@@ -2380,6 +2517,7 @@ export interface DocsOptions {
   showcaseNames: string[]
   blocks: { name: string; registryDependencies: string[] }[]
   only?: string[]
+  sections?: DocSection[]   // defaults to DOC_SECTIONS; tests pass a subset
 }
 
 export function convertDocs(upstreamDir: string, o: DocsOptions) {
@@ -2390,11 +2528,12 @@ export function convertDocs(upstreamDir: string, o: DocsOptions) {
   const demoSet = new Set(o.demoNames)
   const itemDirs = new Map<string, string>() // "/docs/components/base/dialog" → "reference/components/dialog/docs.official.md"
 
+  const sections = o.sections ?? DOC_SECTIONS
   // Pass 1: compute link targets for every doc page.
-  for (const s of DOC_SECTIONS) {
+  for (const s of sections) {
     const dir = path.join(upstreamDir, CODE.docs, s.upstream)
     if (!fs.existsSync(dir)) continue
-    for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".mdx"))) {
+    for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".mdx")).sort(cmp)) {
       const slug = f.replace(/\.mdx$/, "")
       const route = s.upstream === "(root)" ? `/docs/${slug}` : `/docs/${s.upstream}/${slug}`.replace(/\/index$/, "")
       const dest = s.kind === "item" ? `${OUT.reference}/${s.dest}/${slug}/docs.official.md` : `${OUT.reference}/${s.dest}/${slug}.official.md`
@@ -2402,10 +2541,10 @@ export function convertDocs(upstreamDir: string, o: DocsOptions) {
     }
   }
 
-  for (const s of DOC_SECTIONS) {
+  for (const s of sections) {
     const dir = path.join(upstreamDir, CODE.docs, s.upstream)
     if (!fs.existsSync(dir)) throw new Error(`Upstream doc section missing: ${s.upstream}`)
-    for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".mdx")).sort()) {
+    for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".mdx")).sort(cmp)) {
       const upstreamRel = `${s.upstream}/${f}`
       if (EXCLUDED_DOCS.includes(upstreamRel)) {
         excluded.push(upstreamRel)
@@ -2514,7 +2653,7 @@ function main() {
   clean()
 
   // 3. code
-  const imp = importCode(up.dir, root)
+  const imp = importCode(up.dir, root, { only })
   const preOverride = Object.fromEntries(imp.files.map((f) => [f, sha256(readText(fromRoot(f)))]))
   const overrides = applyOverrides(root, preOverride)
 
@@ -2547,10 +2686,14 @@ function main() {
   const uiOnly: Item[] = uiNames.filter((n) => !documented.has(n) && fs.existsSync(fromRoot(`components/ui/${n}.tsx`)) && (!only || only.includes(n))).map((n) => ({
     name: n, kind: "ui-only", title: n, description: "UI file without an official doc page.", docPath: null, demos: [], showcase: null, blocks: [], uiFiles: [`components/ui/${n}.tsx`], npmDeps: [], adapted: false,
   }))
-  const items = [...docs.items, ...uiOnly].sort((a, b) => a.name.localeCompare(b.name))
+  const items = [...docs.items, ...uiOnly].sort((a, b) => cmp(a.name, b.name))
 
   // 7. packages
-  const codeFiles = [...listFiles(fromRoot("registry"), (f) => /\.(tsx|ts)$/.test(f)), ...listFiles(fromRoot("components/ui"))]
+  const codeFiles = [
+    ...listFiles(fromRoot("registry"), (f) => /\.(tsx|ts)$/.test(f)),
+    ...listFiles(fromRoot("components/ui")),
+    ...listFiles(fromRoot("reference"), (f) => /[\\/]snippets[\\/][^\\/]+\.tsx$/.test(f)),
+  ]
   const pj = JSON.parse(readText(fromRoot("package.json")))
   const newPackages = missingPackages(scanPackages(codeFiles), pj)
   installPackages(newPackages)
@@ -2609,7 +2752,7 @@ function main() {
     fromRoot("reference/INDEX.md"), fromRoot("reference/llms.txt"), fromRoot("reference/VERSIONS.md"), fromRoot("reference/theming/tokens.md"),
     ...allUi,
   ]
-  const hashes = Object.fromEntries(generated.map((f) => [rel(f), sha256(readText(f))]).sort(([a], [b]) => a.localeCompare(b)))
+  const hashes = Object.fromEntries(generated.map((f) => [rel(f), sha256(readText(f))]).sort(([a], [b]) => cmp(a, b)))
   const commitDate = execFileSync("git", ["log", "-1", "--format=%cs"], { cwd: up.dir, encoding: "utf8" }).trim()
   const release = arg("release") ?? (prev && prev.upstream.commit === up.commit ? prev.release : nextRelease(commitDate))
   const manifest: Manifest = {
@@ -2621,9 +2764,12 @@ function main() {
     charts: imp.chartNames.map((c) => ({ name: c, path: `registry/charts/${c}.tsx`, adapted: true as const })),
     guides: docs.guides,
     hashes,
+    packages: scanPackages(codeFiles),
     excluded: docs.excluded,
+    baseline: !prev ? null : prev.upstream.commit === up.commit ? prev.baseline : { commit: prev.upstream.commit, hashes: prev.hashes, packages: prev.packages },
   }
-  const prevHashes = prev?.hashes ?? {}
+  const base = manifest.baseline
+  const prevHashes = base?.hashes ?? {}
   const report: SyncReport = {
     added: Object.keys(hashes).filter((k) => !(k in prevHashes)),
     removed: Object.keys(prevHashes).filter((k) => !(k in hashes)),
@@ -2633,13 +2779,14 @@ function main() {
     unconvertedMdx: docs.unconverted,
     rewrites: imp.rewrites,
     overrides,
-    newPackages,
+    quarantined: imp.quarantined.filter((q) => !overrides.some((o) => o.file === q.file)),
+    newPackages: base ? manifest.packages.filter((p) => !base.packages.includes(p)) : [],
     uiMismatch,
-    uiDrift: prev && prev.upstream.commit === up.commit ? Object.keys(hashes).filter((k) => k.startsWith("components/ui/") && prevHashes[k] && prevHashes[k] !== hashes[k]) : [],
+    uiDrift: prev && prev.upstream.commit === up.commit ? Object.keys(hashes).filter((k) => k.startsWith("components/ui/") && prev.hashes[k] && prev.hashes[k] !== hashes[k]) : [],
     staleGuides: staleGuides(readStamps(), hashes),
   }
-  // A first sync lists every file as added; keep the report readable by summarizing.
-  if (!prev) report.added = [`${report.added.length} files (first sync)`]
+  // No baseline (first sync, or re-sync of the first commit): summarize instead of listing every file.
+  if (!base) report.added = [`${report.added.length} files (initial import)`]
   writeText(fromRoot("reference/manifest.json"), JSON.stringify(manifest, null, 2))
   writeText(fromRoot("reference/SYNC-REPORT.md"), renderReport(report, manifest))
   console.log(`sync done: ${items.length} items, ${imp.files.length} code files, release ${release}`)
@@ -2785,26 +2932,42 @@ export class DemoBoundary extends React.Component<{ path: string; children: Reac
 }
 ```
 
-`app/_site/demo-preview.tsx`:
+`app/_site/demo-client.tsx` — demos load client-side only (`ssr: false`), so a demo that throws (or is a hook-using file without `"use client"`, e.g. upstream `terminal-error.tsx`) cannot break `next build`; `DemoBoundary` catches its runtime errors in the browser:
 
 ```tsx
+"use client"
+
+import * as React from "react"
+import dynamic from "next/dynamic"
 import { demos } from "@/app/_generated/demos"
 import { DemoBoundary } from "./demo-boundary"
 import { DirectionProvider } from "@/components/ui/direction"
 
 type AnyComponent = React.ComponentType<Record<string, never>>
 
-function pick(mod: Record<string, unknown>): AnyComponent | null {
+function pick(mod: Record<string, unknown>): AnyComponent {
   if (typeof mod.default === "function") return mod.default as AnyComponent
   const fn = Object.entries(mod).find(([k, v]) => typeof v === "function" && /^[A-Z]/.test(k))
-  return fn ? (fn[1] as AnyComponent) : null
+  if (!fn) throw new Error("no component export")
+  return fn[1] as AnyComponent
 }
 
-export async function DemoPreview({ path }: { path: string }) {
-  const load = demos[path]
-  if (!load) return <div data-demo-error={path}>Not imported: {path}</div>
-  const Demo = pick(await load())
-  if (!Demo) return <div data-demo-error={path}>No component export: {path}</div>
+const cache = new Map<string, React.ComponentType>()
+function loaderFor(path: string): React.ComponentType {
+  let C = cache.get(path)
+  if (!C) {
+    C = dynamic(() => demos[path]().then(pick), {
+      ssr: false,
+      loading: () => <div data-demo-loading={path} className="text-xs text-muted-foreground">Loading…</div>,
+    })
+    cache.set(path, C)
+  }
+  return C
+}
+
+export function DemoClient({ path }: { path: string }) {
+  if (!demos[path]) return <div data-demo-error={path}>Not imported: {path}</div>
+  const Demo = loaderFor(path)
   const rtl = /-rtl\.tsx$/.test(path)
   const inner = (
     <DemoBoundary path={path}>
@@ -2819,7 +2982,19 @@ export async function DemoPreview({ path }: { path: string }) {
 }
 ```
 
-Executor check: open `node_modules/@base-ui/react/direction-provider` types and confirm the prop name (`direction`); adjust if different.
+`app/_site/demo-preview.tsx` (server-side entry used by pages):
+
+```tsx
+import { DemoClient } from "./demo-client"
+
+export function DemoPreview({ path }: { path: string }) {
+  return <DemoClient path={path} />
+}
+```
+
+Note: Next.js only allows `ssr: false` inside client components — that is why `dynamic` lives in `demo-client.tsx` (see `node_modules/next/dist/docs/` → lazy loading guide). The `cache` keeps one dynamic component per path so re-renders do not remount demos.
+
+(Verified during plan review: `DirectionProvider` takes `direction`; Base UI `Tabs.Panel` supports `keepMounted`.)
 
 - [ ] **Step 3: Source view, markdown, tabs**
 
@@ -3328,7 +3503,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
 **Interfaces:**
 - Produces:
-  - `radixGate(files: { path: string; text: string }[]): { path: string; line: number; match: string }[]`
+  - `radixGate(files: { path: string; text: string }[]): { failures: GateHit[]; warnings: GateHit[] }` with `type GateHit = { path: string; line: number; match: string }`
   - `checkGuide(md: string, tier: "full" | "short", apiProps: Set<string>): string[]` — returns problems.
   - `REQUIRED_SECTIONS = { full: [8 titles], short: ["When to use", "Styling & customization", "Pitfalls", "Offline integration checklist"] }`
   - CLI `npm run verify -- [--no-browser] [--screenshots] [--skip-starters]`
@@ -3345,13 +3520,29 @@ import { describe, expect, it } from "vitest"
 import { radixGate } from "../radix-gate"
 
 describe("radixGate", () => {
-  it("flags asChild, radix imports and IconPlaceholder", () => {
-    const hits = radixGate([{ path: "a.tsx", text: `import * as D from "@radix-ui/react-dialog"\n<Button asChild>\n<IconPlaceholder lucide="X" />` }])
-    expect(hits.map((h) => h.match)).toEqual(["@radix-ui/", "asChild", "IconPlaceholder"])
+  it("fails authored code with Radix patterns", () => {
+    const { failures } = radixGate([{ path: "reference/components/x/snippets/a.tsx", text: `import * as D from "@radix-ui/react-dialog"\n<Button asChild>\n<IconPlaceholder lucide="X" />` }])
+    expect(failures.map((h) => h.match)).toEqual(["@radix-ui/", "asChild", "IconPlaceholder"])
   })
-  it("allows the X column of the radix habits guide", () => {
-    const text = "| Radix habit (X) | Base UI (Y) |\n|---|---|\n| `<Trigger asChild>` | `<Trigger render={<Button />}>` |"
-    expect(radixGate([{ path: "reference/guides/radix-habits-to-avoid.guide.md", text }])).toEqual([])
+  it("ignores asChild inside strings and attribute values", () => {
+    const { failures, warnings } = radixGate([{ path: "app/page.tsx", text: `<Item title="asChild" />\nconst t = "Rename asChild to render"` }])
+    expect(failures).toEqual([])
+    expect(warnings).toEqual([])
+  })
+  it("only warns for generated upstream code, except imports and IconPlaceholder", () => {
+    const { failures, warnings } = radixGate([{ path: "registry/examples/x.tsx", text: `<Slot asChild>\nimport { X } from "@radix-ui/react-slot"` }])
+    expect(warnings.map((h) => h.match)).toEqual(["asChild"])
+    expect(failures.map((h) => h.match)).toEqual(["@radix-ui/"])
+  })
+  it("scans only code fences in markdown and skips lines marked with ❌", () => {
+    const md = "Never use `asChild` here.\n\n```tsx\n<DialogTrigger asChild> // ❌\n<DialogTrigger render={<Button />}>\n```\n\n```tsx\n<PopoverTrigger asChild>\n```"
+    const { failures } = radixGate([{ path: "reference/components/dialog/AI-GUIDE.md", text: md }])
+    expect(failures).toEqual([{ path: "reference/components/dialog/AI-GUIDE.md", line: 9, match: "asChild" }])
+  })
+  it("allows designated files entirely", () => {
+    for (const path of ["reference/guides/radix-habits-to-avoid.guide.md", "reference/target-project-snippet.md", "reference/components/x/docs.official.md", ".claude/skills/shadcn/rules/base-vs-radix.md"]) {
+      expect(radixGate([{ path, text: "```tsx\n<X asChild>\n```" }]).failures).toEqual([])
+    }
   })
 })
 ```
@@ -3385,26 +3576,54 @@ Run: `npx vitest run scripts/verify`
 - [ ] **Step 3: Implement `radix-gate.ts`**
 
 ```ts
-const PATTERNS: [RegExp, string][] = [
-  [/@radix-ui\//, "@radix-ui/"],
-  [/\basChild\b/, "asChild"],
-  [/\bIconPlaceholder\b/, "IconPlaceholder"],
-]
-const ALLOWED = [/^reference\/guides\/radix-habits-to-avoid\.guide\.md$/, /^reference\/official-skills\//, /^\.claude\/skills\//, /^reference\/changelog\//, /\.official\.md$/]
+export type GateHit = { path: string; line: number; match: string }
 
-export function radixGate(files: { path: string; text: string }[]): { path: string; line: number; match: string }[] {
-  const hits: { path: string; line: number; match: string }[] = []
+const IMPORT = /(?:\bfrom\s*|\bimport\s*\(\s*|\bimport\s+)["']@radix-ui\//
+const AS_CHILD_ATTR = /<[A-Za-z][\w.]*(?:\s[^<>]*?)?\sasChild(?=[\s=/>])/
+const ICON = /\bIconPlaceholder\b/
+const ALLOWED = [
+  /^reference\/guides\/radix-habits-to-avoid\.guide\.md$/,
+  /^reference\/target-project-snippet\.md$/,
+  /^reference\/official-skills\//,
+  /^\.claude\/skills\//,
+  /^reference\/changelog\//,
+  /\.official\.md$/,
+]
+const GENERATED = [/^registry\//, /^components\/ui\//]
+
+/** Lines to scan: whole file for code; only fenced code (minus ❌ lines) for Markdown. */
+function scanLines(path: string, text: string): { n: number; line: string }[] {
+  const lines = text.split("\n").map((line, i) => ({ n: i + 1, line }))
+  if (!path.endsWith(".md")) return lines
+  const out: { n: number; line: string }[] = []
+  let inFence = false
+  for (const l of lines) {
+    if (/^\s*(```|~~~)/.test(l.line)) {
+      inFence = !inFence
+      continue
+    }
+    if (inFence && !l.line.includes("❌")) out.push(l)
+  }
+  return out
+}
+
+export function radixGate(files: { path: string; text: string }[]): { failures: GateHit[]; warnings: GateHit[] } {
+  const failures: GateHit[] = []
+  const warnings: GateHit[] = []
   for (const f of files) {
     if (ALLOWED.some((a) => a.test(f.path))) continue
-    f.text.split("\n").forEach((line, i) => {
-      for (const [re, name] of PATTERNS) if (re.test(line)) hits.push({ path: f.path, line: i + 1, match: name })
-    })
+    const generated = GENERATED.some((g) => g.test(f.path))
+    for (const { n, line } of scanLines(f.path, f.text)) {
+      if (IMPORT.test(line)) failures.push({ path: f.path, line: n, match: "@radix-ui/" })
+      if (AS_CHILD_ATTR.test(line)) (generated ? warnings : failures).push({ path: f.path, line: n, match: "asChild" })
+      if (ICON.test(line)) failures.push({ path: f.path, line: n, match: "IconPlaceholder" })
+    }
   }
-  return hits
+  return { failures, warnings }
 }
 ```
 
-Official docs (`*.official.md`), changelog, and vendored skills are allowed because they quote upstream text verbatim (some mention Radix); the gate targets code and authored guidance.
+Rules: authored code must be clean; generated upstream code only fails on things that cannot work (`@radix-ui/*` imports, leftover `IconPlaceholder`) — Radix-looking `asChild` in upstream text is listed as a warning in the verify output for review. Authored Markdown may discuss `asChild` in prose; inside code fences a bad example must carry `❌` on the same line.
 
 - [ ] **Step 4: Implement `consistency.ts`**
 
@@ -3501,6 +3720,7 @@ for (const url of urls) {
     page.on("pageerror", (e) => errors.push(e.message))
     const res = await page.goto(url, { waitUntil: "networkidle" })
     expect(res?.status()).toBe(200)
+    await expect(page.locator("[data-demo-loading]")).toHaveCount(0, { timeout: 30_000 })
     await expect(page.locator("[data-demo-error]")).toHaveCount(0)
     for (const demo of await page.locator("[data-demo]").all()) {
       expect(await demo.evaluate((el) => el.childElementCount > 0 || (el.textContent ?? "").trim().length > 0)).toBe(true)
@@ -3515,6 +3735,7 @@ for (const url of urls) {
 
 ```ts
 import { test, expect } from "@playwright/test"
+import fs from "node:fs"
 
 const OVERLAYS: { route: string; trigger: string }[] = [
   { route: "/components/dialog", trigger: "button" },
@@ -3532,7 +3753,9 @@ const OVERLAYS: { route: string; trigger: string }[] = [
   { route: "/components/command", trigger: "button" },
 ]
 
-for (const o of OVERLAYS) {
+const known = new Set<string>(JSON.parse(fs.readFileSync("app/_generated/routes.json", "utf8")).components.map((n: string) => `/components/${n}`))
+
+for (const o of OVERLAYS.filter((x) => known.has(x.route))) {
   test(`overlay opens and closes: ${o.route}`, async ({ page }) => {
     await page.goto(o.route)
     const demo = page.locator("[data-demo]").first()
@@ -3605,9 +3828,10 @@ step("radix gate", () => {
     ...listFiles(fromRoot("registry")), ...listFiles(fromRoot("components")), ...listFiles(fromRoot("app")),
     ...listFiles(fromRoot("reference"), (f) => /\.(md|tsx|ts)$/.test(f)), ...listFiles(fromRoot("templates"), (f) => !f.includes("node_modules")),
   ].map((f) => ({ path: rel(f), text: readText(f) }))
-  const hits = radixGate(files)
-  for (const h of hits) console.error(`${h.path}:${h.line} ${h.match}`)
-  if (hits.length) throw new Error(`radix gate: ${hits.length} hits`)
+  const { failures, warnings } = radixGate(files)
+  for (const h of warnings) console.warn(`warning ${h.path}:${h.line} ${h.match}`)
+  for (const h of failures) console.error(`${h.path}:${h.line} ${h.match}`)
+  if (failures.length) throw new Error(`radix gate: ${failures.length} failures`)
 })
 step("consistency", () => {
   const problems = runConsistency()
@@ -3626,7 +3850,7 @@ Run: `npx vitest run scripts/verify`
 Expected: PASS.
 
 Run: `npx playwright install chromium && npm run verify -- --skip-starters`
-Expected: all steps pass on the subset. Overlay tests for components not in the subset fail with 404 — run `npx playwright test render.spec.ts` only for now, and record that full overlay coverage is gated in Task 19 Step 3.
+Expected: all steps pass on the subset. Overlay cases for components outside the subset are skipped automatically (route not in `routes.json`); full overlay coverage is gated in Task 19 Step 3.
 
 - [ ] **Step 9: Commit**
 
@@ -3642,15 +3866,15 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 - [ ] **Step 1: Sync the representative subset (spec §11 P1)**
 
 ```bash
-npm run sync -- --only button,dialog,chat,item,chart,accordion --release 0000.00
+npm run sync -- --only button,dialog,chat,item,chart,accordion,login-03,chart-bar-default,forms
 ```
 
-This covers: simple component (button), overlay (dialog), AI Element (chat), IconPlaceholder showcase (`item-example` uses IconPlaceholder), chart component + charts directory (always fully imported), RTL demo (`accordion-rtl`), and blocks (always fully imported).
+This covers: simple component (button), overlay (dialog), AI Element (chat), IconPlaceholder showcase (`item-example`), chart component + one chart (`chart-bar-default`), RTL demo (`accordion-rtl`), one block (`login-03`), and form demos (`forms`).
 
 - [ ] **Step 2: Verify**
 
-Run: `npm run verify -- --skip-starters` then `npx playwright test render.spec.ts`
-Expected: pass. Overlay spec: run only the dialog case: `npx playwright test overlay.spec.ts -g dialog`.
+Run: `npm run verify -- --skip-starters`
+Expected: pass (overlay spec runs only the dialog case, the others are skipped as their routes are not in the subset).
 
 - [ ] **Step 3: base-rhea check**
 
@@ -3754,8 +3978,10 @@ Example row format:
 - reference/guides/forms/react-hook-form.official.md
 - reference/components/field/AI-GUIDE.md
 - reference/components/field/examples.md
-- registry/examples/form-rhf-demo.tsx
+- registry/examples/<a real form-rhf-* demo path from reference/guides/forms/react-hook-form.official.md>
 ```
+
+(Replace the angle-bracket line with an actual path when writing the file; the consistency check rejects paths that do not exist.)
 
 Every listed path must exist (consistency check enforces it).
 
@@ -3861,7 +4087,9 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
 ### Task 22: Guide batches (subagents)
 
-Each batch is one subagent task. Brief per batch: "Write AI-GUIDE.md (+ snippets for full/short tiers) for <items>, following `reference/components/dialog/AI-GUIDE.md` and `reference/components/field/AI-GUIDE.md` as the quality bar, the tier in `reference/categories.json`, the section rules in Task 21 Step 2, and spec §6. Run `npm run sync -- --upstream-dir <clone> --skip-install`, `npm run verify -- --skip-starters --no-browser`, then `npm run guide:stamp -- <item>` per item. Do not edit generated files."
+Each batch is one subagent task. Brief per batch: "Write AI-GUIDE.md (+ snippets for full/short tiers) for <items>, following `reference/components/dialog/AI-GUIDE.md` and `reference/components/field/AI-GUIDE.md` as the quality bar, the tier in `reference/categories.json`, the section rules in Task 21 Step 2, and spec §6. Only create files under `reference/components/<item>/` or `reference/ai-elements/<item>/` (AI-GUIDE.md, snippets/). Do NOT run `npm run sync`, `npm run verify`, `npm run build`, or `guide:stamp` — other batches run in parallel in the same working tree. You may run `npx tsc --noEmit` (read-only) to typecheck your snippets. Do not edit generated files."
+
+Shared-state commands are run by the main agent only, sequentially, after each batch returns: `npm run sync -- --upstream-dir <clone> --skip-install` (adds snippets to the demo map), `npm run verify -- --skip-starters`, then `npm run guide:stamp -- <item>` per item.
 
 Batches (generated-tier items get no guide):
 
