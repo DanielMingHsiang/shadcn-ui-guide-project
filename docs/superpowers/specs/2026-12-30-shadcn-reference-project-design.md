@@ -21,7 +21,7 @@ Build a self-contained, portable reference project that captures **everything of
 
 | Topic | Decision |
 |---|---|
-| Primitive library | **Base UI only** (no Radix, no React Aria) |
+| Primitive library | **Base UI only** (no Radix, no React Aria). Rationale: Base UI is the official shadcn/ui default for new projects since 2026-07-02 (upstream `changelog/2026-07-base-ui-default.mdx`); consumers of this reference are new projects |
 | Component style | **`base-nova` only** — one installed component set. Upstream demos written for other styles are rewritten to it (§5.2) |
 | Language of authored content | **English** for `AGENTS.md`, AI guides, `*.guide.md`, spec/plan. **Traditional Chinese** for `README.md` and `UPDATE-SOP.md` prose (commands stay English) |
 | Scope beyond components | All official content: AI Elements, blocks, chart gallery, theming/dark mode/presets/fonts/Tailwind v4/RTL, forms, helpers, `@shadcn/react`, utils, installation, CLI, registry, MCP, changelog. Framework/CLI/registry/changelog topics are docs only (no demos) |
@@ -29,6 +29,7 @@ Build a self-contained, portable reference project that captures **everything of
 | Underlying library docs (Base UI, Recharts, react-hook-form…) | Not mirrored. Linked, and key props extracted from the installed type definitions in `node_modules` |
 | Authored snippets on website | Yes — rendered in a "Guide patterns" tab |
 | Knowledge persistence | In-repo documents only. `AGENTS.md` is the single AI entry point; `CLAUDE.md` stays `@AGENTS.md` |
+| Radix-era code | Never generated. `AGENTS.md` states the rule "Base UI only — do not produce Radix patterns (`asChild`, `@radix-ui/*` imports, Radix-only props)" and points to `radix-habits-to-avoid.guide.md` |
 | Version control | Local git only, one commit per milestone/sync round; never push |
 
 ## 3. Upstream source map
@@ -165,7 +166,7 @@ Authoring rules:
 Cross-cutting authored guides (in `reference/guides/`):
 - `integrating-into-another-project.guide.md` — how another project should consume this reference: matching `components.json` aliases, what to do if the target uses Radix or another style, copying a component vs installing via CLI, required providers and CSS variables.
 - `choosing-components.guide.md` — decision table across similar components (Dialog/AlertDialog/Sheet/Drawer/Popover, Select/Combobox/NativeSelect/Command, Toast/Alert, …).
-- `base-ui-vs-radix.guide.md` — API differences for agents trained mostly on Radix-era shadcn code.
+- `radix-habits-to-avoid.guide.md` — a "if you are about to write X (Radix-era habit) → write Y (Base UI)" lookup table, for agents whose training data is mostly Radix-era shadcn code. It does not teach Radix; every Y side is verified against installed Base UI types and `components/ui`.
 - Theming, forms, and dark-mode guides only where they add value beyond the official text.
 
 ### 6.1 P3 review criteria (for each batch from a subagent)
