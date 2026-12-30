@@ -25,7 +25,7 @@
 | Select items as inline JSX only | Base UI Select needs an `items` prop on the root for label lookup (see the official rule for placeholder and object values) | base-vs-radix.md → Select |
 | Checkbox `checked="indeterminate"` | `indeterminate` boolean prop + boolean `checked` | consumer-props.md |
 | Slider `onValueCommit` | `onValueCommitted` | consumer-props.md |
-| Slider `defaultValue={[50]}` for a single thumb | `defaultValue={50}`: Base UI takes a plain number for one thumb; ranges stay arrays (`[20, 80]`); controlled `onValueChange` may need a cast | base-vs-radix.md → Slider |
+| Slider value shape | Keep arrays with **this** repo's wrapper: `defaultValue={[50]}` (one thumb), `[20, 80]` (range). The Base UI primitive accepts a plain number, and the official rule says so, but the installed `components/ui/slider.tsx` counts thumbs from an array and falls back to `[min, max]`, so a scalar renders **two** thumbs (verified on `/components/slider`). Controlled `onValueChange` may need a `number[]` cast | base-vs-radix.md → Slider; installed `components/ui/slider.tsx` |
 | Tabs `activationMode="manual"` | Remove it: Base UI tabs are manual by default; `activateOnFocus` on the list opts into automatic | consumer-props.md |
 | TooltipProvider `delayDuration` | `delay` | consumer-props.md |
 | Tooltip `disableHoverableContent` | No equivalent; remove it and accept the behavior change | consumer-props.md |

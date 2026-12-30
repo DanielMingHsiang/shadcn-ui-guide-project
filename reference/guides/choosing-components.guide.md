@@ -29,7 +29,7 @@
 | 2–7 visible choices, single or multiple | [ToggleGroup](../components/toggle-group/AI-GUIDE.md) or [RadioGroup](../components/radio-group/AI-GUIDE.md) | ToggleGroup for compact segmented controls, RadioGroup for labeled form options |
 | On/off setting that applies immediately | [Switch](../components/switch/AI-GUIDE.md) | |
 | Boolean inside a form submitted later, or multiple selection | [Checkbox](../components/checkbox/AI-GUIDE.md) | |
-| A number in a range | [Slider](../components/slider/AI-GUIDE.md) | single thumb takes a plain number in Base UI; ranges use arrays |
+| A number in a range | [Slider](../components/slider/AI-GUIDE.md) | with the installed wrapper always pass arrays (`[50]`, `[20, 80]`) |
 | A date or range | [DatePicker](../components/date-picker/AI-GUIDE.md) (Popover + Calendar) or an inline [Calendar](../components/calendar/AI-GUIDE.md) | |
 | Verification code | [InputOTP](../components/input-otp/AI-GUIDE.md) | |
 | Text with a button, icon or prefix inside the box | [InputGroup](../components/input-group/AI-GUIDE.md) | use `InputGroupInput`, not `Input` |
