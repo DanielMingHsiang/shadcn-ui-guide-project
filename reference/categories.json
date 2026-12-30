@@ -1,0 +1,350 @@
+{
+  "accordion": {
+    "category": "Navigation & layout",
+    "tier": "short"
+  },
+  "ai-elements/chain-of-thought": {
+    "category": "AI Elements",
+    "tier": "short"
+  },
+  "ai-elements/chat": {
+    "category": "AI Elements",
+    "tier": "full"
+  },
+  "ai-elements/checkpoint": {
+    "category": "AI Elements",
+    "tier": "short"
+  },
+  "ai-elements/confirmation": {
+    "category": "AI Elements",
+    "tier": "short"
+  },
+  "ai-elements/context": {
+    "category": "AI Elements",
+    "tier": "short"
+  },
+  "ai-elements/file-tree": {
+    "category": "AI Elements",
+    "tier": "short"
+  },
+  "ai-elements/inline-citation": {
+    "category": "AI Elements",
+    "tier": "short"
+  },
+  "ai-elements/message": {
+    "category": "AI Elements",
+    "tier": "full"
+  },
+  "ai-elements/model-selector": {
+    "category": "AI Elements",
+    "tier": "short"
+  },
+  "ai-elements/plan": {
+    "category": "AI Elements",
+    "tier": "short"
+  },
+  "ai-elements/prompt-input": {
+    "category": "AI Elements",
+    "tier": "full"
+  },
+  "ai-elements/queue": {
+    "category": "AI Elements",
+    "tier": "short"
+  },
+  "ai-elements/reasoning": {
+    "category": "AI Elements",
+    "tier": "short"
+  },
+  "ai-elements/sources": {
+    "category": "AI Elements",
+    "tier": "short"
+  },
+  "ai-elements/stack-trace": {
+    "category": "AI Elements",
+    "tier": "short"
+  },
+  "ai-elements/subagent": {
+    "category": "AI Elements",
+    "tier": "short"
+  },
+  "ai-elements/suggestion": {
+    "category": "AI Elements",
+    "tier": "short"
+  },
+  "ai-elements/task": {
+    "category": "AI Elements",
+    "tier": "short"
+  },
+  "ai-elements/terminal": {
+    "category": "AI Elements",
+    "tier": "short"
+  },
+  "ai-elements/test-results": {
+    "category": "AI Elements",
+    "tier": "short"
+  },
+  "ai-elements/tool": {
+    "category": "AI Elements",
+    "tier": "full"
+  },
+  "alert": {
+    "category": "Feedback",
+    "tier": "short"
+  },
+  "alert-dialog": {
+    "category": "Overlay",
+    "tier": "short"
+  },
+  "aspect-ratio": {
+    "category": "Navigation & layout",
+    "tier": "generated"
+  },
+  "attachment": {
+    "category": "AI",
+    "tier": "short"
+  },
+  "avatar": {
+    "category": "Data display",
+    "tier": "short"
+  },
+  "badge": {
+    "category": "Data display",
+    "tier": "short"
+  },
+  "breadcrumb": {
+    "category": "Navigation & layout",
+    "tier": "short"
+  },
+  "bubble": {
+    "category": "AI",
+    "tier": "short"
+  },
+  "button": {
+    "category": "Actions",
+    "tier": "short"
+  },
+  "button-group": {
+    "category": "Actions",
+    "tier": "short"
+  },
+  "calendar": {
+    "category": "Selection",
+    "tier": "full"
+  },
+  "card": {
+    "category": "Data display",
+    "tier": "short"
+  },
+  "carousel": {
+    "category": "Data display",
+    "tier": "short"
+  },
+  "chart": {
+    "category": "Data display",
+    "tier": "full"
+  },
+  "checkbox": {
+    "category": "Form",
+    "tier": "short"
+  },
+  "code-block": {
+    "category": "AI",
+    "tier": "short"
+  },
+  "collapsible": {
+    "category": "Navigation & layout",
+    "tier": "short"
+  },
+  "combobox": {
+    "category": "Selection",
+    "tier": "full"
+  },
+  "command": {
+    "category": "Selection",
+    "tier": "full"
+  },
+  "context-menu": {
+    "category": "Overlay",
+    "tier": "short"
+  },
+  "data-table": {
+    "category": "Data display",
+    "tier": "full"
+  },
+  "date-picker": {
+    "category": "Selection",
+    "tier": "full"
+  },
+  "dialog": {
+    "category": "Overlay",
+    "tier": "full"
+  },
+  "direction": {
+    "category": "Navigation & layout",
+    "tier": "generated"
+  },
+  "drawer": {
+    "category": "Overlay",
+    "tier": "full"
+  },
+  "dropdown-menu": {
+    "category": "Overlay",
+    "tier": "full"
+  },
+  "empty": {
+    "category": "Data display",
+    "tier": "short"
+  },
+  "field": {
+    "category": "Form",
+    "tier": "full"
+  },
+  "hover-card": {
+    "category": "Overlay",
+    "tier": "short"
+  },
+  "input": {
+    "category": "Form",
+    "tier": "short"
+  },
+  "input-group": {
+    "category": "Form",
+    "tier": "short"
+  },
+  "input-otp": {
+    "category": "Form",
+    "tier": "short"
+  },
+  "item": {
+    "category": "Data display",
+    "tier": "short"
+  },
+  "kbd": {
+    "category": "Data display",
+    "tier": "generated"
+  },
+  "label": {
+    "category": "Form",
+    "tier": "generated"
+  },
+  "marker": {
+    "category": "AI",
+    "tier": "short"
+  },
+  "menubar": {
+    "category": "Overlay",
+    "tier": "short"
+  },
+  "message": {
+    "category": "AI",
+    "tier": "short"
+  },
+  "message-scroller": {
+    "category": "AI",
+    "tier": "full"
+  },
+  "native-select": {
+    "category": "Selection",
+    "tier": "short"
+  },
+  "navigation-menu": {
+    "category": "Navigation & layout",
+    "tier": "short"
+  },
+  "pagination": {
+    "category": "Navigation & layout",
+    "tier": "short"
+  },
+  "popover": {
+    "category": "Overlay",
+    "tier": "short"
+  },
+  "progress": {
+    "category": "Feedback",
+    "tier": "short"
+  },
+  "questionnaire": {
+    "category": "AI",
+    "tier": "short"
+  },
+  "radio-group": {
+    "category": "Form",
+    "tier": "short"
+  },
+  "resizable": {
+    "category": "Navigation & layout",
+    "tier": "short"
+  },
+  "scroll-area": {
+    "category": "Navigation & layout",
+    "tier": "short"
+  },
+  "select": {
+    "category": "Selection",
+    "tier": "full"
+  },
+  "separator": {
+    "category": "Navigation & layout",
+    "tier": "generated"
+  },
+  "sheet": {
+    "category": "Overlay",
+    "tier": "full"
+  },
+  "sidebar": {
+    "category": "Navigation & layout",
+    "tier": "full"
+  },
+  "skeleton": {
+    "category": "Data display",
+    "tier": "generated"
+  },
+  "slider": {
+    "category": "Form",
+    "tier": "short"
+  },
+  "spinner": {
+    "category": "Feedback",
+    "tier": "generated"
+  },
+  "switch": {
+    "category": "Form",
+    "tier": "short"
+  },
+  "table": {
+    "category": "Data display",
+    "tier": "short"
+  },
+  "tabs": {
+    "category": "Navigation & layout",
+    "tier": "full"
+  },
+  "textarea": {
+    "category": "Form",
+    "tier": "short"
+  },
+  "toast": {
+    "category": "Feedback",
+    "tier": "full"
+  },
+  "toggle": {
+    "category": "Selection",
+    "tier": "short"
+  },
+  "toggle-group": {
+    "category": "Selection",
+    "tier": "short"
+  },
+  "tooltip": {
+    "category": "Overlay",
+    "tier": "short"
+  },
+  "trace": {
+    "category": "AI",
+    "tier": "short"
+  },
+  "typography": {
+    "category": "Data display",
+    "tier": "short"
+  }
+}
