@@ -1,7 +1,7 @@
 # shadcn/ui Reference Project — Design Spec
 
 - Date: 2026-12-30
-- Status: Draft rev 4 (self-review + independent review incorporated)
+- Status: Draft rev 5 (self-review + two independent reviews incorporated)
 - Baseline: shadcn CLI 4.24.1, Next.js 16.5.3, style `base-nova` (Base UI primitives), upstream `shadcn-ui/ui` `main` as probed on 2026-12-30
 
 ## 1. Purpose
@@ -11,18 +11,20 @@ Build a self-contained, portable reference project that captures the official sh
 **Operating environment of consumers: offline.** Target projects are developed in an environment without internet access but **with an internal npm mirror** (`npm install` works; `ui.shadcn.com`, GitHub, and MCP do not). Therefore this repo is both:
 
 1. the **knowledge source** that replaces online docs, `shadcn docs`, `shadcn search`, `shadcn view`, and the shadcn MCP server; and
-2. the **component source** that replaces `shadcn add`: target projects copy files from `components/ui`, `hooks`, `lib`, and `registry/` and install the listed npm packages from the mirror.
+2. the **component source** that replaces online `shadcn add`: primarily as a **local, offline shadcn registry** (`npx shadcn add <REF_ROOT>/public/r/<item>.json`, the CLI accepts local paths), with manual copying per `deps.md` as the fallback (§5.3); and
+3. the **project starter**: offline `shadcn init` is impossible, so ready-made Next.js and Vite starters are provided (§6.6).
 
 A minimal website exists to prove every example compiles and renders.
 
 ### Success criteria
 
 1. Every upstream item in the source map (§3) is present, or listed in `reference/SYNC-REPORT.md` with the reason. Nothing is dropped silently.
-2. Every item page has an `AI-GUIDE.md` meeting §6, with compiled, rendered authored snippets.
+2. Every item page meets its guide tier (§6.1) with compiled, rendered authored snippets.
 3. `npm run verify` passes: typecheck, build, Playwright render + overlay smoke checks, Radix-pattern gate, consistency checks.
-4. A fresh AI session with no prior context, reading only this repo, correctly answers "how do I update this project?" and "how do I use Dialog with a form in an offline project?".
+4. A fresh AI session with no prior context, reading only this repo, correctly answers a fixed set of 6–8 questions in `scripts/verify/qa.md` (English and Chinese), including "how do I update this project?", "how do I use Dialog with a form in an offline project?", "how do I start a new Vite project?", and "the target project's Button is customized — how do I add a new variant safely?".
 5. The project works after being copied anywhere with only Node and npm (internal mirror is enough). Nothing depends on agent memory, absolute paths, global tools, env vars, or network — except `npm run sync`, which runs on a connected machine.
 6. Re-running sync at the same upstream commit produces no diff, except the two documented exceptions in §5.1.
+7. Both starters (Next.js, Vite) install from the npm mirror and build with no network access beyond npm, and items install into them from the local registry offline.
 
 ## 2. Decisions (agreed with user)
 
@@ -31,6 +33,15 @@ A minimal website exists to prove every example compiles and renders.
 | Primitive library | **Base UI only**. Rationale: official shadcn/ui default for new projects since 2026-07-02 (upstream `changelog/2026-07-base-ui-default.mdx`); consumers are new projects |
 | Component style | **`base-nova` only**; demos written for other styles are rewritten to it (§5.2) |
 | Consumer environment | Offline with internal npm mirror (see §1) |
+| Agent tools | **Claude Code only.** Entry: `CLAUDE.md` → `@AGENTS.md`; skills in `.claude/skills/`. No Codex/Cursor/Copilot entry files |
+| Target frameworks | **Next.js (App Router) and Vite (React)**, both verified via starters. Component/demo code is framework-agnostic; Next-specific notes (`"use client"`, `next/link`, `next/image`, RSC) are called out in guides with the Vite equivalent. Other frameworks: official docs only, marked "unverified" |
+| Install path in target projects | Local offline registry first (§5.3); manual copy per `deps.md` as fallback |
+| Reference location in target projects | Kept as one shared read-only checkout, by convention a sibling folder `../shadcn-reference`. The paste-ready snippet uses a `<REF_ROOT>` placeholder set once per project, and the target project adds it to Claude Code via `additionalDirectories` in `.claude/settings.json` (documented) |
+| AI Elements and charts | **In full scope**: full guides for AI Elements; all 70 charts adapted to Base UI |
+| Guide tiers | Full / short / generated-only (§6.1) |
+| Quality calibration | Delegated to the main agent (no owner sample review); mechanical gates + §6.4 judgment criteria |
+| Versioning | Each sync round gets a release tag `YYYY.MM` (suffix `.N` if repeated) in `manifest.json`, `CHANGELOG.md`, README and the website home. Update cadence: on owner request; `UPDATE-SOP.md` suggests checking when upstream publishes a new changelog entry |
+| Version policy vs target projects | `reference/VERSIONS.md` lists the verified versions (Next, React, Vite, Tailwind, `@base-ui/react`, lucide, …). Target project's own `package.json` wins; if a copied item needs a newer dependency, the agent states it and asks before upgrading |
 | Official agent skills | Vendored from upstream `skills/` and installed in this repo; their network-dependent commands are overridden by offline rules in `AGENTS.md` (§6.3). MCP is documented but marked unusable offline |
 | Language | **English** for `AGENTS.md`, guides, spec/plan. **Traditional Chinese** for `README.md` and `UPDATE-SOP.md` prose (commands stay English) |
 | Scope | All official content relevant to new Base UI projects (§3), with an explicit exclusion list (§3.3) |
@@ -76,7 +87,7 @@ Repository `https://github.com/shadcn-ui/ui` (MIT; attribution in `reference/LIC
 | `apps/v4/registry/bases/base/blocks/*` | 30 blocks | `registry/blocks/` | |
 | `apps/v4/registry/new-york-v4/charts/*.tsx` | 70 charts | `registry/charts/` | **No Base UI variant upstream.** Rewritten to base components and labeled **adapted**, not official (§5.2) |
 | Site-internal files demos import | by transitive import scan | `registry/_support/` | Copied verbatim, imports rewritten |
-| `skills/shadcn/**` | 1 skill (SKILL.md, cli, customization, rules/{base-vs-radix,composition,forms,icons,styling,chat,ui-sdk}, …) | `.claude/skills/shadcn/` and `.agents/skills/shadcn/` | Installed copy for agents working in this repo; also the copy source for target projects |
+| `skills/shadcn/**` | 1 skill (SKILL.md, cli, customization, rules/{base-vs-radix,composition,forms,icons,styling,chat,ui-sdk}, …) | `.claude/skills/shadcn/` | Installed copy for agents working in this repo; also the copy source for target projects |
 | `skills/migrate-radix-to-base/**` | 1 skill (class mapping, consumer props, overlays, menus, …) | `reference/official-skills/migrate-radix-to-base/` | Reference material backing `radix-habits-to-avoid.guide.md`; not installed as an active skill |
 
 Skills are vendored from the git commit (deterministic) rather than via `npx skills add`, which produces the same files but from a moving target.
@@ -95,13 +106,16 @@ my-shadcn-ui-nextjs/
 ├── UPDATE-SOP.md          Update procedure (繁中 + English commands)
 ├── CHANGELOG.md           One entry per sync round
 ├── .nvmrc
-├── .claude/skills/shadcn/ .agents/skills/shadcn/   vendored official skill (generated)
+├── .claude/skills/shadcn/  vendored official skill (generated)
+├── public/r/*.json         generated local offline registry (§5.3)
+├── templates/starter-next/ templates/starter-vite/   authored starters (§6.6)
 ├── reference/
 │   ├── llms.txt           llms.txt-format entry for agents
 │   ├── INDEX.md           One line per item: name, one-line purpose, guide path, ~tokens
 │   ├── TASKS.md           Authored: task → files ("login page", "form + validation", "data table", …)
 │   ├── manifest.json      Upstream commit, CLI version, file hashes, per-item files, per-guide inputs
 │   ├── SYNC-REPORT.md
+│   ├── VERSIONS.md        generated verified-version matrix
 │   ├── categories.json    Authored
 │   ├── LICENSE-shadcn.md
 │   ├── components/<name>/
@@ -124,7 +138,7 @@ my-shadcn-ui-nextjs/
 └── scripts/sync/  scripts/verify/
 ```
 
-Ownership: **generated** = `registry/**`, `**/*.official.md`, `**/{api,examples,deps}.md`, `reference/{llms.txt,INDEX.md,manifest.json,SYNC-REPORT.md}`, `reference/{blocks,charts,changelog,official-skills}/**`, generated columns of `tokens.md`, vendored skills, `components/ui/**`, CLI-installed `hooks/`/`lib/`, route index. **Authored** = everything else. Sync writes only generated paths. Generated paths are excluded from ESLint/Prettier (diffs reflect upstream only) but are still gated by `tsc` and `next build`.
+Ownership: **generated** = `registry/**`, `registry.json`, `public/r/**`, `reference/VERSIONS.md`, `**/*.official.md`, `**/{api,examples,deps}.md`, `reference/{llms.txt,INDEX.md,manifest.json,SYNC-REPORT.md}`, `reference/{blocks,charts,changelog,official-skills}/**`, generated columns of `tokens.md`, vendored skills, `components/ui/**`, CLI-installed `hooks/`/`lib/`, route index. **Authored** = everything else. Sync writes only generated paths. Generated paths are excluded from ESLint/Prettier (diffs reflect upstream only) but are still gated by `tsc` and `next build`.
 
 Pages without a single matching ui file (data-table, date-picker, typography, AI Elements) are still item pages; `deps.md` lists the files they compose.
 
@@ -143,7 +157,8 @@ Pages without a single matching ui file (data-table, date-picker, typography, AI
 4. **Install components**: every item in upstream `registry/bases/base/ui`, explicitly by name (the probe showed `add --all` installed 63 of 65, e.g. `sonner` missing); mismatches reported.
 5. **Dependencies**: scan imports of generated files; `npm install --save-exact` missing packages; record per-item npm deps in `deps.md`.
 6. **Generate** `api.md`, `examples.md`, `deps.md`, `tokens.md` generated columns, `INDEX.md`, `llms.txt`, `manifest.json`, route index.
-7. **Report** `SYNC-REPORT.md`: added/removed/changed items, exclusions, import failures, unconverted MDX, rewrites/adaptations, new packages, ui drift, and guides needing review.
+7. **Local registry**: build `public/r/*.json` (§5.3).
+8. **Report** `SYNC-REPORT.md`: added/removed/changed items, exclusions, import failures, unconverted MDX, rewrites/adaptations, new packages, ui drift, and guides needing review.
 
 Fails loudly if a source-map path is missing upstream.
 
@@ -168,6 +183,14 @@ Fails loudly if a source-map path is missing upstream.
 
 AI demos: `ai`, `@ai-sdk/react`, `@shadcn/helpers`, `@shadcn/react` installed. Upstream chat demos use a scripted mock transport (`createChat(...).transport(...)`), so they run without a backend. Any demo needing a live endpoint renders static state and is marked "requires backend".
 
+### 5.3 Local offline registry
+
+The repo is also a shadcn registry: a generated `registry.json` describes every ui item, hook, lib, block, and selected examples, and `shadcn build` writes `public/r/<item>.json`. `registryDependencies` point to local file paths (`<REF_ROOT>/public/r/<dep>.json`), never to `ui.shadcn.com`, so `npx shadcn add <REF_ROOT>/public/r/dialog.json` installs the item, its dependencies, npm packages (from the mirror), and CSS variables with no other network access.
+
+`<REF_ROOT>` handling: items are built with relative/placeholder dependency references; the offline guide documents the one command to resolve them for a given location (decided in the P1 spike: relative paths if the CLI resolves them, otherwise a small `scripts/registry-localize` that rewrites paths for the current location).
+
+**P1 spike gate**: with network disabled for the shadcn host, install button, dialog, and one block into a fresh starter. If it works, the registry is the primary path. If not, the registry is dropped and manual copy per `deps.md` is the documented path; the spec's other parts are unaffected.
+
 ## 6. Authored layer
 
 ### 6.1 `AI-GUIDE.md` (every item under `components/` and `ai-elements/`)
@@ -186,6 +209,8 @@ Header: "Non-official guidance. Official docs (`docs.official.md`) and API (`api
 7. Pitfalls (Base UI specifics; Radix habits)
 8. Offline integration checklist (files to copy from `deps.md`, npm packages, providers, CSS variables, aliases)
 
+**Tiers.** *Full form* for ~20 complex or heavily used items (e.g. form/field, dialog, sheet, drawer, combobox, select, command, data-table, sidebar, date-picker, calendar, dropdown-menu, tabs, toast, chart, and the core AI Elements such as chat, message, prompt-input, tool). *Short form* for the rest that carry real usage decisions. *Generated-only* (no AI-GUIDE; `docs.official.md` + `api.md` + `examples.md` suffice) for trivial items. Tier per item is recorded in `categories.json` (`tier: full|short|generated`) and decided at the start of P3.
+
 **Short form** for simple, stateless, sub-component-free items (e.g. kbd, separator, skeleton, aspect-ratio, label, spinner): sections 1, 4, 7, 8 only. The list is decided in P3 and recorded in `categories.json` (`form: "short"`).
 
 Rules: quote official sources by path; every prop named must exist in `api.md`/installed types (checked); code in sections 3–5 lives in `snippets/*.tsx`, compiled and rendered; do not restate rules already in the vendored official skill — link to them.
@@ -200,11 +225,23 @@ Rules: quote official sources by path; every prop named must exist in `api.md`/i
 
 ### 6.3 Offline rules in `AGENTS.md`
 
-Overrides for the vendored skill: `shadcn docs` / `search` / `view` / `add` / MCP are unavailable offline → use, respectively, `docs.official.md` + `api.md`, `INDEX.md`/`TASKS.md`, `registry/`, copying per `deps.md`. `shadcn info` is local and allowed. The same rules are included in the paste-ready snippet for target projects.
+Overrides for the vendored skill: `shadcn docs` / `search` / `view` / MCP and `shadcn add <name>` (online registry) are unavailable offline → use, respectively, `docs.official.md` + `api.md`, `INDEX.md`/`TASKS.md`, `registry/`, and `shadcn add <REF_ROOT>/public/r/<item>.json` (local registry) or copying per `deps.md`. `shadcn info` is local and allowed. The same rules are included in the paste-ready snippet for target projects.
 
 ### 6.4 P3 review criteria
 
 Required sections for the form present; prop names verifiable; snippets compile and render; pitfalls concrete; no contradiction with official docs or the official skill. Failing guides go back to the writer with specific failures.
+
+### 6.5 Rules for agents in target projects (in the paste-ready snippet)
+
+1. The target project's installed code defines the API; the reference provides patterns.
+2. Never overwrite an existing `components/ui/*` file in the target project. Diff against the reference first and ask the user.
+3. Upgrades: diff the target's file against the old and new reference versions and merge, preserving local customizations.
+4. Prefer installing from the local registry; fall back to copying per `deps.md`.
+5. Offline overrides from §6.3 apply.
+
+### 6.6 Starters
+
+`templates/starter-next/` and `templates/starter-vite/`: minimal projects with `components.json` (rsc true/false respectively), `globals.css` tokens, `lib/utils`, providers (Tooltip, theme), Button installed, and a README. Verified by `verify` (install + build). The offline guide shows: copy starter → `npm install` (mirror) → add items from the local registry.
 
 ## 7. Website (`app/`) — option C
 
@@ -223,6 +260,8 @@ Required sections for the form present; prop names verifiable; snippets compile 
 5. Radix-pattern gate: no `asChild`, `@radix-ui/`, or `IconPlaceholder` in any generated or authored code (exceptions only inside the Radix-habits guide's "X" column and vendored official skill files).
 6. Consistency: required guide sections per form; referenced paths/props exist; `INDEX.md`/`llms.txt` match the filesystem; every source-map item present or reported.
 
+7. Starters: `npm install` + build for `templates/starter-next` and `templates/starter-vite`; local-registry install of a sample item into a temp copy of each.
+
 Steps 3–4 need `npx playwright install chromium`; on an offline machine without browsers, `npm run verify -- --no-browser` runs steps 1, 2, 5, 6.
 
 ## 9. Update SOP (`UPDATE-SOP.md`, referenced from `AGENTS.md`)
@@ -235,7 +274,7 @@ On a **connected** machine:
 3. Read `SYNC-REPORT.md`; summarize changes for the user before authoring.
 4. Authored layer: guides for new items; revise flagged guides (only affected parts); archive removed items; update `categories.json` and `TASKS.md`.
 5. `npm run verify`.
-6. `CHANGELOG.md` entry; local git commit.
+6. Set the release tag; `CHANGELOG.md` entry; local git commit.
 7. Transfer the repo to the offline environment (copy or git bundle); there run `npm install` against the mirror.
 
 Also documents failed-sync recovery (`git checkout -- <generated paths>`), upstream path restructuring (update source map, re-run), and the §5.1 exceptions.
@@ -249,10 +288,10 @@ No absolute paths, memory, global tools, or env vars. Node pinned via `.nvmrc` a
 | Phase | Work | Executor | Exit gate |
 |---|---|---|---|
 | P0 Baseline | Commit current scaffold | Main agent | Clean tree |
-| P1 Infrastructure | Source map, sync, MDX conversion, rewrites (rhea/RTL/IconPlaceholder/charts), dep scan, generators, website shell, verify | Main agent | `sync` + `verify` green on a subset: one simple component, one overlay, one AI Element, one block, one chart, one RTL demo, one IconPlaceholder showcase |
+| P1 Infrastructure | Source map, sync, MDX conversion, rewrites (rhea/RTL/IconPlaceholder/charts), dep scan, generators, website shell, verify | Main agent | `sync` + `verify` green on a subset: one simple component, one overlay, one AI Element, one block, one chart, one RTL demo, one IconPlaceholder showcase; local-registry spike (§5.3) decided |
 | P2 Official import | Full import; fix or report every failure | Main agent | Full `verify` green; report has no unexplained items |
 | P3 Authored layer | AI-GUIDEs, hook guides, cross-cutting guides, `TASKS.md`, `categories.json`, snippets, tokens usage column | Subagents, batches of ~8–10 related items, ≤4–5 concurrent; main agent reviews (§6.4) | Consistency green; user update per batch |
-| P4 Finish | Root docs, offline snippet, full verify, context-free Q&A test, SOP dry run (same commit → no diff beyond §5.1) | Main agent + one test subagent | All success criteria met |
+| P4 Finish | Root docs, offline snippet, starters (Next + Vite) verified, full verify, context-free Q&A test, SOP dry run (same commit → no diff beyond §5.1) | Main agent + one test subagent | All success criteria met |
 
 Progress lives in git commits and the implementation plan file.
 
@@ -267,4 +306,4 @@ Progress lives in git commits and the implementation plan file.
 
 ## 13. Out of scope
 
-Radix/React Aria/ui-sdk variants; styles other than `base-nova`; mirroring third-party docs; community examples; MCP setup; deep e2e tests; search and theme switching on the website; new-project acceptance test; pushing to a remote; deploying the website.
+Radix/React Aria/ui-sdk variants; styles other than `base-nova`; mirroring third-party docs; community examples; MCP setup; deep e2e tests; search and theme switching on the website; new-project acceptance test; entry files for agent tools other than Claude Code; verified support for frameworks other than Next.js and Vite; pushing to a remote; deploying the website.
