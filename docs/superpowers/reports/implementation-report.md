@@ -16,7 +16,7 @@
 
 ```bash
 cd D:/My-Folder/workspace-v2/my-shadcn-ui-nextjs
-git log --oneline master..feat/reference-project | head -50   # 所有變更
+git log --oneline -60                                           # 所有變更
 npm run dev                                                    # 打開 http://localhost:3000 瀏覽網站
 ```
 
