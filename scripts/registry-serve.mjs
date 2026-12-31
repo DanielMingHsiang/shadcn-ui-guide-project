@@ -35,7 +35,15 @@ export function createRegistryServer(root) {
   })
 }
 
-const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+// Compare real paths: started through a symlink/junction, argv[1] and import.meta.url can differ.
+const real = (p) => {
+  try {
+    return fs.realpathSync(p)
+  } catch {
+    return path.resolve(p)
+  }
+}
+const isMain = !!process.argv[1] && real(process.argv[1]) === real(fileURLToPath(import.meta.url))
 if (isMain) {
   const port = Number(process.argv[2] ?? DEFAULT_PORT)
   const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "public")

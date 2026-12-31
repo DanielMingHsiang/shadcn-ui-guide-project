@@ -43,13 +43,33 @@ export function rtlComponentsConfig<T extends ComponentsJson>(cfg: T): T {
  * Install the RTL-transformed copies (logical classes such as ms-auto / text-start) used by the
  * upstream *-rtl demos. Temporarily switches components.json, always restores it.
  */
-export function installUiRtl(names: string[]): void {
-  const file = fromRoot("components.json")
-  const original = readText(file)
-  fs.writeFileSync(file, JSON.stringify(rtlComponentsConfig(JSON.parse(original)), null, 2) + "\n")
+const BACKUP = "components.json.sync-backup"
+
+/**
+ * If a previous sync was killed while components.json was switched to RTL (Ctrl+C during
+ * installUiRtl; `finally` does not run for a SIGINT during execFileSync), restore it.
+ */
+export function recoverComponentsJson(dir: string): boolean {
+  const backup = path.join(dir, BACKUP)
+  if (!fs.existsSync(backup)) return false
+  fs.copyFileSync(backup, path.join(dir, "components.json"))
+  fs.rmSync(backup)
+  return true
+}
+
+/** Run `fn` with components.json switched to the RTL config; always restores (backup file survives hard kills). */
+export function withRtlComponentsJson(dir: string, fn: () => void): void {
+  const file = path.join(dir, "components.json")
+  const backup = path.join(dir, BACKUP)
+  fs.copyFileSync(file, backup)
+  fs.writeFileSync(file, JSON.stringify(rtlComponentsConfig(JSON.parse(readText(file))), null, 2) + "\n")
   try {
-    installUi(names)
+    fn()
   } finally {
-    fs.writeFileSync(file, original)
+    recoverComponentsJson(dir)
   }
+}
+
+export function installUiRtl(names: string[]): void {
+  withRtlComponentsJson(repoRoot(), () => installUi(names))
 }

@@ -1,5 +1,4 @@
 import fs from "node:fs"
-import os from "node:os"
 import path from "node:path"
 import { execFileSync } from "node:child_process"
 import { CODE, OUT, UPSTREAM_REPO } from "./config"
@@ -7,11 +6,13 @@ import { addSparsePaths, fetchUpstream } from "./fetch-upstream"
 import { importCode, parseBlockRegistry } from "./import-code"
 import { applyOverrides } from "./overrides"
 import { convertDocs } from "./docs"
-import { parseUiItemNames, installUi, installUiRtl, reconcileUi } from "./ui-install"
-import { scanPackages, installPackages, importSpecifiers, upstreamInstallSpecs } from "./deps-scan"
+import { parseUiItemNames, installUi, installUiRtl, reconcileUi, recoverComponentsJson } from "./ui-install"
+import { scanPackages, installPackages, importSpecifiers, upstreamInstallSpecs, cssImportedPackages, unusedDependencies } from "./deps-scan"
 import { pinExactVersions } from "../lib/pin-versions"
 import { genRegistry, mirrorRegistryAssets } from "./gen-registry"
 import { referencedPublicAssets } from "./public-assets"
+import { isGeneratedReferenceFile } from "./generated-paths"
+import { withTempDir } from "../lib/tempdir"
 import { extractApi, renderApiMd } from "./gen-api"
 import { renderExamplesMd, renderDepsMd, type ItemDeps } from "./gen-item-files"
 import { renderIndexMd, renderLlmsTxt, renderDemoMap } from "./gen-indexes"
@@ -31,12 +32,12 @@ function arg(name: string): string | undefined {
 const flag = (name: string) => process.argv.includes(`--${name}`)
 
 const GENERATED_DIRS = ["registry", "reference/changelog", "reference/blocks", "reference/charts", "reference/official-skills", ".claude/skills/shadcn", "app/_generated", "public/r"]
-const GENERATED_FILE = /(docs\.official|api|examples|deps)\.md$|\.official\.md$/
+
 
 function clean(prev: Manifest | null) {
   for (const a of prev?.publicAssets ?? []) fs.rmSync(fromRoot("public", a), { force: true })
   for (const d of GENERATED_DIRS) fs.rmSync(fromRoot(d), { recursive: true, force: true })
-  for (const f of listFiles(fromRoot("reference"), (f) => GENERATED_FILE.test(f))) fs.rmSync(f)
+  for (const f of listFiles(fromRoot("reference"), (f) => isGeneratedReferenceFile(f))) fs.rmSync(f)
   fs.rmSync(fromRoot("registry.json"), { force: true })
 }
 
@@ -60,6 +61,7 @@ async function main() {
 
   // Reuse this checkout for later runs: npm run sync -- --upstream-dir <path> (e.g. --print-hash, --skip-install).
   console.log(`upstream checkout: ${up.dir} @ ${up.commit}`)
+  if (recoverComponentsJson(root)) console.log("restored components.json left switched by an interrupted sync")
   clean(prev)
 
   // 3. code
@@ -203,7 +205,17 @@ async function main() {
     const v = versionOf(p)
     if (v) versions[p] = v
   }
-  writeText(fromRoot("reference/VERSIONS.md"), renderVersionsMd(versions))
+  const starterVersions: Record<string, Record<string, string>> = {}
+  for (const st of ["starter-next", "starter-vite"]) {
+    const pjPath = fromRoot("templates", st, "package.json")
+    if (!fs.existsSync(pjPath)) continue
+    const spj = JSON.parse(readText(pjPath))
+    const all: Record<string, string> = { ...spj.devDependencies, ...spj.dependencies }
+    starterVersions[st] = Object.fromEntries(Object.keys(versions).concat("vite").filter((k) => all[k]).map((k) => [k, all[k]]))
+  }
+  // "vite" in the reference column is only a transitive dev dependency (vitest); show it per starter instead.
+  delete versions.vite
+  writeText(fromRoot("reference/VERSIONS.md"), renderVersionsMd(versions, starterVersions))
 
   // 10. demo map + routes
   const blockPages = imp.files.filter((f) => /^registry\/blocks\/[^/]+\/page\.tsx$/.test(f))
@@ -237,7 +249,7 @@ async function main() {
   writeText(fromRoot("reference/LICENSE-shadcn.md"), readText(path.join(up.dir, "LICENSE.md")))
   const generated = [
     ...listFiles(fromRoot("registry")), ...listFiles(fromRoot("app/_generated")), ...listFiles(fromRoot(".claude/skills/shadcn")),
-    ...listFiles(fromRoot("reference"), (f) => GENERATED_FILE.test(f) || /reference[\\/](changelog|blocks|charts|official-skills)[\\/]/.test(f)),
+    ...listFiles(fromRoot("reference"), (f) => isGeneratedReferenceFile(f) || /reference[\\/](changelog|blocks|charts|official-skills)[\\/]/.test(f)),
     fromRoot("reference/INDEX.md"), fromRoot("reference/llms.txt"), fromRoot("reference/VERSIONS.md"), fromRoot("reference/theming/tokens.md"),
     ...allUi,
     ...listFiles(fromRoot("components", "ui-rtl")),
@@ -277,6 +289,14 @@ async function main() {
     overrides,
     quarantined: imp.quarantined.filter((q) => !overrides.some((o) => o.file === q.file)),
     newPackages: base ? manifest.packages.filter((p) => !base.packages.includes(p)) : [],
+    unusedPackages: (() => {
+      const codeRoots = ["registry", "components", "hooks", "lib", "app"].flatMap((d) => listFiles(fromRoot(d), (f) => /\.(tsx?|mjs)$/.test(f)))
+      const used = new Set([
+        ...scanPackages([...codeRoots, ...listFiles(fromRoot("reference"), (f) => /[\\/]snippets[\\/][^\\/]+\.tsx$/.test(f))]),
+        ...cssImportedPackages(readText(fromRoot("app/globals.css"))),
+      ])
+      return unusedDependencies(JSON.parse(readText(fromRoot("package.json"))).dependencies ?? {}, used)
+    })(),
     uiMismatch,
     uiFileless,
     uiDrift: prev && prev.upstream.commit === up.commit ? Object.keys(hashes).filter((k) => /^(components\/ui(-rtl)?\/|public\/r\/(colors\/|index\.json$))/.test(k) && prev.hashes[k] && prev.hashes[k] !== hashes[k]) : [],
@@ -302,11 +322,12 @@ if (process.argv.includes("--print-hash")) {
   // Hash of the rewritten UPSTREAM content (before overrides), computed in a temp dir.
   const dir = arg("upstream-dir")
   if (!dir) throw new Error("--print-hash needs --upstream-dir <clone>")
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "print-hash-"))
-  const res = importCode(dir, tmp)
   const target = arg("print-hash")!
-  if (!res.rewrittenHashes[target]) throw new Error(`not a generated code path: ${target}`)
-  console.log(res.rewrittenHashes[target])
+  await withTempDir("print-hash-", (tmp) => {
+    const res = importCode(dir, tmp)
+    if (!res.rewrittenHashes[target]) throw new Error(`not a generated code path: ${target}`)
+    console.log(res.rewrittenHashes[target])
+  })
 } else {
   main().catch((e) => {
     console.error(e)

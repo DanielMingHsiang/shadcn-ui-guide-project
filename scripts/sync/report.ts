@@ -21,6 +21,7 @@ export function renderReport(r: SyncReport, m: Manifest): string {
     ...list("Overrides", r.overrides.map((o) => `\`${o.file}\`: ${o.status}`)),
     ...list("Quarantined (not imported)", r.quarantined.map((q) => `\`${q.file}\`: ${q.reason}`)),
     ...list("New npm packages", r.newPackages),
+    ...list("Possibly unused dependencies (not removed; check before uninstalling)", r.unusedPackages),
     ...list("UI items missing locally", r.uiMismatch.missingLocally),
     ...list("UI items extra locally", r.uiMismatch.extraLocally),
     ...list("Upstream ui entries without files (not installable)", r.uiFileless),

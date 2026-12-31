@@ -26,8 +26,18 @@ export function renderTokensMd(globalsCss: string, uiSources: Record<string, str
   return out.join("\n")
 }
 
-export function renderVersionsMd(versions: Record<string, string>): string {
-  const out = ["# Verified versions (generated)", "", "The reference was verified with these exact versions. The target project's own package.json wins; if a copied item needs a newer version, state it and ask before upgrading.", "", "| Package | Version |", "|---|---|"]
-  for (const [k, v] of Object.entries(versions).sort()) out.push(`| ${k} | ${v} |`)
+/** starters: starter name → package → exact version from templates/<starter>/package.json. */
+export function renderVersionsMd(versions: Record<string, string>, starters: Record<string, Record<string, string>> = {}): string {
+  const names = Object.keys(starters).sort()
+  const pkgs = [...new Set([...Object.keys(versions), ...names.flatMap((n) => Object.keys(starters[n]))])].sort()
+  const out = [
+    "# Verified versions (generated)",
+    "",
+    "The reference site and both starters were verified with these exact versions. The target project's own package.json wins; if a copied item needs a newer version, state it and ask before upgrading.",
+    "",
+    `| Package | Reference site${names.map((n) => ` | ${n}`).join("")} |`,
+    `|---|---${names.map(() => "|---").join("")}|`,
+  ]
+  for (const p of pkgs) out.push(`| ${p} | ${versions[p] ?? ""}${names.map((n) => ` | ${starters[n][p] ?? ""}`).join("")} |`)
   return out.join("\n")
 }

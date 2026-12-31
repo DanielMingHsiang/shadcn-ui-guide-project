@@ -49,6 +49,7 @@ export interface SyncReport {
   overrides: { file: string; status: "applied" | "stale" }[]
   quarantined: { file: string; reason: string }[]
   newPackages: string[]
+  unusedPackages: string[]      // runtime dependencies nothing imports any more (report only)
   uiMismatch: { missingLocally: string[]; extraLocally: string[] }
   uiFileless: string[]          // upstream registry:ui entries with no files (e.g. "form"); not installable
   uiDrift: string[]

@@ -4,6 +4,8 @@ import os from "node:os"
 import path from "node:path"
 import type { AddressInfo } from "node:net"
 import { createRegistryServer } from "../../registry-serve.mjs"
+import { spawn } from "node:child_process"
+import { fromRoot } from "../paths"
 
 let base = ""
 let close: () => void = () => {}
@@ -32,4 +34,29 @@ describe("registry-serve", () => {
   it("refuses path traversal", async () => {
     expect((await fetch(`${base}/..%2Fsecret.json`)).status).toBe(404)
   })
+})
+
+describe("registry-serve started through a junction/symlink (M3)", () => {
+  it("still starts and prints its banner", async () => {
+    const link = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "reg-link-")), "ref")
+    fs.symlinkSync(fromRoot(), link, "junction")
+    try {
+      const child = spawn(process.execPath, [path.join(link, "scripts", "registry-serve.mjs"), "0"], { stdio: ["ignore", "pipe", "pipe"] })
+      const out = await new Promise<string>((resolve) => {
+        let buf = ""
+        child.stdout.on("data", (d) => {
+          buf += d
+          if (buf.includes("registry")) resolve(buf)
+        })
+        child.on("exit", () => resolve(buf))
+        setTimeout(() => resolve(buf), 5000)
+      })
+      child.kill()
+      expect(out).toContain("shadcn reference registry")
+    } finally {
+      // Remove the junction itself first (never recurse through it into the repo), then its empty parent.
+      fs.unlinkSync(link)
+      fs.rmdirSync(path.dirname(link))
+    }
+  }, 15000)
 })

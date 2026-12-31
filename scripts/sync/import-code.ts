@@ -166,11 +166,12 @@ function resolveSupport(upstreamDir: string, spec: string): { abs: string; outRe
 
 export function parseBlockRegistry(upstreamDir: string): { name: string; registryDependencies: string[] }[] {
   const text = readText(path.join(upstreamDir, CODE.blocks, "_registry.ts"))
-  const out: { name: string; registryDependencies: string[] }[] = []
-  const re = /name:\s*"([^"]+)"[\s\S]*?registryDependencies:\s*\[([^\]]*)\]/g
-  let m: RegExpExecArray | null
-  while ((m = re.exec(text))) {
-    out.push({ name: m[1], registryDependencies: [...m[2].matchAll(/"([^"]+)"/g)].map((x) => x[1]) })
-  }
-  return out
+  // One segment per item ("{ name: …" up to the next item), so a block without
+  // registryDependencies never borrows the next block's list.
+  const starts = [...text.matchAll(/\{\s*name:\s*"([^"]+)"/g)]
+  return starts.map((m, i) => {
+    const segment = text.slice(m.index, i + 1 < starts.length ? starts[i + 1].index : text.length)
+    const deps = segment.match(/registryDependencies:\s*\[([^\]]*)\]/)
+    return { name: m[1], registryDependencies: deps ? [...deps[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]) : [] }
+  })
 }

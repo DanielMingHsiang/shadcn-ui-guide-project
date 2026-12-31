@@ -1,7 +1,7 @@
 # 實作驗收報告：shadcn/ui Base UI 離線參考專案
 
 - 日期：2026-12-31
-- 分支：`feat/reference-project`（只在本機，**沒有 push**）
+- 分支：已合併回本機的 `master`（**沒有 push**）
 - 規格：`docs/superpowers/specs/2026-12-30-shadcn-reference-project-design.md`（第 5 版）
 - 計畫：`docs/superpowers/plans/2026-12-31-shadcn-reference-project.md`
 - 版本：release `2026.12`，上游 `shadcn-ui/ui` @ `00d00f6a6c64c5854dcfa5be1351d9f00c57383c`，shadcn CLI 4.24.1
@@ -117,16 +117,20 @@ I5 新加的「攔截外部請求」檢查，修完後立刻又抓到一處：RT
 
 **修正後的最終完整驗證全部通過**：107 個單元測試、型別與各項檢查、建置、261 頁渲染（沒有任何外部請求）、starter 離線安裝。
 
-### 延後處理的 Minor（你決定要不要做）
+### Minor 的處理（依你的指示，由我判斷後處理）
 
-- **M1**：驗證和同步會在系統暫存資料夾留下 starter 副本和上游 clone，佔用磁碟空間，不影響結果。這次執行留下的約 670 個暫存資料夾，我已經手動清掉了；但程式本身還沒改，以後跑 verify 或 sync 仍會留下。手動清理的方法是刪除 `%TEMP%\starter-*`、`%TEMP%\shadcn-upstream-*`、`%TEMP%\print-hash-*`。
-- **M2**：安裝 RTL 版元件時如果按 Ctrl+C 中斷，`components.json` 可能停在 RTL 設定。用 `git checkout components.json` 就能還原。
-- **M3**：參考專案放在 symlink 或 junction 底下時，registry 伺服器可能不會啟動。
-- **M4**：解析 block 清單的方式，對上游格式很敏感。上游改寫法時可能出錯，但同步會直接報錯，不會靜默失敗。
-- **M5**：清理「產生檔」時用的檔名比對規則不夠嚴格。如果以後有人手寫名為 `*examples.md` 的檔案，可能會被誤刪。
-- **M6**：Vite starter 的 TypeScript 是 6.0.3，和 `VERSIONS.md` 列的 5.9.3 不同。
-- **M7**：`--only` 子集同步會清空其他產生的內容。SOP 已註明這只供開發同步工具時使用。
-- **M8**：上游刪掉 demo 之後，不再使用的 npm 套件會繼續留在 `package.json`。
+| # | 決定 | 處理結果 |
+|---|---|---|
+| M1 暫存資料夾殘留 | 處理 | starter 副本和 `--print-hash` 的暫存資料夾用完一定刪除；下載新的上游 clone 時會清掉舊的；單元測試改用專用的暫存資料夾，跑完整個刪除。已實測：跑完 verify 後零殘留 |
+| M2 Ctrl+C 後 `components.json` 停在 RTL 設定 | 處理 | 切換前先備份；即使被強制中斷，下次同步開始時也會自動還原 |
+| M3 放在 symlink 或 junction 下時伺服器不啟動 | 處理 | 改用實際路徑判斷；測試用真實的 junction 驗證，清理時也不會穿過 junction 刪到專案 |
+| M4 block 清單解析太脆弱 | 處理 | 改成逐一切段解析，某個 block 缺少欄位時，不會借用到下一個 block 的資料 |
+| M5 清理規則可能誤刪手寫檔 | 處理 | 改成比對完整檔名 |
+| M6 starter 版本和 VERSIONS.md 不一致 | 處理 | `VERSIONS.md` 新增兩個 starter 各自鎖定的版本欄位 |
+| M7 `--only` 的副作用 | 維持現狀 | SOP 已註明只供開發用，加程式碼防護的效益很低 |
+| M8 不再使用的套件 | 處理 | 同步報告新增「可能已不再使用的套件」段落，只列出、不自動刪除；CSS 裡 import 的套件和 `react-dom` 都算成有使用 |
+
+處理完後的完整驗證全部通過：120 個單元測試、261 頁渲染、starter 離線安裝。從頭重新同步，只有新增的報告段落和版本表有差異。
 
 ## 7. 已知限制
 
@@ -138,6 +142,4 @@ I5 新加的「攔截外部請求」檢查，修完後立刻又抓到一處：RT
 
 ## 8. 接下來可以考慮的事（不急）
 
-1. 決定要不要把 `feat/reference-project` 合併回 `master`。我沒有動 `master`。
-2. 決定要不要處理上面 8 項 Minor。
-3. 把專案帶進離線環境：`git bundle create shadcn-reference-2026.12.bundle --all`，詳見 `UPDATE-SOP.md` 第 7 節。
+1. 把專案帶進離線環境：`git bundle create shadcn-reference-2026.12.bundle --all`，詳見 `UPDATE-SOP.md` 第 7 節。

@@ -75,3 +75,21 @@ export function upstreamInstallSpecs(pkgs: string[], upstreamDeps: Record<string
   }
   return out.sort(cmp)
 }
+
+/** Package names referenced by CSS `@import "<pkg>[/…]"` (e.g. tailwindcss, tw-animate-css, shadcn/tailwind.css). */
+export function cssImportedPackages(css: string): string[] {
+  const out = new Set<string>()
+  for (const m of css.matchAll(/@import\s+["']([^"']+)["']/g)) {
+    const n = pkgName(m[1])
+    if (n) out.add(n)
+  }
+  return [...out].sort(cmp)
+}
+
+/** Runtime dependencies that nothing imports any more (report only; never removed automatically). */
+// Required at runtime without being imported by our code (peer of react / next).
+const IMPLICIT_RUNTIME = new Set(["react-dom"])
+
+export function unusedDependencies(deps: Record<string, string>, used: Set<string>): string[] {
+  return Object.keys(deps).filter((d) => !used.has(d) && !IMPLICIT_RUNTIME.has(d)).sort(cmp)
+}

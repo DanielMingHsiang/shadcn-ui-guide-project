@@ -1,9 +1,9 @@
 import { execFileSync, spawn } from "node:child_process"
 import fs from "node:fs"
 import net from "node:net"
-import os from "node:os"
 import path from "node:path"
 import { fromRoot } from "../lib/paths"
+import { withTempDir } from "../lib/tempdir"
 
 // stdin is NOT a TTY (empty pipe): the shadcn CLI then runs non-interactively, like an agent's shell.
 // With a TTY it stops at "file already exists. Would you like to overwrite? (y/N)" and verify hangs.
@@ -34,7 +34,8 @@ export async function runStarters(items = ["dialog", "sidebar", "login-03", "sid
   const base = `http://127.0.0.1:${port}`
   try {
     for (const s of ["starter-next", "starter-vite"]) {
-      const dir = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "starter-")), s)
+      await withTempDir("starter-", async (tmp) => {
+      const dir = path.join(tmp, s)
       fs.cpSync(fromRoot("templates", s), dir, { recursive: true })
       sh("npm", ["install"], dir)
       const urls = items.filter((i) => fs.existsSync(fromRoot("public", "r", `${i}.json`))).map((i) => `${base}/r/${i}.json`)
@@ -47,6 +48,7 @@ export async function runStarters(items = ["dialog", "sidebar", "login-03", "sid
       if (urls.length) sh("npx", ["shadcn", "add", ...urls, "-y"], dir, offline)
       if (fs.readFileSync(buttonFile, "utf8") !== customized) throw new Error(`${s}: shadcn add overwrote the customized ${path.relative(dir, buttonFile)}`)
       sh("npm", ["run", "build"], dir, { NEXT_TELEMETRY_DISABLED: "1" })
+      }) // temp copy (with its node_modules) is removed even on failure
     }
   } finally {
     server.kill()

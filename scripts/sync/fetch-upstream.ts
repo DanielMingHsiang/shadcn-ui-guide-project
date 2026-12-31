@@ -3,6 +3,7 @@ import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 import { SPARSE_PATHS, UPSTREAM_REPO } from "./config"
+import { pruneDirs } from "../lib/tempdir"
 
 function git(cwd: string, args: string[]): string {
   return execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim()
@@ -18,6 +19,8 @@ export function fetchUpstream(opts: { commit?: string } = {}): { dir: string; co
   git(dir, ["fetch", "-q", "--depth", "1", "--filter=blob:none", "origin", ref])
   git(dir, ["checkout", "-q", "FETCH_HEAD"])
   const commit = git(dir, ["rev-parse", "HEAD"])
+  // Keep only the newest clone (older ones are left by previous syncs).
+  pruneDirs(os.tmpdir(), "shadcn-upstream-", dir)
   for (const p of SPARSE_PATHS) {
     if (!fs.existsSync(path.join(dir, p))) {
       throw new Error(`Upstream path missing at ${commit}: ${p}. Update scripts/sync/config.ts.`)
