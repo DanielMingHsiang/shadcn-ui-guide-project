@@ -24,7 +24,7 @@ export function renderReport(r: SyncReport, m: Manifest): string {
     ...list("UI items missing locally", r.uiMismatch.missingLocally),
     ...list("UI items extra locally", r.uiMismatch.extraLocally),
     ...list("Upstream ui entries without files (not installable)", r.uiFileless),
-    ...list("UI drift (live registry changed installed files)", r.uiDrift),
+    ...list("Live drift (same upstream commit, but the live registry changed components/ui, components/ui-rtl or mirrored public/r files)", r.uiDrift),
     ...list("Guides needing review", r.staleGuides.map((s) => `${s.item}: ${s.changedInputs.map((c) => `\`${c}\``).join(", ")}`)),
   ].join("\n")
 }

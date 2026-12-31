@@ -1,6 +1,8 @@
 import { Markdown } from "@/app/_site/markdown"
 import { DemoPreview } from "@/app/_site/demo-preview"
 import { SourceView } from "@/app/_site/source-view"
+import { demoEntries } from "@/app/_site/demo-list"
+import { MissingDemo } from "@/app/_site/missing-demo"
 import { exists, manifest, read, routes } from "@/app/_site/data"
 
 export function generateStaticParams() {
@@ -14,11 +16,17 @@ export default async function Page({ params }: { params: Promise<{ path: string[
   return (
     <main className="mx-auto max-w-4xl p-6">
       <Markdown source={read(`${base}.official.md`)} />
-      {manifest().guides.find((g) => g.path === `${base}.official.md`)?.demos.filter((d) => d.path).map((d) => (
-        <section key={d.path} className="mt-6">
+      {demoEntries(manifest().guides.find((g) => g.path === `${base}.official.md`)?.demos ?? []).map((d) => (
+        <section key={d.key} className="mt-6">
           <h3 className="mb-2 text-sm font-medium">{d.section || "Demo"}</h3>
-          <DemoPreview path={d.path} />
-          <SourceView path={d.path} />
+          {d.kind === "missing" ? (
+            <MissingDemo name={d.name} />
+          ) : (
+            <>
+              <DemoPreview path={d.path} />
+              <SourceView path={d.path} />
+            </>
+          )}
         </section>
       ))}
       {exists(guide) && (

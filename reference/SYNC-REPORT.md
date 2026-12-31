@@ -413,6 +413,6 @@
 
 - form
 
-## UI drift (live registry changed installed files) (0)
+## Live drift (same upstream commit, but the live registry changed components/ui, components/ui-rtl or mirrored public/r files) (0)
 
 ## Guides needing review (0)

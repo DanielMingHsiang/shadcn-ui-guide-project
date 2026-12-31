@@ -158,7 +158,7 @@ Full app example: `registry/blocks/dashboard-01/`.
 - **Tooltips never show.** Cause: expected on an expanded sidebar or on mobile; by design they show only in collapsed icon mode. Also needs `tooltip` on the button.
 - **Sidebar embedded in a dialog or card fills the viewport.** Cause: wrapper `min-h-svh`, container `h-svh`. Fix: `collapsible="none"` plus className on the provider (`registry/blocks/sidebar-13/components/settings-dialog.tsx`).
 - **Ctrl+B in an editor toggles the sidebar instead of bold.** Cause: global keydown listener. Fix: change `SIDEBAR_KEYBOARD_SHORTCUT` or guard the handler for editable targets in the ui file.
-- **Two blocks overwrite each other.** Most sidebar blocks write `app-sidebar.tsx` into `components/`, plus shared names like `nav-main.tsx` and `nav-user.tsx`. Fix: install one block, rename its files, then the next; the CLI skips existing files, so the second block silently keeps the first one's `app-sidebar.tsx`.
+- **Two blocks overwrite each other.** Most sidebar blocks write `app-sidebar.tsx` into `components/`, plus shared names like `nav-main.tsx` and `nav-user.tsx`. Fix: install one block, rename its files, then the next; in non-interactive runs (typical for agents) the CLI skips a different existing file, so the second block silently keeps the first one's `app-sidebar.tsx`; in a terminal it asks (default No).
 - **Block avatars 404.** Blocks reference `/avatars/shadcn.jpg`, which does not exist offline. Fix: `/placeholders/avatar.svg` or your own asset.
 
 ## 8. Offline integration checklist

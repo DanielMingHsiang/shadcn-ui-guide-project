@@ -36,7 +36,7 @@ export function renderDepsMd(item: Item, deps: ItemDeps, registryNames: Set<stri
     "## Install offline from the local registry (preferred)",
     "",
     "Start the local registry server from the reference repo (keep it running), then run the add command in the target project.",
-    "Items are self-contained; existing files in the target are skipped, never overwritten (no `--overwrite`).",
+    "Items are self-contained. Identical existing files are skipped; the CLI asks before replacing a different existing file (default No; non-interactive runs skip it). Never pass `--overwrite` blindly; diff customized files.",
     "",
     "```bash",
     "node <REF_ROOT>/scripts/registry-serve.mjs",

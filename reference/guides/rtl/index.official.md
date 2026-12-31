@@ -31,7 +31,7 @@ When you add components with `rtl: true` set in your `components.json`, the shad
 
 Click the link below to open a Next.js project with RTL support in v0.
 
-[![Open in v0](https://v0.app/chat-static/button.svg)](https://v0.app/chat/api/open?url=https://github.com/shadcn-ui/next-template-rtl)
+[Open in v0](https://v0.app/chat/api/open?url=https://github.com/shadcn-ui/next-template-rtl) (online)
 
 ## Supported Styles
 

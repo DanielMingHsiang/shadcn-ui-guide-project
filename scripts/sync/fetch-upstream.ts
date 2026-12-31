@@ -25,3 +25,16 @@ export function fetchUpstream(opts: { commit?: string } = {}): { dir: string; co
   }
   return { dir, commit }
 }
+
+/** Make extra upstream paths available. Regular (non-sparse) clones already contain them: no-op. */
+export function addSparsePaths(dir: string, paths: string[]): void {
+  if (!paths.length) return
+  let sparse = ""
+  try {
+    sparse = git(dir, ["config", "--get", "core.sparseCheckout"])
+  } catch {
+    sparse = ""
+  }
+  if (sparse !== "true") return
+  execFileSync("git", ["sparse-checkout", "add", ...paths], { cwd: dir, stdio: "inherit" })
+}

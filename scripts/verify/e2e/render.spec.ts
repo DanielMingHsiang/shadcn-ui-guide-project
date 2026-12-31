@@ -23,6 +23,11 @@ for (const url of urls) {
     page.on("pageerror", (e) => errors.push(e.message))
     // RSC prefetches (?_rsc=) come from demo <Link>s to routes of the upstream site (e.g. /docs); not our assets.
     page.on("response", (r) => { if (r.status() >= 400 && !r.url().includes("_rsc=")) errors.push(`HTTP ${r.status()} ${r.url()}`) })
+    // Offline check: anything that is not this local server would fail on an air-gapped machine.
+    await page.route((u) => u.hostname !== "localhost" && u.hostname !== "127.0.0.1", (route) => {
+      errors.push(`external request: ${route.request().url()}`)
+      return route.abort()
+    })
     const res = await page.goto(url, { waitUntil: "load" })
     expect(res?.status()).toBe(200)
     await expect(page.locator("[data-demo-loading]")).toHaveCount(0, { timeout: 30_000 })

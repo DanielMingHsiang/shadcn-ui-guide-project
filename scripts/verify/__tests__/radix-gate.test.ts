@@ -30,4 +30,15 @@ describe("radixGate", () => {
     const { failures } = radixGate([{ path: "registry/examples/x.tsx", text: `import { Vazirmatn } from "next/font/google"` }])
     expect(failures.map((h) => h.match)).toEqual(["next/font/google"])
   })
+  it("fails Google Fonts CDN links and auto-loading remote assets anywhere in code", () => {
+    const { failures } = radixGate([
+      { path: "templates/starter-vite/index.html", text: `<link href="https://fonts.googleapis.com/css2?family=Inter" rel="stylesheet">` },
+      { path: "app/x.css", text: `@import url("https://fonts.gstatic.com/s/inter.woff2");` },
+      { path: "registry/examples/y.tsx", text: `<img src="https://images.pexels.com/p.jpg" />` },
+    ])
+    expect(failures.map((h) => h.match)).toEqual(["google-fonts-cdn", "google-fonts-cdn", "remote-asset"])
+  })
+  it("allows plain links to the web (href) — they do not load anything", () => {
+    expect(radixGate([{ path: "registry/examples/z.tsx", text: `<a href="https://github.com/shadcn-ui/ui">GitHub</a>` }]).failures).toEqual([])
+  })
 })

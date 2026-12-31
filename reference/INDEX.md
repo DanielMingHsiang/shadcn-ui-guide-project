@@ -8,7 +8,7 @@ Task-based lookup: [TASKS.md](TASKS.md).
 |---|---|---|---|
 | [accordion](components/accordion/) | component | A vertically stacked set of interactive headings that each reveal a section of content. | ~1472 |
 | [alert](components/alert/) | component | Displays a callout for user attention. | ~1166 |
-| [alert-dialog](components/alert-dialog/) | component | A modal dialog that interrupts the user with important content and expects a response. | ~1709 |
+| [alert-dialog](components/alert-dialog/) | component | A modal dialog that interrupts the user with important content and expects a response. | ~1730 |
 | [aspect-ratio](components/aspect-ratio/) | component | Displays content within a desired ratio. | — |
 | [attachment](components/attachment/) | component (adapted) | Displays a file or image attachment with media, metadata, upload state, and actions. | ~1516 |
 | [avatar](components/avatar/) | component | An image element with a fallback for representing the user. | ~1435 |
@@ -50,7 +50,7 @@ Task-based lookup: [TASKS.md](TASKS.md).
 | [kbd](components/kbd/) | component | Used to display textual user input from keyboard. | — |
 | [label](components/label/) | component | Renders an accessible label associated with controls. | — |
 | [marker](components/marker/) | component (adapted) | Displays an inline status, system note, bordered row, or labeled separator in a conversation. | ~1291 |
-| [menubar](components/menubar/) | component | A visually persistent menu common in desktop applications that provides quick access to a consistent set of commands. | ~1357 |
+| [menubar](components/menubar/) | component | A visually persistent menu common in desktop applications that provides quick access to a consistent set of commands. | ~1379 |
 | [message](components/message/) | component (adapted) | Displays a message in a conversation, with optional avatar, header, footer, and alignment. | ~1392 |
 | [message](ai-elements/message/) | ai-element (adapted) | One turn. The person's message, and the agent's reply with its actions. | ~2133 |
 | [message-scroller](components/message-scroller/) | component (adapted) | A chat scroll container that anchors turns, opens saved transcripts, follows streamed responses, loads history without jumping, and jumps to any message. | ~3275 |
@@ -71,7 +71,7 @@ Task-based lookup: [TASKS.md](TASKS.md).
 | [select](components/select/) | component | Displays a list of options for the user to pick from—triggered by a button. | ~2891 |
 | [separator](components/separator/) | component | Visually or semantically separates content. | — |
 | [sheet](components/sheet/) | component | Extends the Dialog component to display content that complements the main content of the screen. | ~2548 |
-| [sidebar](components/sidebar/) | component | A composable, themeable and customizable sidebar component. | ~4927 |
+| [sidebar](components/sidebar/) | component | A composable, themeable and customizable sidebar component. | ~4950 |
 | [skeleton](components/skeleton/) | component | Use to show a placeholder while content is loading. | — |
 | [slider](components/slider/) | component | An input where the user selects a value from within a given range. | ~1408 |
 | [sonner](components/sonner/) | ui-only | UI file without an official doc page. | — |

@@ -33,11 +33,14 @@ npm run sync -- --commit <sha>
 - 依上游的版本線安裝 npm 套件。
 - 產生 `api.md`、`examples.md`、`deps.md`、索引、manifest、本地 registry（`public/r`），並鏡像 colors 和 `index.json`。
 
-同步失敗時：
+同步會印出 `upstream checkout: <路徑> @ <commit>`，這是暫存資料夾裡的上游 clone。之後需要 `<clone>` 的指令（`--upstream-dir`、`--print-hash`）都用這個路徑，可以省下重新下載。
+
+同步失敗時（前置條件已要求工作樹乾淨，所以可以整個還原）：
 
 ```bash
-git checkout -- registry reference components public app/_generated .claude/skills registry.json package.json package-lock.json
-git clean -fd registry reference/components reference/ai-elements public/r
+git checkout -- .
+git clean -fd          # node_modules、.next 在 .gitignore 裡，不會被刪
+npm install            # 讓 node_modules 回到 package-lock.json 的狀態
 ```
 
 然後依錯誤訊息處理：
@@ -57,7 +60,7 @@ git clean -fd registry reference/components reference/ai-elements public/r
 | Overrides: `stale` | 上游改了被 override 的檔案。重新比對上游新內容，更新 override，再用 `npm run sync -- --upstream-dir <clone> --print-hash <path>` 取得新的 hash，填回 override 的第一行 |
 | New npm packages | 確認合理，版本已寫進 `package.json` |
 | UI items missing / extra | 上游增減了 ui 元件，確認沒有遺漏 |
-| UI drift | 同一個 commit 重跑，`components/ui` 內容卻變了（CLI 取的是線上 registry），要列出來給使用者看 |
+| Live drift | 同一個 commit 重跑，`components/ui`、`components/ui-rtl` 或鏡像的 `public/r/colors/*`、`public/r/index.json` 內容卻變了（這些取自線上 ui.shadcn.com），要列出來給使用者看 |
 | Guides needing review | 下一步要處理的指南清單 |
 
 **在動手修改教材之前，先把以上摘要回報給使用者。**
@@ -128,6 +131,7 @@ npm install
 
 ## 已知例外（不是錯誤）
 
-- `components/ui` 和 `components/ui-rtl` 是由 CLI 從**線上** registry 安裝的，不受上游 commit 鎖定。同一個 commit 重跑也可能有差異，報告的 UI drift 段落會列出來。
+- `components/ui` 和 `components/ui-rtl` 是由 CLI 從**線上** registry 安裝的，不受上游 commit 鎖定；`public/r/colors/*.json` 和 `public/r/index.json` 也是從線上 ui.shadcn.com 鏡像的。同一個 commit 重跑也可能有差異，報告的 Live drift 段落會列出來。鏡像檔任何一個下載失敗，同步就會直接失敗（避免離線 `shadcn add`/`info` 壞掉）。
+- `--only` 子集同步只供開發同步工具時使用：它會清掉所有產生的內容、只匯入子集，下一次完整同步的報告會變成「initial import」。正式更新不要用。
 - 同步安裝新套件時，`package-lock.json` 會跟著變動。
 - 官網專用的 `preview`、`preview-02` blocks 一律會被隔離，原因寫在 `scripts/sync/config.ts`。

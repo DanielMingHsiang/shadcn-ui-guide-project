@@ -182,3 +182,19 @@ description: D
     expect(out.unconverted).toEqual([])
   })
 })
+
+describe("convertMdx remote markdown images (offline)", () => {
+  const md = `---\ntitle: T\ndescription: D\n---\n\n[![Open in v0](https://v0.app/chat-static/button.svg)](https://v0.app/chat/api/open?url=x)\n\n![Diagram](https://example.com/d.png)\n\n![Local](/placeholder.svg)\n`
+  const out = convertMdx(md, ctx)
+  it("turns a linked remote image into a plain link", () => {
+    expect(out.markdown).toContain("[Open in v0](https://v0.app/chat/api/open?url=x) (online)")
+    expect(out.markdown).not.toContain("button.svg")
+  })
+  it("turns a bare remote image into alt text with the URL", () => {
+    expect(out.markdown).toContain("_(image: Diagram, online: https://example.com/d.png)_")
+  })
+  it("turns site-relative images into alt text too (the site's public/ is not in this repo)", () => {
+    expect(out.markdown).toContain("_(image: Local, online: https://ui.shadcn.com/placeholder.svg)_")
+    expect(out.markdown).not.toContain("![")
+  })
+})

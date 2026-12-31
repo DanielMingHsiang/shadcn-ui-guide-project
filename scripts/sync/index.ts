@@ -3,7 +3,7 @@ import os from "node:os"
 import path from "node:path"
 import { execFileSync } from "node:child_process"
 import { CODE, OUT, UPSTREAM_REPO } from "./config"
-import { fetchUpstream } from "./fetch-upstream"
+import { addSparsePaths, fetchUpstream } from "./fetch-upstream"
 import { importCode, parseBlockRegistry } from "./import-code"
 import { applyOverrides } from "./overrides"
 import { convertDocs } from "./docs"
@@ -58,6 +58,8 @@ async function main() {
   const only = arg("only")?.split(",")
   const up = arg("upstream-dir") ? { dir: arg("upstream-dir")!, commit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: arg("upstream-dir")!, encoding: "utf8" }).trim() } : fetchUpstream({ commit: arg("commit") })
 
+  // Reuse this checkout for later runs: npm run sync -- --upstream-dir <path> (e.g. --print-hash, --skip-install).
+  console.log(`upstream checkout: ${up.dir} @ ${up.commit}`)
   clean(prev)
 
   // 3. code
@@ -78,7 +80,7 @@ async function main() {
   const publicAssets = [...new Set(imp.files.filter((f) => /\.(tsx|ts)$/.test(f)).flatMap((f) => referencedPublicAssets(readText(fromRoot(f)))))].sort(cmp)
   const missingAssets: string[] = []
   if (publicAssets.length) {
-    execFileSync("git", ["sparse-checkout", "add", ...publicAssets.map((a) => `/${CODE.publicDir}/${a}`)], { cwd: up.dir, stdio: "ignore" })
+    addSparsePaths(up.dir, publicAssets.map((a) => `/${CODE.publicDir}/${a}`))
     for (const a of publicAssets) {
       const src = path.join(up.dir, CODE.publicDir, a)
       if (!fs.existsSync(src)) {
@@ -277,7 +279,7 @@ async function main() {
     newPackages: base ? manifest.packages.filter((p) => !base.packages.includes(p)) : [],
     uiMismatch,
     uiFileless,
-    uiDrift: prev && prev.upstream.commit === up.commit ? Object.keys(hashes).filter((k) => k.startsWith("components/ui/") && prev.hashes[k] && prev.hashes[k] !== hashes[k]) : [],
+    uiDrift: prev && prev.upstream.commit === up.commit ? Object.keys(hashes).filter((k) => /^(components\/ui(-rtl)?\/|public\/r\/(colors\/|index\.json$))/.test(k) && prev.hashes[k] && prev.hashes[k] !== hashes[k]) : [],
     staleGuides: staleGuides(readStamps(), hashes),
   }
   // No baseline (first sync, or re-sync of the first commit): summarize instead of listing every file.

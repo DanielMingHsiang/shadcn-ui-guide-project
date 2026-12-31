@@ -54,4 +54,4 @@ Anatomy (`docs.official.md` → Composition): `AlertDialog` › `AlertDialogTrig
 - [ ] Packages from the npm mirror: `@base-ui/react`, `class-variance-authority`, `cn`. Add `lucide-react` only if you use icons in `AlertDialogMedia`.
 - [ ] Tokens `--popover`, `--popover-foreground`, `--muted`, `--muted-foreground`, `--destructive` exist in the target's global CSS (`reference/theming/tokens.md`).
 - [ ] No provider required.
-- [ ] Existing customized `components/ui/alert-dialog.tsx` / `button.tsx` were not overwritten. The CLI skips existing files; diff before replacing (`reference/target-project-snippet.md`).
+- [ ] Existing customized `components/ui/alert-dialog.tsx` / `button.tsx` were not overwritten. The CLI skips identical files and asks before replacing a different one (default No; non-interactive runs skip it); diff before replacing (`reference/target-project-snippet.md`).

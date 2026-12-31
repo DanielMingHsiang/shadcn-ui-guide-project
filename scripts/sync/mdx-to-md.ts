@@ -56,6 +56,9 @@ export function convertMdx(source: string, ctx: ConvertContext): ConvertResult {
     // Site-only JSX that carries content: links, images, directory list.
     const linkMd = (attrs: string, inner: string) => `[${inner.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim()}](${attr(attrs, "href") ?? "#"})`
     text = text.replace(/\{\/\*[\s\S]*?\*\/\}[ \t]*\n?/g, "") // MDX comments, e.g. {/* prettier-ignore */}
+    // Offline: remote images would be fetched when rendered; keep the information as text/links.
+    text = text.replace(/\[!\[([^\]]*)\]\(https?:\/\/[^)\s]+\)\]\((https?:\/\/[^)\s]+)\)/g, (_a, alt: string, href: string) => `[${alt}](${href}) (online)`)
+    text = text.replace(/!\[([^\]]*)\]\(((?:https?:\/\/|\/)[^)\s]+)\)/g, (_a, alt: string, src: string) => `_(image: ${alt || "image"}, online: ${src.startsWith("/") ? `https://ui.shadcn.com${src}` : src})_`)
     text = text.replace(/<Button\b[^>]*>\s*<(?:Link|a)\b([\s\S]*?)>([\s\S]*?)<\/(?:Link|a)>\s*<\/Button>/g, (_a, attrs: string, inner: string) => linkMd(attrs, inner))
     text = text.replace(/<Link\b([^>]*)>([\s\S]*?)<\/Link>/g, (_a, attrs: string, inner: string) => linkMd(attrs, inner))
     text = text.replace(/<Image\b[\s\S]*?\/>/g, (t) => `_(image: ${attr(t, "alt") ?? "screenshot"})_`)

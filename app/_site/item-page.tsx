@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation"
 import { DemoPreview } from "./demo-preview"
+import { demoEntries } from "./demo-list"
+import { MissingDemo } from "./missing-demo"
 import { SourceView } from "./source-view"
 import { ItemTabs } from "./item-tabs"
 import { exists, item as getItem, read, itemDir, snippets } from "./data"
@@ -8,17 +10,24 @@ import { Markdown } from "./markdown"
 export async function ItemPage({ name, kind }: { name: string; kind: "component" | "ai-element" }) {
   const it = getItem(name, kind)
   if (!it) notFound()
-  const sections = it.demos.filter((d) => d.path)
+  const sections = demoEntries(it.demos)
   const guidePath = `${itemDir(it)}/AI-GUIDE.md`
   const official = (
     <div className="flex flex-col gap-8">
-      {sections.map((d) => (
-        <section key={d.path}>
-          <h3 className="mb-2 text-sm font-medium">{d.section || "Demo"}{d.referenced ? "" : " (unreferenced)"}</h3>
-          <DemoPreview path={d.path} />
-          <SourceView path={d.path} />
-        </section>
-      ))}
+      {sections.map((d) =>
+        d.kind === "missing" ? (
+          <section key={d.key}>
+            <h3 className="mb-2 text-sm font-medium">{d.section || "Demo"}</h3>
+            <MissingDemo name={d.name} />
+          </section>
+        ) : (
+          <section key={d.key}>
+            <h3 className="mb-2 text-sm font-medium">{d.section || "Demo"}{d.referenced ? "" : " (unreferenced)"}</h3>
+            <DemoPreview path={d.path} />
+            <SourceView path={d.path} />
+          </section>
+        )
+      )}
     </div>
   )
   const showcase = it.showcase ? (

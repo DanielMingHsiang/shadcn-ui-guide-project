@@ -56,7 +56,7 @@ REGISTRY_URL=http://127.0.0.1:4319/r npx shadcn add http://127.0.0.1:4319/r/dial
 PowerShell: `$env:REGISTRY_URL="http://127.0.0.1:4319/r"; npx shadcn add http://127.0.0.1:4319/r/dialog.json`
 
 - Items are **self-contained**: each JSON already includes every ui/hook file it needs (e.g. `sidebar.json` also contains `hooks/use-mobile.ts`, `button`, `sheet`, …). npm dependencies are installed from your mirror.
-- Files that already exist are **skipped**, never overwritten (don't pass `--overwrite` unless you mean it).
+- Existing files are never overwritten silently: identical files are skipped; for a **different** existing file the CLI asks in an interactive terminal (default: No) and skips it in non-interactive runs. Never pass `--overwrite` unless you mean it. A skipped, customized file may lack something the new item uses (e.g. a Button variant or size): diff it and check it still compiles.
 - `REGISTRY_URL` makes the CLI read `colors/<baseColor>.json` and `index.json` from the local server instead of ui.shadcn.com.
 - Tip: set it once for agent sessions in the target's `.claude/settings.local.json` → `{ "env": { "REGISTRY_URL": "http://127.0.0.1:4319/r" } }`, so the shadcn skill's `npx shadcn info` also works while the server runs.
 - Available items: every `public/r/*.json` (ui components, hooks/lib, blocks such as `login-03.json`, `dashboard-01.json`). Each item's `deps.md` shows its exact command.

@@ -5,6 +5,9 @@ const AS_CHILD_ATTR = /<[A-Za-z][\w.]*(?:\s[^<>]*?)?\sasChild(?=[\s=/>])/
 const ICON = /\bIconPlaceholder\b/
 // Offline gate: next/font/google downloads fonts at build time.
 const GOOGLE_FONTS = /["']next\/font\/google["']/
+const FONTS_CDN = /https?:\/\/fonts\.(googleapis|gstatic)\.com/
+// Attributes/CSS that make the browser fetch a remote resource (links via href are fine).
+const REMOTE_SRC = /\b(src|srcSet|poster)=\{?["'`]https?:\/\/|url\(\s*["']?https?:\/\//
 const ALLOWED = [
   /^reference\/guides\/radix-habits-to-avoid\.guide\.md$/,
   /^reference\/target-project-snippet\.md$/,
@@ -42,6 +45,8 @@ export function radixGate(files: { path: string; text: string }[]): { failures: 
       if (AS_CHILD_ATTR.test(line)) (generated ? warnings : failures).push({ path: f.path, line: n, match: "asChild" })
       if (ICON.test(line)) failures.push({ path: f.path, line: n, match: "IconPlaceholder" })
       if (GOOGLE_FONTS.test(line)) failures.push({ path: f.path, line: n, match: "next/font/google" })
+      if (FONTS_CDN.test(line)) failures.push({ path: f.path, line: n, match: "google-fonts-cdn" })
+      else if (REMOTE_SRC.test(line)) failures.push({ path: f.path, line: n, match: "remote-asset" })
     }
   }
   return { failures, warnings }

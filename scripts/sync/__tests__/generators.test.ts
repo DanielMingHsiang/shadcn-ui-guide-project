@@ -35,6 +35,7 @@ describe("item files", () => {
     expect(md).toContain("- `components/ui/button.tsx`")
     expect(md).toContain("npm install @base-ui/react lucide-react")
     expect(md).not.toContain("Used only by the official demos")
+    expect(md).toContain("asks before replacing a different existing file")
   })
   it("deps.md for composite items installs the ui items they need and lists demo-only packages separately", () => {
     const deps = { files: ["components/ui/table.tsx", "components/ui/button.tsx"], packages: ["@base-ui/react"], demoPackages: ["@tanstack/react-table"] }

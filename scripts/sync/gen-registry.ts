@@ -108,14 +108,25 @@ export function genRegistry(m: Manifest, uiNames: string[]): void {
   execFileSync("npx", ["shadcn", "build"], { cwd: repoRoot(), stdio: "inherit", shell: process.platform === "win32" })
 }
 
-/** Mirror the upstream files `shadcn add` fetches from REGISTRY_URL (connected machine only). */
-export async function mirrorRegistryAssets(): Promise<string[]> {
-  const got: string[] = []
+/**
+ * Fetch every file the offline CLI reads from REGISTRY_URL. All-or-nothing: a missing color or
+ * index file would silently break offline `shadcn add` / `shadcn info`, so any failure throws.
+ * Note: these come from the LIVE site (not the pinned commit); see UPDATE-SOP.md "已知例外".
+ */
+export async function fetchMirroredFiles(fetchImpl: typeof fetch = fetch): Promise<Record<string, unknown>> {
+  const out: Record<string, unknown> = {}
   for (const f of MIRRORED_FILES) {
-    const res = await fetch(`https://ui.shadcn.com/r/${f}`)
-    if (!res.ok) continue
-    writeText(fromRoot("public", "r", ...f.split("/")), JSON.stringify(await res.json(), null, 2))
-    got.push(`public/r/${f}`)
+    const url = `https://ui.shadcn.com/r/${f}`
+    const res = await fetchImpl(url, { signal: AbortSignal.timeout(30_000) })
+    if (!res.ok) throw new Error(`mirror failed: ${url} → HTTP ${res.status}`)
+    out[f] = await res.json()
   }
-  return got
+  return out
+}
+
+/** Write the mirrored files into public/r (connected machine only). */
+export async function mirrorRegistryAssets(): Promise<string[]> {
+  const files = await fetchMirroredFiles()
+  for (const [f, json] of Object.entries(files)) writeText(fromRoot("public", "r", ...f.split("/")), JSON.stringify(json, null, 2))
+  return Object.keys(files).map((f) => `public/r/${f}`)
 }

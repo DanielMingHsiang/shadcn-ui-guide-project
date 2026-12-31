@@ -50,4 +50,4 @@ Anatomy (`docs.official.md` → Composition): `Menubar` › `MenubarMenu`* › `
 - [ ] Packages from the npm mirror: `@base-ui/react`, `cn`, `lucide-react`.
 - [ ] Tokens `--border`, `--muted`, `--popover`, `--popover-foreground`, `--accent`, `--accent-foreground` exist in the target's global CSS (`reference/theming/tokens.md`).
 - [ ] No provider required.
-- [ ] Existing customized `components/ui/menubar.tsx` **and** `dropdown-menu.tsx` were not overwritten. The CLI skips existing files; diff a customized dropdown-menu before accepting the item (`reference/target-project-snippet.md`).
+- [ ] Existing customized `components/ui/menubar.tsx` **and** `dropdown-menu.tsx` were not overwritten. The CLI skips identical files and asks before replacing a different one (default No; non-interactive runs skip it); diff a customized dropdown-menu before accepting the item (`reference/target-project-snippet.md`).

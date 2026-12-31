@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { buildRegistryJson, MIRRORED_FILES, REGISTRY_PORT } from "../gen-registry"
+import { buildRegistryJson, fetchMirroredFiles, MIRRORED_FILES, REGISTRY_PORT } from "../gen-registry"
 import type { Manifest } from "../types"
 
 // Spike (Task 16 Step 1, shadcn 4.24.1, Windows): relative registryDependencies resolve against the
@@ -64,5 +64,14 @@ describe("buildRegistryJson (self-contained items)", () => {
   })
   it("mirrors every upstream file the offline CLI reads from REGISTRY_URL (add + info)", () => {
     expect(MIRRORED_FILES).toEqual(expect.arrayContaining(["index.json", "colors/neutral.json"]))
+  })
+  it("fails the sync when any mirrored file cannot be fetched (offline add/info would break)", async () => {
+    const fake = (async (url: string) => (url.endsWith("colors/stone.json") ? new Response("no", { status: 503 }) : new Response("{}"))) as typeof fetch
+    await expect(fetchMirroredFiles(fake)).rejects.toThrow(/colors\/stone\.json/)
+  })
+  it("returns every mirrored file's JSON when all fetches succeed", async () => {
+    const fake = (async () => new Response(JSON.stringify({ ok: true }))) as unknown as typeof fetch
+    const got = await fetchMirroredFiles(fake)
+    expect(Object.keys(got)).toEqual(MIRRORED_FILES)
   })
 })
