@@ -119,7 +119,7 @@ I5 新加的「攔截外部請求」檢查，修完後立刻又抓到一處：RT
 
 ### 延後處理的 Minor（你決定要不要做）
 
-- **M1**：驗證和同步會在系統暫存資料夾留下 starter 副本和上游 clone，佔用磁碟空間，不影響結果。可以手動清理 `%TEMP%\starter-*`、`%TEMP%\shadcn-upstream-*`、`%TEMP%\print-hash-*`。
+- **M1**：驗證和同步會在系統暫存資料夾留下 starter 副本和上游 clone，佔用磁碟空間，不影響結果。這次執行留下的約 670 個暫存資料夾，我已經手動清掉了；但程式本身還沒改，以後跑 verify 或 sync 仍會留下。手動清理的方法是刪除 `%TEMP%\starter-*`、`%TEMP%\shadcn-upstream-*`、`%TEMP%\print-hash-*`。
 - **M2**：安裝 RTL 版元件時如果按 Ctrl+C 中斷，`components.json` 可能停在 RTL 設定。用 `git checkout components.json` 就能還原。
 - **M3**：參考專案放在 symlink 或 junction 底下時，registry 伺服器可能不會啟動。
 - **M4**：解析 block 清單的方式，對上游格式很敏感。上游改寫法時可能出錯，但同步會直接報錯，不會靜默失敗。
