@@ -1,7 +1,7 @@
 # 實作驗收報告：shadcn/ui Base UI 離線參考專案
 
 - 日期：2026-12-31
-- 分支：已合併回本機的 `master`（**沒有 push**）
+- 分支：`main`，已推送到 https://github.com/DanielMingHsiang/shadcn-ui-guide-project
 - 規格：`docs/superpowers/specs/2026-12-30-shadcn-reference-project-design.md`（第 5 版）
 - 計畫：`docs/superpowers/plans/2026-12-31-shadcn-reference-project.md`
 - 版本：release `2026.12`，上游 `shadcn-ui/ui` @ `00d00f6a6c64c5854dcfa5be1351d9f00c57383c`，shadcn CLI 4.24.1
